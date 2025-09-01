@@ -1,0 +1,57 @@
+.form-label{
+  span{
+    font-size: 14px;
+  }
+}
+.request-reviews {
+  .outgoing-msg {
+    min-height: 185px;
+  }
+  .btn-link {
+    &:hover {
+      text-decoration: none;
+    }
+  }
+  .info-tooltip {
+    font-family: "Roboto", sans-serif;
+    position: absolute;
+    top: 0px;
+    right: -280px;
+    background: #fff;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 10px;
+    width: 270px;
+    height: auto;
+
+    &:before {
+      content: "";
+      top: 37px;
+      position: absolute;
+      background-color: #fff;
+      left: -9px;
+      width: 16px;
+      height: 16px;
+      border-left: 1px solid #cccccc;
+      border-top: 1px solid #cccccc;
+      transform: rotate(-33.5deg) skew(20deg);
+    }
+
+    p {
+      font-weight: normal;
+      color: #999;
+      font-size: 14px;
+      line-height: 21px;
+    }
+  }
+}
+
+.form-control::-moz-placeholder {
+    color: #999;
+}
+.form-control::-webkit-placeholder {
+    color: #999;
+}
+.form-control:-moz-placeholder {
+    color: #999;
+}

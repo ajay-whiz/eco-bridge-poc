@@ -1,0 +1,15 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Delete selected item(s)?</h4>
+  </div>
+  <div class="popup-body">
+    <p>{{data && data.message}}</p>
+  </div>
+  <div class="popup-footer text-end">
+    <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog(false)">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary" value="Submit" (click)="closeDialog(true)">Delete</button>
+  </div>
+</div>
+

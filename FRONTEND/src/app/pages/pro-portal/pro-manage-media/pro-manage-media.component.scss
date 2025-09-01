@@ -1,0 +1,11 @@
+.pro-manage-media {
+  margin-top: 125px;
+
+  @media (max-width:767px){
+    margin-top: 0px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+}
+

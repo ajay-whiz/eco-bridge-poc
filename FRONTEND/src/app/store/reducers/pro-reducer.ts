@@ -1,0 +1,24 @@
+import {Actions, GET_BUSINESS_TYPES, GET_PRO_USER, GET_PROS, CHANGE_CONDITION_TITLE_SHOW_OPTION} from '../actions/pro-actioin';
+
+export function proReducer(state: any, action: Actions) {
+  let pros: any = [];
+  switch (action.type) {
+    case GET_PRO_USER:
+      return {...state, proUser: action.payload};
+    case GET_BUSINESS_TYPES:
+      return {...state, bussTypes: action.payload};
+    case GET_PROS:
+      if (action.payload.resetState) {
+        pros = [];
+      } else {
+        pros = state && state.pros ? state.pros : [];
+      }
+      const oldData = action.payload.data ? action.payload.data : [];
+      return {...state, pros: [...pros, ...oldData ]};
+    case CHANGE_CONDITION_TITLE_SHOW_OPTION:
+      return {...state}
+
+    default:
+      return state;
+  }
+}

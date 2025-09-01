@@ -1,0 +1,115 @@
+.insurance-wrapper{
+  border-radius: 5px;
+  .error-message {
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 158.47%;
+    color: #ff0101;
+    float: right;
+  }
+  .title {
+    text-align: center;
+    border-bottom: 2px solid #3aa757;
+  }
+  .input-height {
+    height: calc(2em + 0.75rem + 2px);
+  }
+  .grey-color {
+    color: #999999;
+  }
+  .font-size-12 {
+    line-height: 19.02px;
+    font-size: 12px;
+  }
+  .font-weight-500{
+    font-weight: 500;
+  }
+  .selection-content-header, .selection-content-wrapper{
+    color: #666666;
+  }
+  .selection-content-wrapper{
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .insurance-keyword-input{
+    font-size: 14px;
+    width: 500px;
+    height: 40px;
+    border-radius: 5px;
+    @media (max-width: 1023px) {
+      width: 100%;
+    }
+    &::placeholder{
+      font-size: 14px;
+      font-weight: 400;
+      color: #9E9E9E;
+    }
+  }
+  .selection-list-box-wrapper{
+    min-height: 120px;
+  }
+}
+::ng-deep{
+  .insurance-wrapper{
+  typeahead-container{
+    width: 500px;
+  }
+   .isHide{
+    .ng-placeholder{
+      display: none !important;
+    }
+   }
+   .ng-dropdown-panel{
+     margin-top: -4px;
+     border-top: 1px solid #e6e6e6;
+   }
+   .ng-dropdown-panel .ng-dropdown-panel-items .ng-option .highlighted {
+    text-decoration: none !important;
+   }
+
+   .isShow{
+    .ng-placeholder{
+      display: block;
+    }
+   }
+  .insurance-keyword-input{
+    .ng-input{
+      input{
+        height: 25px;
+      }
+    }
+    .ng-placeholder{
+      display: block;
+    }
+    .ng-clear-wrapper {
+      display: none;
+    }
+    .ng-arrow-wrapper {
+      .ng-arrow{
+        transform: rotate(45deg);
+        border: solid #666;
+        border-width: 0 1px 1px 0;
+        display: inline-block;
+        padding: 3px;
+        top: -4px;
+      }
+    }
+    &.ng-select.ng-select-opened > .ng-select-container{
+      .ng-arrow{
+        transform: rotate(228deg);
+        border: solid #666;
+        border-color: transparent #999 #999 transparent;
+        border-width: 0 1px 1px 0;
+        display: inline-block;
+        padding: 3px;
+        top: 0;
+      }
+    }
+    .ng-value{
+      display: none;
+    }
+  }
+}
+}

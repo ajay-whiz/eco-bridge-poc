@@ -1,0 +1,79 @@
+<% layout('layouts/admin1') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Edit Profile</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li>
+                <a href="/user">User</a>
+            </li>
+            <li class="active">Edit profile</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <form  method="post" role="form" enctype="multipart/form-data">
+                    
+            <div class="row form-group"> 
+                <div class="col-md-4"> 
+                    <label for="field-1" class="control-label">First Name<span class="text-danger">*</span></label> 
+                    <input type="text" class="form-control" required name="first_name" placeholder="First Name" value="<%= data.first_name %>"> 
+                </div> 
+                <div class="col-md-4"> 
+                    <label for="field-1" class="control-label">Last Name<span class="text-danger">*</span></label> 
+                    <input type="text" class="form-control" required name="last_name" placeholder="Last Name" value="<%= data.last_name %>"> 
+                </div>    
+                <div class="col-md-4"> 
+                    <label for="field-2" class="control-label">Email<span class="text-danger">*</span></label> 
+                    <input type="email" id="txtEmail" class="form-control" required name="email" placeholder="Email" value="<%= data.email %>" readonly="readonly" style="pointer-events:none;"> 
+                </div>
+            </div>
+
+            <div class="row form-group"> 
+                <div class="col-md-4"> 
+                    <label for="field-1" class="control-label">Contact Number<span class="text-danger">*</span></label>
+                    <div class="row"> 
+                        <div class="col-md-4">
+                                <% if(currentUser.role != 'admin'){
+                                %> 
+                                <input type="text" class="form-control" required name="country_code" placeholder="+966" value="<%= data.country_code %>" 
+                                readonly="readonly" style="pointer-events:none;">   
+                                <%  
+                                }else{ %> 
+                                    <select tabindex="2" id="country_code" name="country_code" required="required" class="form-control select2" >
+                                        <%- getCountryCodes(data.country_code) %>
+                                    </select>
+                                <% 
+                                }   
+                                %>   
+                               
+                        
+                        </div>
+                        <div class="col-md-8"> 
+                            <input type="text" class="form-control" pattern="[0-9]{7,10}" required name="mobile" placeholder="Contact Number" value="<%= data.mobile %>" <% if(currentUser.role != 'admin'){ %> readonly="readonly" style="pointer-events:none;" <%  } %>> 
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4"> 
+                    <label for="field-2" class="control-label">Date Of Birth<span class="text-danger">*</span></label> 
+                    <div class="has-feedback">
+                        <input type="text" class="form-control datepicker" required name="birth_date" value="<%= data.birth_date %>" placeholder="Date Of Birth">
+                        <i class="fa fa-calendar-check-o form-control-feedback l-h-34"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row form-group">
+                <div class="col-md-4"> 
+                    <label for="field-1" class="control-label">Gender<span class="text-danger">*</span></label><br>
+                    <label class="radio-inline"><input type="radio" <%= (data.gender==1)?'checked=checked':'' %>  value=1 name="gender">Male</label>
+                    <label class="radio-inline"><input  <%= (data.gender==2)?'checked=checked':'' %> type="radio" value=2 name="gender">Female</label>
+                </div>
+            </div>
+            
+            <div class="row form-group justify-content-end"> 
+                <button type="submit" class="btn btn-primary waves-effect waves-light ladda-button">Submit</button>
+            </div>
+    </form>
+</div>

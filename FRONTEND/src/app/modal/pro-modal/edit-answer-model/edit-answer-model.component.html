@@ -1,0 +1,31 @@
+<form [formGroup]="answerForm" (ngSubmit)="onSubmit()" autocomplete="off">
+  <div class="alert-popup">
+    <div class="popup-header">
+      <h4 class="popup-title">Editing answer</h4>
+    </div>
+    <div class="popup-body text-start">
+      <div class="row">
+        <div class="col-md-12 col-sm-12">
+          <div class="form-group">
+            <div class="message-textarea">
+              <textarea maxlength="500"
+                [ngClass]="{ 'red-border': submitted && f['answer'].errors && [f['answer'].errors['required'] || f['answer'].errors['pattern']]}"
+                formControlName="answer" rows="8" class="form-control fs-px-14 textarea-field"></textarea>
+              <span class="error-text" *ngIf="submitted && f['answer'].errors && f['answer'].errors['required']">Please
+                enter
+                the answer.</span>
+              <span class="error-text" *ngIf="submitted && f['answer'].errors && f['answer'].errors['pattern']">Please
+                enter
+                valid answer.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="popup-footer text-end">
+      <button type="button" class="btn btn-outline-primary" value="Cancel"
+        (click)="closeDialog(false)">Cancel</button>
+      <button type="submit" class="btn btn-primary" value="Submit">Submit</button>
+    </div>
+  </div>
+</form>

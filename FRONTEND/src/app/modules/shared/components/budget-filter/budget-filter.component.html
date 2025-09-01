@@ -1,0 +1,15 @@
+<div class="price-filter-wrapper">
+  <p class="search-area-text" *ngIf="pageName === 'providerFilter'"> Budgetary preferences </p>
+  <form class="mt-4">
+    <div *ngFor="let price of priceRange" class="pricecheckbox-filter-wrapper">
+      <label class="custom-checkbox">
+        <input type="radio" class="check_active form-control" (click)="onPriceChange(price)" [ngClass]="{
+            active: priceCheckbox == price.value
+          }" name="priceFilter" [value]="price.value" />
+        <span class="custom-checkbox-label">
+          {{ price.name }}
+        </span>
+      </label>
+    </div>
+  </form>
+</div>

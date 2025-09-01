@@ -1,0 +1,193 @@
+<div detect-scroll (onScroll)="scrollHandler($event)"  class="
+    col-12 col-xl-10
+    padding-top-wrapper
+    d-flex flex-column flex-lg-row
+    align-items-lg-end
+    text-color-a5a5a5
+    fs-px-14
+    que-ans-tab
+  ">
+  <!-- [bottomOffset]="500"  temp comment-->
+  <div class="form-group mb-0 w-25">
+    <ng-select class="show-filter-dropdown custom-grey filter-dropdown-wrapper" 
+      [closeOnSelect]="true"
+      id="formGroupSortBy"
+      [clearable]="false" 
+      [searchable]="false"
+      [items]="sortArr"
+      bindLabel="name"
+      bindValue="value"
+      [(ngModel)]="queParam.s"
+      (change)="getQAList()"
+      >
+    </ng-select>
+    <!-- <select style="height: 30px; padding: 0.175rem 0.5rem" class="form-control" id="formGroupSortBy"
+      [(ngModel)]="queParam.s" (change)="getQAList()">
+      <option [value]="stype.value" *ngFor="let stype of sortArr">
+        {{ stype.name }}
+      </option>
+    </select> -->
+  </div>
+  <a class="fs-px-14 pb-2 pe-lg-3 me-lg-2 cursor-pointer new-que w-32"
+    *ngIf="userRoles.includes(currentUser.role)"
+    (click)="showAddQuestionField = !showAddQuestionField; newQuestionSubmitted = false; newQuestion = ''">New question</a>
+  <a *ngIf="!userRoles.includes(currentUser.role)" class="fs-px-14 pb-2 pe-lg-3 me-lg-2 w-32"></a>
+  <div class="form-group has-search position-relative mb-0 pe-lg-4">
+    <!-- <label for="formGroupSortBy" class="bold text-666">Search: </label> -->
+    <input style="position: relative; text-indent: 0rem; height: 30px;width: 100%; margin-left: auto;" type="text" class="form-control"
+      placeholder="Search questions, answers" [(ngModel)]="searchInput" (ngModelChange)="searchOutput.next($event)" />
+    <!-- <img class="search-icon" src="assets/img/search-mediabook.svg" /> -->
+    <div class="img-wrapper">
+      <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g opacity="0.8">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M14.8789 15.406L11.476 11.717C12.3888 10.5793 12.9414 9.0949 12.9414 7.47262C12.9414 3.90145 10.2619 1 6.97069 1C3.67645 1 1 3.90473 1 7.47262C1 11.0405 3.67948 13.9452 6.97069 13.9452C8.46717 13.9452 9.8365 13.3462 10.8859 12.3566L14.2888 16.0456C14.3696 16.1331 14.4783 16.1802 14.5839 16.1802C14.6894 16.1802 14.7981 16.1365 14.8789 16.0456C15.0404 15.8706 15.0404 15.581 14.8789 15.406ZM1.83551 7.47252C1.83551 4.40277 4.13929 1.90875 6.96794 1.90875C9.79947 1.90875 12.1002 4.40622 12.1002 7.47252C12.1002 10.5388 9.79947 13.0397 6.96794 13.0397C4.13929 13.0397 1.83551 10.5423 1.83551 7.47252Z"
+            fill="white" />
+          <path
+            d="M14.8789 15.406L15.2465 15.067L15.2464 15.0669L14.8789 15.406ZM11.476 11.717L11.086 11.4041L10.8167 11.7397L11.1084 12.056L11.476 11.717ZM10.8859 12.3566L11.2534 12.0176L10.9107 11.646L10.5429 11.9928L10.8859 12.3566ZM14.2888 16.0456L13.9213 16.3847L13.9216 16.385L14.2888 16.0456ZM14.8789 16.0456L14.5113 15.7066L14.5053 15.7134L14.8789 16.0456ZM15.2464 15.0669L11.8435 11.378L11.1084 12.056L14.5114 15.745L15.2464 15.0669ZM11.8659 12.0299C12.8497 10.8038 13.4414 9.20911 13.4414 7.47262H12.4414C12.4414 8.98069 11.9278 10.3548 11.086 11.4041L11.8659 12.0299ZM13.4414 7.47262C13.4414 3.6639 10.5751 0.5 6.97069 0.5V1.5C9.94869 1.5 12.4414 4.13899 12.4414 7.47262H13.4414ZM6.97069 0.5C3.36292 0.5 0.5 3.66752 0.5 7.47262H1.5C1.5 4.14193 3.98998 1.5 6.97069 1.5V0.5ZM0.5 7.47262C0.5 11.2779 3.3661 14.4452 6.97069 14.4452V13.4452C3.99285 13.4452 1.5 10.8031 1.5 7.47262H0.5ZM6.97069 14.4452C8.6049 14.4452 10.0944 13.7902 11.2289 12.7204L10.5429 11.9928C9.57857 12.9021 8.32944 13.4452 6.97069 13.4452V14.4452ZM10.5184 12.6956L13.9213 16.3847L14.6563 15.7066L11.2534 12.0176L10.5184 12.6956ZM13.9216 16.385C14.0918 16.5691 14.3313 16.6802 14.5839 16.6802V15.6802C14.6254 15.6802 14.6475 15.697 14.656 15.7063L13.9216 16.385ZM14.5839 16.6802C14.8277 16.6802 15.0739 16.5788 15.2526 16.3779L14.5053 15.7134C14.5223 15.6942 14.5511 15.6802 14.5839 15.6802V16.6802ZM15.2465 16.3846C15.5845 16.0181 15.5845 15.4335 15.2465 15.067L14.5114 15.7449C14.5049 15.7379 14.502 15.7318 14.5008 15.7288C14.4998 15.726 14.5 15.7252 14.5 15.7258C14.5 15.7264 14.4998 15.7256 14.5008 15.7228C14.502 15.7198 14.5049 15.7137 14.5114 15.7067L15.2465 16.3846ZM2.33551 7.47252C2.33551 4.64036 4.45246 2.40875 6.96794 2.40875V1.40875C3.82611 1.40875 1.33551 4.16517 1.33551 7.47252H2.33551ZM6.96794 2.40875C9.48591 2.40875 11.6002 4.64339 11.6002 7.47252H12.6002C12.6002 4.16904 10.113 1.40875 6.96794 1.40875V2.40875ZM11.6002 7.47252C11.6002 10.3021 9.48552 12.5397 6.96794 12.5397V13.5397C10.1134 13.5397 12.6002 10.7756 12.6002 7.47252H11.6002ZM6.96794 12.5397C4.45285 12.5397 2.33551 10.3051 2.33551 7.47252H1.33551C1.33551 10.7794 3.82572 13.5397 6.96794 13.5397V12.5397Z"
+            fill="white" />
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="que-ans-tab-wrapper" *ngIf="showAddQuestionField">
+  <div class="col ps-md-16 pt-4">
+    <ng-container>
+      <form #newQuestionForm="ngForm" (ngSubmit)="addNewQuestion()">
+        <div class="row">
+          <div class="col-md-12 col-sm-12 pe-0">
+            <div class="d-flex justify-content-between">
+              <div class="text-danger">
+
+              </div>
+            </div>
+            <div class="d-flex justify-content-between">
+              <div class="text-danger"
+                *ngIf="newQuestionSubmitted && (questionField.invalid || questionField.pristine)">
+                <span *ngIf="questionField.hasError('required')">Enter your question here</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea maxlength="500" #questionField="ngModel" class="form-control comment-textbox fs-px-14" id="comments"
+                name="comment" [(ngModel)]="newQuestion" placeholder="Enter your question here" rows="5" required
+                [ngClass]="{ 'is-invalid': newQuestionSubmitted && questionField.hasError('required')}"></textarea>
+            </div>
+          </div>
+          <div class="col-md-8 col-sm-6 mt-3">
+            <div class="fs-px-12 mb-1">
+              Posting publicly as
+              <a
+              [routerLink]="
+                (proUserRoles.indexOf(user?.role) > -1 ? '/pro' : '') +
+                '/user/' +
+                user?.username
+              "
+              >
+              <!-- {{ currentUser | json }} -->
+              {{  currentUser.role !== 'user_basic' ? currentUser?.business?.name?.name : 
+              (currentUser?.first_name + " " + currentUser?.last_name?.charAt(0)?.toUpperCase() + ".") }}
+              </a
+            >
+            </div>
+          </div>
+          <div class="col-md-4 col-sm-6 d-flex justify-content-end mt-3 comment-btns-row">
+            <button type="button" class="btn btn-outline-primary me-3" (click)="cancelNewQuestion()">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary ms-0">
+              Submit
+            </button>
+          </div>
+        </div>
+      </form>
+    </ng-container>
+  </div>
+</div>
+<div class="question-outside">
+  <ng-container *ngIf="questionAnswerList?.length > 0">
+    <ng-container *ngFor="let questionAnswer of questionAnswerList; let i = index">
+      <div class="question">
+        <div class="que-inner">
+          <h6 class="fs-px-14 text-666 mb-3" style="font-weight: 500;word-break: break-all;"><span class="head">Q:
+            </span><span>{{questionAnswer?.question}}</span></h6>
+            <div class="detail fs-px-14 text-666"><span class="head">By: </span>
+              <span class="pro-badge"
+                *ngIf="proUserRoles.includes(questionAnswer?.user?.role)">pro</span>
+              <a
+                [routerLink]="(proUserRoles.indexOf(questionAnswer?.user?.role) > -1 ? '/pro' : '') + '/user/' + questionAnswer?.user?.username"
+                class="ps-1">
+                {{questionAnswer?.user?.role !== 'user_basic' ? questionAnswer?.user?.business_name : (questionAnswer?.user?.first_name + " " + questionAnswer?.user?.last_name?.charAt(0)?.toUpperCase() + ".")}}</a>
+                <!-- {{ questionAnswer?.user?.role !== 'user_basic' ? business?.name?.name : (currentUser?.first_name + " " + currentUser?.last_name?.charAt(0)?.toUpperCase() + ".") }}</a> -->
+              <span class="date d-inline-block ps-4">{{questionAnswer.created | date: "MMMM d, y"}}</span>
+            </div>
+          <p class="fs-px-14 text-666 mt-3 mb-0 ans"><span class="head">A: </span><span>{{questionAnswer?.answer ?
+              questionAnswer?.answer : '<'+'Response is pending>'}}</span>
+              <a class="fs-px-14 cursor-pointer edit" *ngIf="questionAnswer.answer != '' && user?._id == currentUser?._id"
+              (click)="showEditAnswerModel(questionAnswer?._id,questionAnswer)">Edit</a>
+              <a class="fs-px-14 cursor-pointer reply" *ngIf="questionAnswer.answer == '' && user?._id == currentUser?._id"
+                (click)="showReplayModel(i)">Reply</a>
+            </p>
+        </div>
+      </div>
+      <div class="que-ans-tab-wrapper" *ngIf="questionAnswer?.showReplay">
+        <div class="col ps-5 pt-0 mt-3 pt-1">
+          <form #answerForm="ngForm"
+            (ngSubmit)="questionAnswer.submitted = true; answerForm.form.valid && answerTheQuestion(questionAnswer, questionAnswerList.indexOf(questionAnswer))  ">
+            <div class="row">
+              <div class="col-md-12 col-sm-12 pe-0">
+  
+                <div class="d-flex justify-content-between">
+                  <div class="text-danger" *ngIf="
+                  questionAnswer.submitted && (answer.invalid || answer.pristine)">
+                    <span *ngIf="answer.hasError('required')">Please enter the answer.</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <textarea maxlength="500" class="form-control comment-textbox fs-px-14" id="comments" name="comment" #answer="ngModel"
+                    placeholder="Enter answer here" rows="5" required [(ngModel)]="questionAnswer.replay"
+                    [value]="replayAnswerText" [ngClass]="{
+                    'is-invalid':
+                    questionAnswer.submitted && answer.hasError('required')
+                  }"></textarea>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-6 mt-3">
+                <div class="fs-px-12 mb-1">
+                  Posting publicly as
+                  <a [routerLink]="
+                    (proUserRoles.indexOf(user?.role) > -1 ? '/pro' : '') +
+                    '/user/' +
+                    user?.username
+                  ">
+                    <!-- {{ currentUser | json }} -->
+                    {{ currentUser.role !== 'user_basic' ? business?.name?.name :
+                    (currentUser?.first_name + " " + currentUser?.last_name?.charAt(0)?.toUpperCase() + ".") }}
+                  </a>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-6 d-flex justify-content-end mt-3 comment-btns-row">
+                <button type="button" class="btn text-success mb-3 me-0" (click)="questionAnswer.showReplay = false">
+                  Cancel
+                </button>
+                <button type="submit" class="btn mb-3 ms-0">
+                  Submit
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-container *ngIf="questionAnswerList && !questionAnswerList?.length">
+    <div class="no-data-available py-10 mt-5">
+      <div class="row w-100">
+        <div class="col-xl-9 col-12">
+            <h3 class="mb-4">{{ queParam.f !== undefined || queParam.s != 1 ? 'No matches found.' : 'No question have been posted.' }} </h3>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

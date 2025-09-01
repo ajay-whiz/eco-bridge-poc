@@ -1,0 +1,6 @@
+#!/bin/bash
+[ ! -d "/var/www/epam/uploads/" ] && cd /var/www/epam && mkdir uploads
+[ ! -d "/var/www/epam/uploads/temp" ] && cd /var/www/epam/uploads && mkdir temp
+[ ! -d "/var/www/epam/uploads/thumb" ] && cd /var/www/epam/uploads && mkdir thumb
+chown -R ubuntu:ubuntu /var/www/epam/
+chmod -R 0777 /var/www/epam/uploads/

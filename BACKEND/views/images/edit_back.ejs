@@ -1,0 +1,124 @@
+
+
+
+<% layout('layouts/admin') %>
+<div class="row">
+    <div class="col-sm-12">  
+        <h4 class="page-title ">Edit Image</h4>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/image">Media/Images</a>
+            </li>
+            <li><a href="/image">Bulk Actions</a></li>
+            <li class="active">Edit Image</li>
+        </ol>
+    </div>
+</div>
+<% 
+let cssClass    =   '';
+if(data.is_promotion == false){
+    cssClass    =   'none';
+ }else{
+    cssClass    =   'block';
+ }
+ %>
+
+<div class="row card-box">
+    <form  method="post" role="form" enctype="multipart/form-data">
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Title<span class="text-danger">*</span></label>
+                <input type="text" tabindex="1" class="form-control" required name="title" placeholder="Title" value="<%= data.title %>">
+            </div>
+            <div class="col-md-6"> 
+                <h3>Title: <%= data.title %></h3>
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Description<span class="text-danger">*</span></label>
+                <textarea class="form-control" tabindex="2" name="description" placeholder="Description" rows ="6"><%= data.description %></textarea>
+            </div>
+            <div class="col-md-6"> 
+                <label for="field-2" class="control-label">Add Image</label> 
+                <input type="file" id="picture" tabindex="3" name="picture">
+                <label for="picture" style="width:100%; height:34px; position: absolute; top: 24px; z-index:99"></label>
+                <span class="file_name"> 
+                </span><br/>
+                <div class="m-t-15">
+                    <a href="<%= data.picture_url %>" title="Image" class="image-popup"> 
+                        <img src="<%= data.picture_url %>" width="100">
+                    </a>
+                </div>
+            </div> 
+        </div>
+        <div class="row form-group">
+        
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Tags<span class="text-danger">*</span></label><br/>
+                <input id="tagPlaces" type="text" tabindex="4" class="form-control" required name="tags" data-role="tagsinput" placeholder="Image Tags" value="<%= data.tags %>">
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6"> 
+                <label for="field-1" class="control-label">Industry<span class="text-danger">*</span></label>
+                <select  id="category" name="category" required="required" class="form-control" >
+                    <option value="">Select Industry</option>
+                    <option value="Beauty & Anti-aging" <% if(data.category == 'Beauty & Anti-aging'){ %> selected <% } %>>Beauty & Anti-aging</option>
+                    <option value="Healthy Eating, Nutrition & Weight Loss" <% if(data.category == 'Healthy Eating, Nutrition & Weight Loss'){ %> selected <% } %>>Healthy Eating, Nutrition & Weight Loss</option>
+                    <option value="Wellness Tourism (spa and wellness)" <% if(data.category == 'Wellness Tourism (spa and wellness)'){ %> selected <% } %>>Wellness Tourism (spa and wellness)</option> 
+                    <option value="Fitness & Mind-Body" <% if(data.category == 'Fitness & Mind-Body'){ %> selected <% } %>>Fitness & Mind-Body</option>   
+                    <option value="Preventative & Personalized Medicine and Public Health" <% if(data.category == 'Preventative & Personalized Medicine and Public Health'){ %> selected <% } %>>Preventative & Personalized Medicine and Public Health</option> 
+                    <option value="Alternative & Complementary Medicine" <% if(data.category == 'Alternative & Complementary Medicine'){ %> selected <% } %>>Alternative & Complementary Medicine</option> 
+                    <option value="Wellness Lifestyle Real Estate" <% if(data.category == 'Wellness Lifestyle Real Estate'){ %> selected <% } %>>Wellness Lifestyle Real Estate</option> 
+                    <option value="Spa Industry" <% if(data.category == 'Spa Industry'){ %> selected <% } %>>Spa Industry</option> 
+                    <option value="Thermal/Mineral Springs" <% if(data.category == 'Thermal/Mineral Springs'){ %> selected <% } %>>Thermal/Mineral Springs</option> 
+                    <option value="Workplace Wellness" <% if(data.category == 'Workplace Wellness'){ %> selected <% } %>>Workplace Wellness</option> 
+                </select>
+            </div>
+            <!-- <div class="col-md-6">
+                <label for="field-1" class="control-label">Banner Image<span class="text-danger">*</span></label>
+                <input type="radio" required name="is_banner" tabindex="6" value="true"  <% if(data.is_banner == true){ %> checked="checked" <% } %>> Yes
+                <input type="radio" required name="is_banner" tabindex="7" value="false" <% if(data.is_banner == false){ %> checked="checked" <% } %>> No
+            </div> -->
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Is Gallery?<span class="text-danger">*</span></label>
+                <input type="radio" tabindex="8" required name="is_gallery" value="true"  <% if(data.is_gallery == true){ %> checked="checked" <% } %>> Yes
+                <input type="radio" tabindex="9" required name="is_gallery" value="false" <% if(data.is_gallery == false){ %> checked="checked" <% } %>> No
+            </div>
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Link<span class="text-danger">*</span></label>
+                <input type="url" tabindex="10" class="form-control" required name="link" placeholder="Link" value="<%= data.link %>">
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Is this a paid ad image?<span class="text-danger">*</span></label>
+                <input type="radio" required name="is_promotion" tabindex="11" value="true" id="is_promotion1" onclick="myFunction('is_promotion1')" <% if(data.is_promotion == true){ %> checked="checked" <% } %>> Yes
+                <input type="radio" required name="is_promotion" tabindex="12" value="false" id="is_promotion2" onclick="myFunction('is_promotion2')" <% if(data.is_promotion == false){ %> checked="checked" <% } %>> No
+            </div>
+            <div class="col-md-6" id="promotion_title" style="display:<%= cssClass %>">
+                <label for="field-1" class="control-label">Label<span class="text-danger">*</span></label>
+                <input type="text" tabindex="13" class="form-control" name="promotion_title" placeholder="Label" value="<%= data.promotion_title %>">
+            </div>
+        </div>
+        <div class="row form-group"> 
+            <button type="submit" class="btn btn-info pull-right waves-effect waves-light ladda-button">Submit</button>
+        </div>
+    </form>
+</div>
+
+<script> 
+
+    function myFunction(id) { 
+        var x = document.getElementById("promotion_title"); 
+        var isPromotion = document.getElementById(id).value;  
+        if (isPromotion == 'true') {
+            x.style.display = "block"; 
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>

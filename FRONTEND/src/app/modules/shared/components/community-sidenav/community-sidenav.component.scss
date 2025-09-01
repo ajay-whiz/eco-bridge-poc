@@ -1,0 +1,43 @@
+.border{
+    border: 1px solid #D3D3D3; 
+    min-height: 200px;
+    border-radius: 4px;
+}
+.list-item a{
+    color: #000000;
+}
+.active{
+    
+}
+.list-item a:hover{
+    color:#3aa757
+}
+
+.menu-notification {
+    li{
+        display: block;
+        padding: 0;
+        text-align: left;
+        &:first-child{
+            padding-top: 2px;
+        }
+    }
+    a{
+        font-family: Roboto,sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 158%;
+        padding: 6px 10px;
+        color: #333;
+        display: block;
+        &.active,&:hover{
+            color:#3aa757;
+            font-weight: 500;
+        }
+    }
+}
+.tooltip-container{
+    white-space: nowrap;
+    min-width: max-content;
+}

@@ -1,0 +1,311 @@
+<ng-template #loaderScreen>
+  <div class="upload-page bg-white border rounded">
+    <div class="page-loader">
+      <div class="theme-loader"></div>
+    </div>
+  </div>
+</ng-template>
+<ng-container *ngIf="!loading; else loaderScreen">
+  <div class="upload-page bg-white border rounded">
+    <h5 class="fs-px-20 fw-light pt-7 px-5 text-333 mb-0" *ngIf="proUserRoles?.indexOf(user?.role) === -1">
+      Upload Images(s)
+    </h5>
+    <h5 class="fs-px-20 fw-light pt-7 px-5 text-333 mb-0" *ngIf="proUserRoles?.indexOf(user?.role) > -1">
+      Upload media
+    </h5>
+    <div class="row"></div>
+    <form [formGroup]="uploadMbItemsForm" (ngSubmit)="onSubmit()" autocomplete="off">
+      <div class="row p-5">
+        <div class="col-md-5 col-lg-4">
+          <div class="upload-image">
+            <div class="upload-image-box" (click)="getUploadImage()">
+              <img class="image" *ngIf="selectedImg > -1" [src]="mbItems?.at(selectedImg)?.controls?.image_url?.value" />
+              <div class="plus-icon" #fileInput *ngIf="selectedImg === -1" appMBUploadDragAndDrop
+                (click)="$any(fileInput).value = null" (files)="fileChange($event)">
+                <div class="upload-box-wrap">
+                  <div class="plus"></div>
+                  <h5 class="upload-text">
+                    <span>Click on '+' or Drag & Drop images</span><br/>
+                    Accepted formats: Webp, JPEG, PNG, GIF<br/>
+                    Sizes: 20KB to 10MB.
+                  </h5>
+                  <input #fileInput #fileAuto (click)="$any(fileInput).value = null" style="visibility: hidden" type="file"
+                    (change)="fileChange($event)" id="getUploadImageFile" name="image"
+                    accept="image/jpg, image/jpeg, image/png, image/gif, image/webp" multiple />
+                </div>
+              </div>
+            </div>
+            <div class="border"></div>
+            <div class="grid upload-image-boxes-container m-0" formArrayName="mbItems">
+              <div *ngIf="diableUpload" class="col3 col3_sm-6_xs-6 upload-image-boxes first"
+                (click)="getUploadingImage()">
+                <div class="plus-small"></div>
+                <input style="visibility: hidden; height: 0" type="file" (click)="fileInput.value = null" #fileInput
+                  (change)="fileChange($event)" id="getUploadingImageFile" name="image"
+                  accept="image/jpg, image/jpeg, image/png, image/gif, image/webp" multiple />
+                <div class="upload-image-boxes-text">Click to add</div>
+              </div>
+              <ng-container *ngFor="let mbi of mbItems.controls; let i = index">
+                <div class="col3 col3_sm-6_xs-6 upload-image-boxes" [formGroupName]="i">
+                  <img class="upload-images" (click)="selectedImg = i" [class.active]="selectedImg === i" [ngClass]="mbi?.controls?.subject.invalid  ? 'disabled' : ''"
+                    [src]="mbi?.controls?.image_url?.value" />
+                  <img (click)="removeMbItem(i, mbi?.controls?._id?.value)" class="delete-icon" [ngClass]="fileStatuses[mbi.controls.file?.value.name] == 2 ? '' : doneBtnDisabled ?  'disabled' : ''"
+                    src="assets/img/delete.svg" *ngIf="!progress" />
+                    <ng-container *ngIf="fileStatuses[mbi.controls.file?.value.name] == 1">
+                      <progressbar [value]="imageUploadProgress" class="img-upload-progress"></progressbar>
+                    </ng-container>
+                  <!-- <div class="img-loading" *ngIf="mbi?.controls?.loader?.value">Loading..</div> -->
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+        <!-- modal upload images progress -->
+        <div class="modal show in d-block" id="myModal" style="opacity: 1; z-index: 9999999; background: #00000082"
+          *ngIf="progress">
+          <div class="modal-dialog" style="max-width: 618px !important">
+            <div class="modal-content">
+              <div class="modal-body p-0" style="height: 494px !important">
+                <div class="shadows">
+                  <div class="header">
+                    <div class="col-md-12">
+                      <h6 class="heading-text-size text-center">
+                        Uploading {{ totoalUploadingFileCount || 0 }} items
+                      </h6>
+                    </div>
+                  </div>
+                  <div class="header-sec">
+                    <div class="d-flex">
+                      <div class="col-md-8 p-0">
+                        <p class="sec-heading mb-0">{{ timeLeftMessage }}</p>
+                      </div>
+                      <!-- <div class="col-md-4 text-end">
+                        <a class="cancel-click text-end" (click)="goBack()"
+                          >CANCEL</a
+                        >
+                      </div> -->
+                    </div>
+                    <div class="col body-section w-100">
+                      <div
+                        [ngClass]="{'listing row': mbi.controls?.file?.value?.name != undefined && mbi.controls?.file?.value?.name != null && mbi.controls?.file?.value?.name != '', 'listingNone': mbi.controls?.file?.value?.name == undefined || mbi.controls?.file?.value?.name == null || mbi.controls?.file?.value?.name == ''}"
+                        *ngFor="let mbi of mbItems.controls; let i = index">
+                        <!-- <div class="row listingNone"
+                        *ngIf="mbi.controls?.file?.value?.name == undefined && mbi.controls?.file?.value?.name == null && mbi.controls?.file?.value?.name == ''"
+                      > -->
+                        <div class="col-md-1 ps-0">
+                          <!-- <img
+                          class="upload-images"
+                          (click)="selectedImg = i"
+                          [class.active]="selectedImg === i"
+                          [src]="mbi?.controls?.image_url?.value"
+                        /> -->
+
+                          <i class="fa fa-image grey"></i>
+                        </div>
+                        <div class="col-md-7 p-0">
+                          <p class="img-name w-100 text-truncate">
+                            {{ mbi.controls?.file?.value?.name }}
+                          </p>
+                        </div>
+                        <div class="col-md-2 text-center" *ngIf="!fileStatuses[mbi.controls.file?.value.name]">
+                          <i class="fa fa-circle-o text-secondary" aria-hidden="true"></i>
+                        </div>
+                        <div *ngIf="fileStatuses[mbi.controls.file?.value.name] == 1" class="col-md-2 text-center">
+                          <i class="fa fa-circle-o-notch fa-spin green" aria-hidden="true"></i>
+                        </div>
+                        <div class="col-md-2 text-center" *ngIf="fileStatuses[mbi.controls.file?.value.name] == 2">
+                          <i class="fa fa-check-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="col-md-2 p-0">
+                          <p class="img-name w-100 text-truncate">
+                            {{ mbi.controls?.file?.value?.size / 1024 / 1024 | number : '1.2-2' }} MB
+                          </p>
+                        </div>
+                        <!-- </div> -->
+                      </div>
+                    </div>
+
+                    <!-- <div class="col-12_sm-12_xs-12 buttons text-end mt-3 pb-4">
+                      <button
+                        type="button"
+                        [disabled]="!doneBtnEnable"
+                        class="btn btn-outline-primary vertical-centers"
+                        (click)="progress"
+                      >
+                        Done
+                      </button>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <ng-container *ngIf="progress">
+            <div class="w-100 d-flex flex-column justify-content-center align-items-center progress"
+                style="height: calc(100% - 50px)">
+              <h1 class="fs-px-24 fw-normal">Uploading {{progress/100}}/{{mbItems?.value?.length}}</h1>
+              <progressbar [value]="progress" style="width: 100%;" class="img-upload-progress progress-bar"
+                          [max]="mbItems?.value?.length * 100"></progressbar>
+            </div>
+            <div class="col-12_sm-12_xs-12 buttons text-end">
+              <button type="button" (click)="removeMultipleMbItem()" class="btn btn-outline-primary">Cancel
+              </button>
+            </div>
+          </ng-container> -->
+        <div class="col-md-7 ps-md-15">
+          <ng-container *ngIf="!progress">
+            <ng-container *ngIf="mbItems?.value?.length && selectedImg > -1">
+              <div class="upload-form" formArrayName="mbItems" [ngClass]="{
+                  'min-height':
+                    mbItems?.value?.length < 4 && mbItems?.value?.length !== 0,
+                  minheight: mbItems?.value?.length === 4
+                }">
+                <ng-container *ngFor="let mbi of mbItems.controls; let i = index">
+                  <ng-container [formGroupName]="i" *ngIf="i === selectedImg">
+                    <div class="mb-5">
+                      <div class="text-secondary fs-px-16 pb-2 fw-bold">
+                        Create/Edit Experience: Item {{ selectedImg + 1 }} of
+                        {{ mbItems?.value?.length }}
+                      </div>
+                      <div class="text-999 fs-px-14">
+                        Fields below help users find images via search.
+                      </div>
+                    </div>
+                    <div class="input">
+                      <label class="content-label">
+                        <span>Subject <span class="text-999 fw-normal fs-px-14 ms-1">(required)</span></span>
+                      </label>
+                      <input [attr.id]="'subject' + selectedImg" type="text" formControlName="subject"
+                        placeholder="Enter a subject to help users find this image" [ngClass]="{
+                          'red-border':
+                            (!mbi?.controls?.subject?.pristine &&
+                            mbi?.controls?.subject?.errors?.required) ||
+                            mbi?.controls?.subject.invalid
+                        }" required />
+                    </div>
+                    <!-- XP description change by nishant on 8/09/2022.EWO-2676 -->
+                    <!-- upload img description issue resolve by nishant on 14/09/2022.EWO-2682 -->
+                    <div class="input mT20">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <label class="content-label">Description <span class="text-999 fw-normal fs-px-14 ms-1">(optional)</span></label>
+                        <span class="content-helper-text">Image will remain in Staging status if fields are empty.</span>
+                      </div>
+                      <textarea [attr.id]="'description' + selectedImg" maxlength="3000" (keyup)="onKeyUp($event)"
+                        formControlName="description" rows="6" cols="40"
+                        class="textarea-field resize-none form-control textarea-height"
+                        placeholder="Tell the story behind this image."></textarea>
+                      <!-- upload img description issue resolve by nishant on 14/09/2022.EWO-2682 -->
+                      <span class="limitChars">{{ 3000 - numberOfCharacters }} remaining</span>
+                    </div>
+                    <div *ngIf="proUserRoles.indexOf(user?.role) > -1" class="input mT20">
+                      <label class="content-label">Tags <span class="text-999 fw-normal fs-px-14 ms-1">(optional)</span></label>
+                      <textarea formControlName="tags" name="tags" rows="6" cols="40" class="textarea-field resize-none"
+                        maxlength="500"
+                        placeholder="Tags enable search even though they are not visible to users. Use comma-separated words and phrases not used in the fields above."></textarea>
+                    </div>
+
+                    <div class="row w-100 mx-0">
+                      <div class="col-12 col-md-5 pt-3 px-0">
+                        <ng-container *ngIf="invalidImageRatio">
+                          <div class="f-14 d-flex">
+                            <span class="mt-0 me-1 f-18 text-danger">*</span> <span class="mt-01 text-danger">Banner image
+                              uploads are not allowed</span>
+                          </div>
+                        </ng-container>
+                        <ng-container *ngIf="!isValidMedia">
+                          <div class="text-danger fs-px-14">
+                            Please use JPG, JPEG or PNG files only
+                          </div>
+                        </ng-container>
+                        <ng-container *ngIf="!isValidLimit">
+                          <div class="text-danger fs-px-14">
+                            Account quota reached (500 images). Please delete old images before uploading more.
+                          </div>
+                        </ng-container>
+                      </div>
+                      <!-- image remove on cancel issue resolve  -->
+                      <div class="col-12 col-md-7 pt-3 buttons text-end upload-file-button-wrapper">
+                        <button type="button" (click)="goBack()" class="btn btn-outline-primary me-2">
+                          Cancel
+                        </button>
+                        <button type="button" class="btn btn-outline-primary me-2" *ngIf="mbItems?.value?.length > 1"
+                          (click)="selectedImg !== 0 && move(-1)" [disabled]="selectedImg === 0">
+                          Previous
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" (click)="move(1)" *ngIf="
+                            mbItems?.value?.length > 1 &&
+                            selectedImg !== mbItems?.value?.length - 1
+                          "
+                          [disabled]="mbi?.controls?.subject.invalid"
+                          title="{{mbi?.controls?.subject.invalid ? 'Required fields are shown in red.' : ''}}"
+                          >
+                          Next
+                        </button>
+                        <button class="btn btn-primary" type="submit" *ngIf="selectedImg === mbItems?.value?.length - 1"
+                          title="{{uploadMbItemsForm.invalid ? 'Required fields are shown in red.' : ''}}"
+                          [disabled]="uploadMbItemsForm.invalid || doneBtnDisabled">
+                          Done
+                        </button>
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </ng-container>
+            <ng-container *ngIf="!mbItems?.value?.length">
+              <div class="upload-form">
+                <div class="input">
+                  <label class="content-label">
+                    <span>Subject <span class="text-999 fw-normal fs-px-14 ms-1">(required)</span></span>
+                  </label>
+                  <div class="disabled-input input-fileds">
+                    Enter a subject to help users find this image
+                  </div>
+                </div>
+                <div class="input mT20">
+                  <div class="d-flex align-items-center justify-content-between mb-1 mb-md-0">
+                    <label class="content-label">Description <span class="text-999 fw-normal fs-px-14 ms-1">(optional)</span></label>
+                    <span class="content-helper-text">Image will remain in Staging status if fields are empty.</span>
+                  </div>
+                  <div class="disabled-textarea input-fileds disabled-textarea-height">
+                    Tell the story behind this image.
+                  </div>
+                </div>
+                <div *ngIf="proUserRoles?.indexOf(user?.role) > -1" class="input mT20">
+                  <label class="content-label">Tags <span class="text-999 fw-normal fs-px-14 ms-1">(optional)</span></label>
+                  <div class="disabled-textarea input-fileds">
+                    Tags enable search even though they are not visible to users.
+                    Use comma-separated words and phrases not used in the fields
+                    above.
+                  </div>
+                </div>
+                <div class="row w-100 mx-0">
+                  <div class="col-6 pt-3">
+                    <ng-container *ngIf="invalidImageRatio">
+                      <div class="f-14 d-flex">
+                        <span class="mt-0 ms-2 me-1 f-18 text-danger">*</span> <span class="mt-01">Banner image uploads
+                          are not allowed</span>
+                      </div>
+                    </ng-container>
+                    <ng-container *ngIf="!isValidMedia">
+                      <div class="text-danger">
+                        Please use JPG, JPEG or PNG files only.
+                      </div>
+                    </ng-container>
+                  </div>
+                  <div class="col-6 pt-3 buttons text-end w-100 upload-file-button-wrapper">
+                    <button type="button" class="btn btn-outline-primary" (click)="goBack()">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </form>
+    <p class="disclaimer-text px-5"><label class="fw-bold">Disclaimer</label>: In order to upload media, you must either own the rights to such media OR you must have permission or a license from the copyright holder. By uploading media, you also accept EWO's <span>Terms of Use</span>.</p>
+  </div>
+</ng-container>

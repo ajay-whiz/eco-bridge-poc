@@ -1,0 +1,230 @@
+<% layout('layouts/list1') %>
+
+ 
+
+<!-- <div class="row">
+    <div class="col-sm-12">
+        <% if(currentUser.role == 'access') { %>
+        <div class="btn-group pull-right m-t-15">
+            <button id="delsel" style="margin-right: 21px;"  href="javascript:;" class="btn btn-danger delete_any_item dropdown-toggle waves-effect waves-light"><i class="fa fa-trash"></i> Delete Selected Users</button>
+            <select id="role" tabindex="13" name="role" class="form-control " required="required">
+                <option value="">Filter By Role</option>
+                <% var roleDataA = data.roleData; 
+                var myrole = data.role;
+                for(var i=0; i < roleDataA.length; i++) { 
+                    if(roleDataA[i].slug != 'access') {
+                        if(roleDataA[i].slug == 'author') {
+                            %>
+                                        <option value="contributor" <% if(myrole=="contributor"){%>selected<% } %> >Author-Contributor</option>
+                                        <option value="staff" <% if(myrole=="staff"){%>selected<% } %> >Author-Staff</option>
+                            <%
+                                    }
+                                    else {
+                            %>
+                            <option value="<%= roleDataA[i].slug %>" <% if(myrole==roleDataA[i].slug){%>selected<% } %> ><%= roleDataA[i].name %></option>
+                            <%
+                                    }
+                    
+                    }
+                } %>
+            </select>
+        </div>
+        <% } %>
+        <h4 class="page-title  text-uppercase">User database</h4>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/">ePam Home</a>
+            </li>
+            <li class="active">Users database</li>
+        </ol>
+    </div>
+</div> -->
+
+
+
+
+<div class="row">
+    <div class="col-sm-12"> 
+        <div class="row ">
+            <div class="col-sm-4">
+                <h4 class="page-title  text-uppercase">USER DATABASE</h4>
+            </div>
+            <div class="col-sm-8">
+                <table class="table-bordered table imagetableHeader border-0">
+                    <thead>
+                        <tr> 
+                            <th class="text-right">
+                                <% if(currentUser.role == 'access') { %>
+                                <div class="btn-group pull-right">
+                                    <button id="delsel" href="javascript:;" class="btn btn-danger delete_any_item dropdown-toggle waves-effect waves-light"><i class="fa fa-trash"></i> Bulk Delete (2+)</button>
+                                    <!-- <a href="/user/pro/add" class="btn btn-success dropdown-toggle waves-effect waves-light">Add User <span class="m-l-5"><i class="fa fa-plus"></i></span></a>
+                                    -->
+                                </div>
+                                <% } %>
+                            </th>     
+                            <th style="width: 80px; padding: 0 5px !important;"> <a   href="/user/add" class="btn btn-success dropdown-toggle waves-effect waves-light">Add User <span class="m-l-5"><i class="fa fa-plus"></i></span></a>
+                            </th>                            
+                            <th class="text-right" style="background-color: #fff; position: relative;padding: 0 5px !important;">
+                                <div class="searchbox">
+                                    <button class="searchBtn searchBoxProButton" id="searchBoxUserButton"><i class="icon-magnifier"></i></button>
+                                    <input type="text" name="searchBoxUser" id="searchBoxUser" class="form-control rounded-4" placeholder="Search...">
+                                </div>
+                            </th>  
+                                                    
+                            <th class="text-right" style="background-color: #fff;width: 100px; padding: 0 !important;">
+                                <!-- <span>Scope of Search</span> -->
+                                <select class="" id="multi-select-demo" multiple="multiple">                                    
+                                    <option value="all" selected>All (fields)</option>
+                                    <option value="last_name" selected>Last name</option>
+                                    <option value="first_name" selected>First name</option>
+                                    <option value="uid" selected>UID</option>
+                                    <option value="role" selected>Role</option>
+                                    <option value="email" selected>Email</option>
+                                                                              
+                                </select>                    
+                            </th>   
+                            <th style="width: 120px; padding: 0 5px !important;" data-ftname="" class="ft_create_all_filter text-center">
+                                <a class="btn btn-secondary">Reset search</a> 
+                            </th>                           
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>              
+       
+    </div>
+</div>
+
+
+
+<div class="row mT30">
+    <div class="col-sm-12 ">
+        <div id="scroll-div2">
+            <input type="hidden" id="myrole" name="role" value="<%= myrole %>" />
+            <table id="datatable-users-list" class="table table-striped table-bordered" style="width: 100%;">
+                <thead>
+                    <tr>
+                        <!-- <th>User Photo</th> -->
+                        <th>Select</th>
+                        <th class="text-left" width="12%">Last Name</th>
+                        <th class="text-left" width="12%">First Name</th>
+                        <th class="text-left" width="8%">UID</th>
+                        <th class="text-left" width="10%">Role</th>
+                        <th class="text-left">Newsletter Opt-in</th>
+                        <th class="text-left">Email</th>                        
+                        <th class="text-left">Contact Number</th>
+                        <th class="text-left" width="10%">Created (PST)</th>                                                 
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function checkDisableButton() {
+    var $checkBoxes = $('.is_selected');
+    $checkBoxes.change(function () {
+        $('#delsel').attr('disabled', $checkBoxes.filter(':checked').length < 2);
+    });
+    $('.is_selected').change();
+}
+
+$(window).load(function(){
+
+    $('#role').on('change', function() {
+        var selectedValue = this.value;
+        
+        userListtable.ajax.reload();
+        
+    });
+
+
+    checkDisableButton();
+    setTimeout(checkDisableButton, 300);
+    setTimeout(checkDisableButton, 1000);
+    var chkArray = [];
+    $('#delsel').click(async function() {
+        $checkbox = $('.is_selected');
+        chkArray = await $.map($checkbox, (el) => {
+            if(el.checked) { return el.id };
+        });
+        console.log(chkArray)    
+        if (chkArray.length < 2) return;
+        $('#delsel').attr('attr-url','/user/deleteAll/?list='+chkArray.toString());
+    });
+})
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#multi-select-demo').multiselect({ allSelectedText: 'Search fields',
+        buttonText: function (options) {
+            if (options.length == 10) {
+             return 'Search fields (10)';
+         }else{
+            
+             var selected = 0;
+             options.each(function () {
+                 selected += 1;
+                });
+                if(selected==10)
+                return '10 selected';
+                else
+                return selected==0?'Filters: none':'Filters: '+((selected===9?(selected-1):selected));
+            }
+        }
+    
+        
+    });
+
+     //Search Functionality
+     $("#searchBoxUserButton").click(function(){
+        var searchString = $('#searchBoxUser').val();
+     //   var searchString = searchStrings.replace(/[^\w-\._\ ()]/gi, '');
+        $('#searchBoxUser').val(searchString);
+        var search_criteria = $('#multi-select-demo').val();
+        var search_criteria = search_criteria.join('_');
+    var qryStr = '&search_criteria='+search_criteria+'&search_string='+searchString;
+ 
+        $('#datatable-users-list').DataTable().ajax.url("/user/usersajax?"+qryStr).load();
+         
+    });
+       
+    });
+    $(document).on('change', '.multiselect-container :checkbox:first', function() {
+        $('#multi-select-demo').multiselect(this.checked ? 'selectAll' : 'deselectAll').multiselect('refresh');
+    });
+    $(document).on('change', '.multiselect-container :checkbox', function() {
+        if(this.checked) {
+            if($('.multiselect-container :checkbox:checked').length  == ($('.multiselect-container :checkbox').length - 1)) {
+                if(!$('.multiselect-container :checkbox:first').checked) {
+                    $('.multiselect-container :checkbox:first').prop("checked",true);
+                    $('.multiselect-selected-text').html('Filters: 4');
+                    var dataid = 'all';
+                    var selectArr = $('#multi-select-demo').val();
+                    var idx = $.inArray(dataid, selectArr);
+                    if (idx == -1) {
+                        selectArr.push(dataid);
+                    } 
+                    $('#multi-select-demo').val(selectArr);
+                }
+            }
+        } else {
+            $('.multiselect-container :checkbox:first').prop("checked",false);
+            
+            var dataid = 'all';
+            var selectArr = $('#multi-select-demo').val();
+            var idx = $.inArray(dataid, selectArr);
+            if (idx == -1) {
+              // selectArr.push(dataid);
+            } else {
+              selectArr.splice(idx, 1);
+            }
+            $('#multi-select-demo').val(selectArr);
+            
+        }
+    });
+</script>

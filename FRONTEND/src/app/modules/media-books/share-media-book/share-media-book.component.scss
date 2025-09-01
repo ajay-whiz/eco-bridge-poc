@@ -1,0 +1,1146 @@
+.invitees-title{
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 25px;
+  color: #333333;
+}
+.member_input_field{
+  width: 93%;
+}
+// share mediabook issue resolve by nishant on 15/09/2022.EWO-1720
+.font_22 {
+  font-size: 22px;
+  font-weight: lighter;
+}
+.text_14 {
+  font-size: 14px;
+  font-weight: bold;
+}
+.text-888 {
+  color: #888888;
+}
+// sharing MB issue by nishant on 15/09/2022.EWO-1720-NK
+.disabled-text {
+  color: #c4c4c4;
+  font-weight: 400;
+}
+.disabled-likes {
+  color: #c4c4c4 !important;
+  font-weight: 500 !important;
+}
+.user-invites-wrapper {
+  position: relative;
+}
+::ng-deep {
+
+  .email_status{
+    color: #666666;
+    font-weight: 400;
+    font-size: 12px;
+    margin-left: 15px;
+  }
+
+  .ng-select.custom-grey .ng-dropdown-panel {
+    font-size: 12px !important;
+  }
+
+  .share-media-dropdown {
+    .ng-value-container {
+      background: none !important;
+    }
+    .ng-dropdown-panel-items {
+      .ng-option-disabled {
+        .disabled {
+          color: #000000;
+          opacity: 0.8;
+        }
+      }
+    }
+    .ng-select .ng-arrow-wrapper .ng-arrow {
+      display: none;
+    }
+
+    .ng-option-disabled {
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    &.isSearchTerm {
+      .ng-clear-wrapper {
+        display: none;
+      }
+    }
+
+    &.isEmpty {
+      ng-dropdown-panel {
+        .ng-dropdown-panel-items {
+          .ng-option-disabled {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .ng-select .ng-arrow-wrapper .ng-arrow {
+      display: none;
+    }
+
+    .ng-dropdown-panel-items {
+      margin-bottom: 0px !important;
+    }
+  }
+
+  // Overlay
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
+
+  .invalid-feedback {
+    font-size: 14px;
+    bottom: -20px;
+    color: #929292;
+  }
+
+  .header-container {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 10px;
+  }
+
+  .text-danger {
+    color: #dc3545;
+    font-size: 14px;
+  }
+
+  .red-border {
+    border: 1px solid #dc3545;
+  }
+  .mat-mdc-tab-group{
+    box-shadow: none;
+  }
+  .mat-mdc-dialog-container {
+    background: #ffffff;
+    min-height: auto !important;
+  }
+  .popup-container {
+    position: relative;
+    background: #ffffff;
+    box-sizing: border-box;
+    border-radius: 5px;
+    z-index: 1050;
+    height: 100%;
+    // overflow-y: auto;
+
+    .popup-header {
+      border-bottom: 1px solid #3AA757;
+      text-align: left;
+      padding: 34px 48px 20px 42px;
+      position: relative;
+      h6{
+        font-weight: 300;
+        font-size: 16px;
+        line-height: 16px;
+        color: #666666;
+        margin-bottom: 0;
+        span{
+          font-weight: 500;
+          color: #333333;
+        }
+      }
+    }
+
+    // private mediabook share changes by nishant on 12/10/2022.EWO-1281-NK & share Mb scroll change by nishant on 20/10/2022.EWO-2816.
+    /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+    .mat-tab-body-content {
+      display: flex;
+      flex-flow: column;
+      height: 100%;
+    }
+    .popup-body {
+      padding: 35px 40px 0 40px;
+      max-height: 460px;
+      min-height: 460px;
+      // share Mb scroll change by nishant on 17/10/2022.EWO-2816. && share private MB helper text change for users by nishant on 18/10/2022.EWO - 2853
+      ::ng-deep { 
+        .private-message{
+          font-weight: 500;
+          font-size: 26px;
+          color: #a4a4a4;
+          padding: 0px;
+          margin-top: 10px;
+          position: absolute;
+          padding: 80px 85px 30px 45px;
+        }
+
+        .FullEmailList{
+          max-height: 760px !important;
+          min-height: 760px !important;
+          overflow: auto;
+          }
+          &::-webkit-scrollbar {
+            width: 3px;
+          }
+  
+          &::-webkit-scrollbar-thumb {
+            background-color: #cccccc;
+            border-radius: 5px;
+            border: 1px solid #cccccc;
+          }
+          // sharing MB issue by nishant on 15/09/2022.EWO-1720-NK
+          &::-webkit-scrollbar-track {
+            background-color: #f1f1f1;
+          }
+          .shortEmailList{
+          max-height: 460px !important;
+          min-height: 460px !important;
+          }
+          // share via email form size change by nishant on 20/10/2022.EWO-2816
+          .showFullEmail{
+            // overflow-y: auto;
+            // max-height: 300px;
+            // height: 300px;
+            // width: 85%;
+            // bottom: 19% !important;
+            // position: absolute;
+          }
+      }
+      
+      .mat-popup-bottom-btn {
+        margin-top: auto;
+      }
+      .input {
+        .content-label {
+          font-family: "Roboto";
+          font-style: normal;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 14px;
+          display: flex;
+          align-items: center;
+          color: #666666;
+          margin-bottom: 10px;
+        }
+
+        .error-message-wrapper {
+          text-align: right;
+          margin-top: 3px;
+          width: 85%;
+        }
+
+        .member-error-message-wrapper {
+          text-align: left;
+          padding: 3px 0 17px 12px;
+        }
+
+        .messages {
+          display: flex;
+          justify-content: space-between;
+
+          .text-danger {
+            max-width: 50%;
+            flex: 0 0 50%;
+            margin-top: 5px;
+            text-align: left;
+          }
+        }
+
+        .import {
+          width: 100%;
+          display: inline-block;
+          font-size: 12px;
+          color: #999999;
+          margin-top: 0px;
+        }
+
+        .imports {
+          width: 100%;
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 12px;
+          color: #999999;
+          margin-top: 8px;
+        }
+        .gmail-import-link {
+          margin-bottom: 17px;
+        }
+        input {
+          height: 40px;
+          background: #ffffff;
+          border: 1px solid #cccccc;
+          border-radius: 5px;
+          font-family: "Roboto", sans-serif;
+          font-style: normal;
+          font-weight: normal;
+          font-size: 14px;
+          color: #333333;
+          text-indent: 0;
+
+          ::-moz-placeholder {
+            color: #999999;
+          }
+
+          ::-webkit-placeholder {
+            color: #999999;
+          }
+
+          :-moz-placeholder {
+            color: #999999;
+          }
+
+          &:disabled {
+            background: #efefef;
+            pointer-events: none;
+          }
+        }
+      }
+
+      .image {
+        position: absolute;
+        top: 8px;
+        right: 18px;
+        background-image: url("/assets/img/down-arrow.svg");
+        background-repeat: no-repeat;
+        background-size: 11px auto;
+        background-position: right;
+        margin-right: 5px;
+      }
+
+      .position-relative {
+        position: relative;
+      }
+
+      .user-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        overflow-y: auto;
+        width: 100%;
+
+        &::-webkit-scrollbar {
+          width: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: #cccccc;
+          border-radius: 5px;
+          border: 1px solid #cccccc;
+        }
+        // sharing MB issue by nishant on 15/09/2022.EWO-1720-NK
+        &::-webkit-scrollbar-track {
+          background-color: #f1f1f1;
+        }
+
+        .action-dd {
+          .ng-dropdown-panel {
+            .ng-dropdown-panel-items {
+              .ng-option {
+                padding: 8px 12px !important;
+              }
+            }
+          }
+        }
+      }
+
+      .height {
+        height: 110px !important;
+      }
+
+      .dynamicHeightForContent {
+        max-height: 140px;
+        min-height: 140px;
+        overflow: auto;
+      }  
+      // filter emails height change by nishant on 27/10/2022.EWO-2816
+      .dynamicHeightMore{
+        max-height: 140px;
+        min-height: 140px;
+        overflow: auto;
+        padding-right: 32px;
+      }
+      .dynamicHeightLess{
+        max-height: 140px;
+        min-height: 140px;
+        overflow: auto;
+        padding-right: 32px;
+      }
+
+      .full-list{
+        padding-right: 32px;
+      }
+
+    ::ng-deep{
+      .FullMail{
+        overflow-y: auto;
+        }
+        .shortMail{
+        max-height: 140px;
+        min-height: 140px;
+        }
+    }
+
+      .current-invitees {
+        font-size: 14px;
+        color: #333333;
+        padding: 13px 0px 16px;
+        font-weight: 500;
+        .ng-select-container {
+          min-width: auto;
+          width: auto;
+        }
+      }
+
+      .currently-shared {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+      }
+
+      table {
+        width: 100%;
+
+        tr {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 10px;
+
+          td {
+            display: flex;
+            align-items: center;
+
+            .user-img {
+              width: 24px;
+              height: 24px;
+              margin-right: 5px;
+              border-radius: 99%;
+              border: 1px solid #ccc;
+            }
+
+            .user_name {
+              font-size: 14px;
+              color: #333333;
+              margin-left: 5px;
+              // text-transform: capitalize;
+            }
+          }
+        }
+      }
+
+      .user {
+        display: flex;
+        flex-direction: row;
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+        cursor: pointer;
+        margin-bottom: 5px;
+      }
+
+      .remove-user {
+        margin-left: 11px;
+      }
+
+      .mt-15 {
+        margin-top: 15px;
+      }
+
+      .input-message {
+        float: right;
+        color: #3aa757;
+        font-size: 14px;
+        font-family: Roboto, serif;
+        font-style: normal;
+      }
+
+      .textarea-field {
+        transition: all 0.3s;
+        height: 10rem;
+        border-radius: 7px;
+        border: 1px solid #d2d5d8;
+        font-size: 16px;
+        width: 100%;
+        text-indent: 0;
+        padding: 1rem 1rem 2rem 1rem;
+        position: relative;
+        color: #999999;
+      }
+    }
+
+    .switch-container {
+      margin: 15px 0;
+      display: flex;
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 36px;
+        height: 20px;
+        margin-right: 5px;
+
+        input {
+          opacity: 0;
+          width: 0;
+          height: 0;
+        }
+
+        input:checked + .slider {
+          color: #3aa757;
+          border: 1px solid #3aa757;
+
+          &:before {
+            background-color: #3aa757;
+          }
+        }
+
+        input:focus + .slider {
+          box-shadow: 0 0 1px #3aa757;
+        }
+
+        input:checked + .slider:before {
+          -webkit-transform: translateX(16px);
+          -ms-transform: translateX(16px);
+          transform: translateX(16px);
+        }
+
+        .slider {
+          position: absolute;
+          cursor: pointer;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: #fff;
+          -webkit-transition: 0.4s;
+          transition: 0.4s;
+          border: 1px solid #cccccc;
+
+          &:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 1px;
+            bottom: 1px;
+            background-color: #cccccc;
+            transition: 0.4s;
+          }
+        }
+
+        /* Rounded sliders */
+        .slider.round {
+          border-radius: 34px;
+        }
+
+        .slider.round:before {
+          border-radius: 50%;
+        }
+      }
+    }
+
+    .msg {
+      color: #999999;
+      width: 100%;
+      padding: 5px 0;
+      font-size: 16px !important;
+    }
+
+    .social-sites-buttons {
+      padding: 40px 0px 0 0;
+    }
+  }
+
+
+  .isBlur {
+    .ng-placeholder {
+      display: block !important;
+    }
+  }
+
+  @media screen and (max-width: 350px) {
+    .popup-container {
+      .btn {
+        min-width: 90px !important;
+      }
+    }
+  }
+
+  .social-image--wrapper {
+    width: 17px;
+    object-fit: contain;
+    margin-right: 15px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .custom-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    input[type="checkbox"] {
+      opacity: 0;
+      display: none;
+      // &:checked {
+      //   ~.custom-checkbox {
+      //     &:before {
+      //       color: #3EA65C;
+      //     }
+      //   }
+      // }
+    }
+    .social-item-name {
+      flex: 0 0 140px;
+      // width: 130px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666666;
+    }
+    .custom-checkbox {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      margin: 0;
+      // &::before {
+      //   content: "\f058";
+      //   font-family: FontAwesome;
+      //   color: #999999;
+      //   border-radius: 50px;
+      //   top: 0;
+      //   right: 0;
+      //   font-size: 20px;
+      // }
+    }
+  }
+  .mat-mdc-tab-header {
+    border: 0;
+    /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+    /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+    .mat-tab-list {
+      /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+      .mat-tab-labels {
+        // justify-content: center;
+        margin: 30px 0 0;
+        padding: 0 40px;
+      }
+      .mdc-tab-indicator {
+        background-color: #3aa757;
+      }
+    }
+    /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+    /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+    /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+    .mat-tab-label {
+      min-width: auto;
+      padding: 0 5px;
+      height: auto;
+      padding: 0 0 2px;
+      opacity: 1;
+      background-color: #fff !important;
+      /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+      .mat-tab-label-content {
+        color: #666666;
+      }
+      /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+      /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+      &.mat-tab-label-active {
+        background-color: #fff !important;
+        /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+        .mat-tab-label-content {
+          color: #3aa757;
+        }
+      }
+      /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+      + .mat-tab-label {
+        margin-left: 30px;
+        overflow: inherit;
+      }
+    }
+  }
+  /* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+  .mat-tab-label-container,
+  .mat-mdc-tab-header {
+    overflow: inherit !important;
+    z-index: 9;
+  }
+  .social-sites-wrapper {
+    padding: 0 40px;
+  }
+  // .btn {
+  //   padding: 10px;
+  //   min-width: 100px;
+  //   display: inline-block;
+  //   height: 40px;
+  //   text-align: center;
+  //   border-radius: 5px;
+  //   font-family: "Roboto", sans-serif;
+  //   font-style: normal;
+  //   font-weight: 500;
+  //   font-size: 16px;
+  //   text-transform: capitalize;
+  //   color: #fff;
+  //   line-height: 10px;
+
+  //   &.btn-submit,
+  //   &.btn-cancel {
+  //     background: #3ba757;
+  //     border: 1px solid #3ba757;
+
+  //     &:hover {
+  //       background: #fff;
+  //       color: #3ba757;
+  //       border: 1px solid #3ba757;
+  //     }
+
+  //     &.outline {
+  //       font-weight: 500;
+  //       font-size: 16px;
+  //       line-height: 10px;
+  //       background: #fff;
+  //       color: #3ba757;
+  //       min-width: 100px;
+  //       border: 1px solid #3ba757;
+  //       font-family: "Roboto", sans-serif;
+
+  //       &:hover {
+  //         color: #fff;
+  //         background: #3ba757;
+  //         order: 1px solid #3ba757;
+  //       }
+  //     }
+  //   }
+
+  //   &.btn-cancel {
+  //     margin-right: 10px;
+  //   }
+  // }
+
+  .import-member-label-wrapper {
+    width: 100%;
+    display: inline-block;
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+  }
+
+  // .social-item-label-wrapper {
+  //   padding-top: 2px
+  // }
+
+  .social-media-wrapper {
+    margin-top: 20px;
+  }
+
+  .social-media-icon-wrapper {
+    margin-top: 18px;
+  }
+}
+.ng-select.custom-grey .ng-select-container:hover {
+  box-shadow: unset !important;
+}
+.input .ng-select.custom-grey .ng-select-container:hover .ng-value-container .ng-placeholder {
+  color: #999999 !important;
+}
+.custom-checkbox-wrapper .social-item-name a {
+  cursor: pointer;
+  color: gray;
+}
+.custom-checkbox-wrapper .social-item-name a:hover {
+  color: #3aa757;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version.*/
+.mat-mdc-tab-header .mat-tab-label.mat-tab-label.mat-tab-label-content {
+  line-height: 100%;
+}
+.socialName {
+  display: inline-block;
+  min-width: 100px;
+}
+.headerblock {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+}
+.share-media-dropdown.email-dropdown {
+  width: 88%;
+  display: flex;
+  float: left;
+}
+.btnAdd {
+  float: right;
+  width: auto;
+  display: flex;
+  justify-content: end;
+  margin-top: 6px;
+}
+.btnAdd button {
+  background: #3aa757;
+  color: #fff;
+  border-radius: 100px;
+  height: 27.8px;
+  width: 27.8px;
+  border: unset;
+  font-size: 23px;
+}
+span.Fulllist {
+  color: #3aa757;
+  font-weight: normal;
+}
+html .span.Fulllist .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  padding: 10px 28px !important;
+}
+.Fulllist .ng-select.custom-grey .ng-select-container {
+  border: none;
+}
+
+.checkbox-label {
+  display: block;
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+.checkbox-label input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 15px;
+  width: 15px;
+  background-color: #fff;
+  border: 1px solid #cccccc;
+}
+
+/* On mouse-over, add a grey background color */
+.checkbox-label:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.checkbox-label input:checked ~ .checkmark {
+  background-color: #2196f3;
+  border: none;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.checkbox-label input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.checkbox-label .checkmark:after {
+  left: 5px;
+  top: 1px;
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+.input-group-text {
+  border: 1px solid #dee2e6;
+}
+.input-group-text .fa-times {
+  font-size: 12px;
+  font-weight: 300;
+}
+.HideshowList {
+  display: none !important;
+}
+input#userEmail {
+  width: 85%;
+  border-radius: 5px;
+  font-family: "Roboto", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  color: #333333;
+  text-indent: 0;
+  padding: 10px;
+  height: 36px;
+  &::placeholder{
+    color: #b5b5b5;
+  }
+}
+.minHeighList {
+  height: 175px !important;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+label.deleteSelected {
+  display: flex;
+  /* float: left; */
+}
+label.checkbox-label.allChecked {
+  display: flex;
+  float: left;
+}
+.checkbox-label .text-input {
+  position: relative;
+  height: 30px;
+  width: 250px;
+  opacity: 1;
+  top: -1px;
+  margin-right: 20px;
+  display: inline-block;
+}
+label.deleteSelected {
+  margin-bottom: 20px;
+}
+.social-media-icon-wrapper {
+  margin-top: 0px;
+  font-size: 12px;
+  margin-bottom: 22px;
+  margin-top: 22px;
+}
+.ng-select.custom-grey .ng-select-container .ng-value-label {
+  display: inline-block;
+  width: 122px;
+}
+.custom-checkbox-wrapper .social-item-name {
+  line-height: 1;
+  font-size: 14px;
+}
+.social-media-wrapper .socialName {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666666;
+}
+.ng-select.custom-grey .ng-select-container .ng-value-label {
+  font-size: 12px;
+}
+.selectDropdown .ng-select.custom-grey .ng-select-container .ng-value-container {
+  margin-right: 29px;
+  background-position: 97% 50%;
+}
+::ng-deep .ng-select.custom-grey .ng-select-container .ng-value-container .ng-placeholder{
+  color: #b5b5b5;
+}
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  box-shadow: none;
+}
+.checkbox-label svg:hover path {
+  fill: #3aa757;
+}
+.popup-container .popup-body .input .import:hover {
+  color: #3aa757;
+}
+.fulllist-box {
+  padding-top: 13px;
+}
+// Email hover
+.tooltip {
+  opacity: 1;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  // position: relative;
+  // display: inline-block;
+  // border-bottom: 1px dotted black;
+}
+.tooltiptext {
+  background-color: black;
+  color: white;
+  width: 20%;
+  text-align: center;
+  margin-left: 20%;
+  padding: 10px;
+}
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+}
+
+.tooltip:hover.tooltiptext {
+  visibility: visible;
+  background-color: red;
+}
+#onee:hover {
+  color: red;
+  background-color: yellow;
+}
+.tooltiplabel {
+  background-color: #fff;
+  border: 2px solid #ddd;
+}
+// .tooltip {
+//   position: relative;
+//   display: inline-block;
+//   opacity: 1;
+//   border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+// }
+
+/* Tooltip text */
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 227px;
+  background: #ffffff;
+  border: 1px solid #666666;
+  color: #666666;
+  font-size: 12px;
+  line-height: 14px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 0px;
+  left: -10px;
+  top: 27px;
+  font-weight: 400;
+
+  /* Position the tooltip text - see examples below! */
+  position: absolute;
+  z-index: 1;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+.tooltip .tooltiptext:after {
+  bottom: 100%;
+  left: 19%;
+  border: solid transparent;
+  content: "";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+.tooltip .tooltiptext:after {
+  border-color: rgba(136, 183, 213, 0);
+  border-bottom-color: #999;
+  border-width: 10px;
+  margin-left: -30px;
+}
+// .mat-tab-header .mat-tab-label, .mat-tab-header{ overflow: inherit !important;}
+.emailList table tr {
+  display: none !important;
+}
+// share mediabook issue resolve by nishant on 15/09/2022.EWO-1720 & share via email form size change by nishant on 20/10/2022.EWO-2816
+.emailList {
+  height: 122px;
+  overflow: auto;
+  padding: 2px 0;
+  &::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: #cccccc;
+    border-radius: 5px;
+    border: 1px solid #cccccc;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+  }
+}
+.email-body-btn {
+  position: absolute;
+  right: 43px;
+  bottom: 40px;
+}
+
+.no-data-found{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-right: -32px;
+  .empty-msg{
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 48px;
+    color: #CCCCCC;
+  }  
+}
+::ng-deep .invitee-dropdown {
+  &.ng-select {
+    &.action-dd {
+      .ng-select-container {
+        min-width: 80px;
+        .ng-value-label {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+  &.ng-dropdown-panel {
+    .ng-dropdown-panel-items {
+      .ng-option {
+        padding: 8px !important;
+        &.ng-option-marked {
+          background-color: transparent;
+          &.ng-option-selected {
+            background-color: #EFEFEF;
+          }
+          // &:hover {
+          //   background-color: transparent;
+          //   color: inherit;
+          // }
+        }
+        &.ng-option-disabled:hover{
+          background-color: transparent !important;
+        }
+      }
+    }
+    .ng-option-label {
+      font-size: 12px;
+    }
+  }
+} 
+.showRow{
+  display: flex !important;
+}
+
+.noShowRow{
+  display: none !important;
+}

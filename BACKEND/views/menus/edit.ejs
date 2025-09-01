@@ -1,0 +1,62 @@
+<style>
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    top: 4px;
+}
+</style>
+<% layout('layouts/admin') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Edit Menu</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li>
+                <a href="/menu">Menu</a>
+            </li>
+            <li class="active">Edit menu</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <form  method="post" role="form" enctype="multipart/form-data">
+                    
+            <div class="row form-group"> 
+                <div class="col-md-4"> 
+                    <label for="field-1" class="control-label">Menu Title<span class="text-danger">*</span></label> 
+                    <input type="text" class="form-control" value="<%= data.title %>" required name="title" placeholder="Menu Title"> 
+                </div> 
+                
+                <div class="col-md-4"> 
+                    <label for="field-2" class="control-label">Menu Icon Class<span class="text-danger">*</span></label> 
+                    <input type="text" class="form-control" value="<%= data.icon %>" required name="icon" placeholder="Menu Icon Class"> 
+                </div> 
+
+
+                <div class="col-md-4"> 
+                    <label for="field-3" class="control-label">Menu Slug<span class="text-danger">*</span></label> 
+                    <input type="text" class="form-control" readonly="readonly" value="<%= data.slug %>" required name="slug" placeholder="Menu Slug (Example: /user)"> 
+                </div> 
+            </div>
+
+
+            <div class="row form-group"> 
+                    <div class="col-md-4"> 
+                            <label for="dashboard_title" class="control-label">Dashboard Title<span class="text-danger">*</span></label> 
+                            <input type="text" class="form-control" value="<%= data.dashboard_title %>" required name="dashboard_title" placeholder="Dashboard Title"> 
+                    </div> 
+
+                    <div class="col-md-4"> 
+                        <label for="order" class="control-label">Menu Order<span class="text-danger">*</span></label> 
+                        <input type="number" min="0" class="form-control" value="<%= data.order %>" required name="order" placeholder="Menu Order"> 
+                    </div> 
+            </div>
+
+
+
+
+            
+            <div class="row form-group"> 
+                <button type="submit" class="btn btn-info pull-right waves-effect waves-light ladda-button" data-style="slide-left">Submit</button>
+            </div>
+    </form>
+</div>
+

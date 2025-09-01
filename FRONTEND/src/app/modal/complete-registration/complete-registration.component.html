@@ -1,0 +1,26 @@
+<div class="complete-register-popup register-finished alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Welcome to EWO</h4>
+  </div>
+  <div class="popup-body text-start">
+    <h3 class="user-name-title">Hello {{name}}.,</h3>
+    <p>Click on the button below to navigate to your Profile. You can initialize your avatar image and customize your profile there.</p>
+    <div class="finish-reg-container">
+      <button class="btn btn-outline-primary" [routerLink]="['/user/'+data?.username+ '/edit-profile']" (click)="closeDialog()">
+        Back
+      </button>
+      <button class="btn btn-primary" [routerLink]="['/user/'+data?.username]"
+      (click)="closeDialog()">
+        Go to profile
+      </button>
+    </div>
+    <div class="text-start mt-3">
+      <label class="privacy-checkbox justify-content-center">
+        <input type="checkbox" id="email-newsletter" name="email-newsletter"  (click)="handleEmailOptIn($event)"
+        [checked]="isEmailOptIn">
+        <span>You are subscribed to our email newsletter. You can opt out by unchecking the
+          checkbox.</span>
+      </label>
+    </div>
+  </div>
+</div>

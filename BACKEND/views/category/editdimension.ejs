@@ -1,0 +1,320 @@
+<% layout('layouts/admin1') %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Include jQuery UI CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <!-- Include jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Include jQuery UI JS -->
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+</head>
+<body>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">Edit Category</h4>
+            <ol class="breadcrumb">
+                <li><a href="/">ePam Home</a></li>
+                <li><a href="/category/dimension">Dimension</a></li>
+                <li class="active">Edit category</li>
+            </ol>
+        </div>
+    </div>
+    <div class="row card-box">
+        <div class="col-sm-12">
+            <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+                <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+                <span id="errorMsg"></span>
+            </div>
+            <form method="put" role="form" enctype="multipart/form-data" id="addFeedbackForm" autocomplete="off">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row form-group add_user_form">
+                            <div class="col-md-6 mb-2">
+                                <label for="Industry" class="text-333 fz16 fw-bold mb-1">Industry</label>
+                                <select id="industry" name="industry" class="form-control fz14">
+                                    <% if (typeof industries !== 'undefined' && industries.length) { %>
+                                        <% 
+                                            var currentIndustryId = (data.industry && (data.industry._id ? data.industry._id.toString() : data.industry.toString())) || '';
+                                        %>
+                                        <% industries.forEach(function(ind) { %>
+                                            <option value="<%= ind._id %>" <%= (ind._id.toString() === currentIndustryId ? 'selected' : '') %>><%= ind.name %></option>
+                                        <% }); %>
+                                    <% } else { %>
+                                        <option value="<%= data.industry && (data.industry._id || data.industry) %>" selected>
+                                            <%= data.industry && data.industry.name ? data.industry.name : '' %>
+                                        </option>
+                                    <% } %>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-2 ps-4">
+                                <label class="text-danger fz16 fw-bold mb-1">Warning: <span class="text-danger fz14 fw-normal mb-0">Changing the industry will move the category to a new industry</span></label>                                
+                                <ul style="list-style: decimal; padding: 0 0 0 20px;">
+                                    <li class="text-danger fz12 fw-normal mb-0">If Industry value = 'No Industry', you can reallocate the category to the correct industry.</li>
+                                    <li class="text-danger fz12 fw-normal mb-0">If an industry is already allocated, this should probably NOT be used.</li>
+                                </ul>
+                            </div>                            
+                        </div>
+                        <div class="row form-group add_user_form">
+                            <div class="col-md-6 mb-2">
+                                <label for="Category" class="text-333 fz18 fw-bold mb-1">Category</label>
+                                <input type="text" id="name" class="form-control fz14" value="<%= data.name %>">                       
+                            </div>                                            
+                        </div>
+                        <div class="row form-group">
+                            <div class="col-md-6 mb-2 ps-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <label class="text-333 fz16 fw-bold mb-1">- Convert Category to Sub-category: </label>
+                                    <div class="ps-2">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="convert" value="No" checked>
+                                            <label class="form-check-label" for="No">No</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="convert" value="Yes">
+                                            <label class="form-check-label" for="Yes">Yes</label>
+                                        </div>                             
+                                    </div>
+                                </div>                                                               
+                                <div id="parentCategoryContainer" style="display: none;">
+                                    <div class="d-flex align-items-center">
+                                        <label class="text-333 fz16 fw-bold mb-1 nowrap">- Select parent category: </label>
+                                        <div class="ps-2 w-100">
+                                            <input type="text" id="parentCategory" class="form-control parentCat" placeholder="Type to search...">
+                                            <input type="hidden" id="parent_id" name="parent_id">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                         </div>                         
+                        <div class="row form-group">
+                            <div class="col-md-6 mb-2">
+                                <label for="business" class="text-333 fz16 fw-bold mb-1">Category description</label>
+                                <textarea id="description" class="form-control text-description text-description2 fz14"><%= data.description %></textarea>
+                            </div>
+                        </div>
+                        <div class="row form-group mT30">
+                            <div class="col-md-6 text-end">
+                                <button type="button" id="cancelBtn" class="btn btn-secondary me-3">Cancel</button>           
+                                <button type="button" onclick="submitForm()" class="btn btn-primary">Submit</button> 
+                            </div>
+                        </div>                       
+                    </div>                               
+                </div>                                
+                <!-- <div class="row form-group add_user_form">
+                    <div class="col-md-6">
+                        <label for="business" class="control-label">Tags</label>
+                        <textarea id="tags" class="form-control"><%= data.tags %></textarea>
+                    </div> -->
+                    <!-- <div class="col-md-6 ">
+                        <label for="field-1" class="control-label" style="margin-top: 20px;">Status<span
+                                class="text-danger">*</span></label>
+                        <select tabindex="2" id="status" name="status" required="required" class="form-control">
+                            <option value="true" <%=(data.status==true ) ? 'selected' : '' %>>Enable</option>
+                            <option value="false" <%=(data.status==false ) ? 'selected' : '' %>>Disable</option>
+                        </select>
+                    </div>  
+                    <div class="col-md-6">
+                        <label for="business" class="control-label" style="margin-top: 20px;">Carousel position</label>
+                        <input type="number" id="seq_no" min="0" class="form-control" value="<%= data.seq_no %>">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="field-1" class="control-label" style="margin-top: 20px;">Search Status<span
+                                class="text-danger">*</span></label>
+                        <select tabindex="2" id="search_status" name="status" required="required" class="form-control">
+                            <option value="true" <%=(data.search_status==true ) ? 'selected' : '' %>>Enable</option>
+                            <option value="false" <%=(data.search_status==false ) ? 'selected' : '' %>>Disable</option>
+                        </select>
+                    </div> -->                                  
+                <!-- </div> -->                                     
+            </form>
+        </div>
+    </div>
+    </div>
+    <!-- /.delete-modal -->
+    <div id="cancelModalBox" class="modal fade notesModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i
+                                class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        Are you sure, you want to discard changes?
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-end">
+                            <button type="button" data-bs-dismiss="modal" class="btn btn-secondary modalBtns me-3">Cancel</button>
+                            <button type="button" data-bs-dismiss="modal" onclick="cancelChanges()" class="btn btn-primary modalBtns" id="cancel">Discard</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <script>
+        // Function to preview the selected image
+        function previewImage() {
+
+            var preview = document.getElementById('img-preview');
+            var fileInput = document.getElementById('image');
+            var file = fileInput.files[0];
+            var reader = new FileReader();
+
+            reader.onload = function () {
+                preview.src = reader.result;
+                preview.style.display = 'block';
+            }
+
+            if (file) {
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        }
+
+        // Function to submit the form
+        function submitForm() {
+            event.preventDefault();
+            var error_status = false;
+            $(".error-class").remove();
+            $("form :input").each(function (index, elm) {
+                // Add validation error message for mandatory fields
+                console.log('elm.name: ', elm.name);
+                console.log('elm.value: ', elm.value);
+                if (elm.value == '' && elm.name != '' && elm.name != 'description' && elm.name != 'parent_id' && elm.name != "seq_no") {
+                    $('input[name="' + elm.name + '"],select[name="' + elm.name + '"]').after("<span class='error-class'>This field is required</span>");
+                    error_status = true;
+                }
+                
+            });
+            if (error_status === false) {
+
+                event.preventDefault();
+                $("#loaderImg").show();
+                 var name = document.getElementById('name').value;
+                var description = document.getElementById('description').value;
+                 var parent_id = document.getElementById('parent_id').value;
+                var convert = $('input[name="convert"]:checked').val();
+                var industry = document.getElementById('industry').value; // get selected industry
+                // var status = document.getElementById('status').value;
+                // var search_status = document.getElementById('search_status').value;
+                if(convert=='Yes' && !parent_id){
+                    $("#errorMsg").text('Please select a valid parent category in the current industry.');
+                    $(".errorMessage").show();
+                    window.scroll(0, 0);
+                    $("#loaderImg").hide();
+                    return false;
+
+                }
+                var formData = new FormData();
+                formData.append('name', name);
+                 formData.append('description', description);
+                formData.append('parent_id', parent_id);
+                formData.append('convert', convert);
+                formData.append('industry', industry); // append industry
+                 // formData.append('status', status);
+                // formData.append('search_status', search_status);
+ 
+                var submitUrl = '/category/dimension/edit/<%= data._id %>';
+
+                fetch(submitUrl, {
+                    method: 'PUT',
+                    body: formData
+                })
+                .then(response => {
+                        return response.json().then(data => ({
+                            status: response.status,
+                            ok: response.ok,
+                            body: data
+                        }));
+                    })
+                    .then(result => {
+                        if (result.ok) {
+                            window.location.href = `/category/dimension/`
+                        } else {
+                            console.log(result.body);
+                            $("#errorMsg").text(result.body.message || "An error occurred");
+                            $(".errorMessage").show();
+                            window.scroll(0, 0);
+                        }
+                        $("#loaderImg").hide();
+                    })
+                    .catch(error => {
+                        console.error('Request failed:', error);
+                        $("#loaderImg").hide();
+                    });
+            }
+        }
+
+        //cancel Btn 
+        $('#cancelBtn').on('click', function() {
+            console.log('Cancel button clicked');
+            $('#cancelModalBox').modal('show');
+        });
+        function cancelChanges() {
+           
+
+            window.location.href = `/category/dimension/`
+        }
+
+        // Autosuggest for parent category
+        var parentCategories = <%- JSON.stringify(parentCategories) %>;
+        $("#parentCategory").autocomplete({
+            source: function(request, response) {
+                // Left-to-right (prefix) matching
+                var term = $.ui.autocomplete.escapeRegex(request.term);
+                var matcher = new RegExp("^" + term, "i");
+                response(parentCategories
+                    .filter(category => matcher.test(category.name))
+                    .map(category => ({ label: category.name, value: category._id }))
+                );
+            },
+            minLength: 1,
+            autoFocus: true,
+            select: function(event, ui) {
+                $("#parentCategory").val(ui.item.label);
+                $("#parent_id").val(ui.item.value);
+                return false;
+            },
+            focus: function(event, ui) {
+                // Show the label in the input on focus
+                $("#parentCategory").val(ui.item.label);
+                return false;
+            }
+        });
+
+        // Show/hide parent category field based on radio button selection
+        $('input[name="convert"]').on('change', function() {
+            if ($(this).val() === 'Yes') {
+                $('#parentCategoryContainer').show();
+            } else {
+                $('#parentCategoryContainer').hide();
+                $('#parentCategory').val('');
+                $('#parent_id').val('');
+            }
+        });
+
+        // Industry change confirmation
+        (function() {
+            var initialIndustry = $('#industry').val();
+            $('#industry').on('change', function(e) {
+                var selected = $(this).val();
+                if (selected !== initialIndustry) {
+                    var confirmed = confirm("Are you sure you want to change the industry?");
+                    if (!confirmed) {
+                        $(this).val(initialIndustry);
+                    } else {
+                        initialIndustry = selected;
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

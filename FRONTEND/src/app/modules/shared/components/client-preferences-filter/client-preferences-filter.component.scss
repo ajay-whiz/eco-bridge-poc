@@ -1,0 +1,7 @@
+.preference-box-wrapper{
+  margin-bottom: 85px;
+
+  @media (max-width: 767px) {
+    margin-bottom: 15px;
+  }
+}

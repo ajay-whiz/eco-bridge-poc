@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <link rel="shortcut icon" type="image/x-icon" href="<%= admin_url %>favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <title><%= process.env.SITE_TITLE %> - Eyes Wide Open </title>
+    <link href="<%= admin_url %>stylesheets/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/core.css" rel="stylesheet" type="text/css" />        
+    <link href="<%= admin_url %>stylesheets/pages.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/style.css" rel="stylesheet" type="text/css" />    
+    <script src='https://www.google.com/recaptcha/api.js'></script>    
+</head>
+
+<body>
+    <div class="topbar login">
+        <div class="container">
+        <!-- LOGO -->
+            <div class="topbar-left">
+                <div class="text-center">
+                    <a href="/" class="logo">
+                      <img src="<%= admin_url %>images/logo.svg" height="64"/>
+                    </a>
+                </div>
+            </div>
+        </div>  
+    </div>
+    <div class="account-pages loginPage"></div>
+    <div class="clearfix"></div>
+    <div class="wrapper-page login">
+        <%- body -%>
+    </div>
+    <!-- <script>
+        var resizefunc = [];
+    </script> -->
+    <!-- jQuery  -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.min.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/api.js" async defer></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/bootstrap.min.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/detect.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/fastclick.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.slimscroll.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.blockUI.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/waves.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/wow.min.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.nicescroll.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.scrollTo.min.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.core.js"></script> -->
+    <!-- <script src="<%= admin_url %>javascripts/jquery.app.js"></script> -->
+</body>
+</html>

@@ -1,0 +1,35 @@
+.duplicate-business-modal {
+  /* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+  /* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+  ::ng-deep .mat-checkbox-layout {
+    white-space: normal;
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+    margin-bottom: 0px;
+    /* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+    .mat-checkbox-label {
+      line-height: 22px;
+    }
+    /* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+    .mat-checkbox-inner-container {
+      margin-top: 4px;
+    }
+  }
+  /* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+  ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background, ::ng-deep .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+    background-color: #3ba757;
+  }
+  h6 {
+    margin-bottom: 25px;
+    font-weight: normal;
+    color: #666;
+  }
+  p {
+    color: #666666;
+    font-size: 12px;
+    line-height: 17px;
+    margin-bottom: 0px;
+  }
+}

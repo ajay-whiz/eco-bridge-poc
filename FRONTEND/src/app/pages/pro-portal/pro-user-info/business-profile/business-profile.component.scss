@@ -1,0 +1,134 @@
+.pro-user-edit-table {
+  font-size: 14px;
+  color: #3ba757;
+  cursor: pointer;
+}
+
+::ng-deep {
+  /* TODO(mdc-migration): The following rule targets internal classes of dialog that may no longer apply for the MDC version. */
+  /* TODO(mdc-migration): The following rule targets internal classes of dialog that may no longer apply for the MDC version. */
+  .mat-dialog-container-wrapper {
+    .mat-mdc-dialog-container {
+      background: white !important;
+    }
+  }
+}
+:host ::ng-deep{
+  hr{
+    border-color: #EAEDF4;
+    opacity: 1;
+  }
+}
+
+.info-text {
+  font-size: 14px !important;
+  padding-left: 6px;
+  line-height: 16px;
+}
+
+.padding-left-main-wrapper {
+  padding-left: 30px;
+  .text-999 {
+    line-height: 150% !important;
+    margin-bottom: 10px;
+    color: #333 !important;
+  }
+  &.mt--11{
+    margin-top: -11px;
+  }
+  .lh-8{
+    line-height: 200% !important;
+    margin-top: 28px !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+}
+.disable-label{
+  color: red;
+}
+.is-invalid {
+  border: 1px solid red !important;
+}
+.launch-date{
+  color: red;
+}
+
+.comma-table-btn{
+  padding: 0;
+  &:active{
+    border-color: transparent;
+  }
+  label{
+    color: #3AA757;    
+    margin-bottom: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    small{
+      font-size: 14px;
+      font-weight: 700;      
+    }
+    input{
+      margin-right: 7px;
+      width: 15px;
+      height: 15px;      
+    }
+
+    &.btn-disabled{
+        color: #666 !important;
+        small{          
+          font-weight: 400;      
+        }
+    }
+  }
+}
+
+.ml-35{
+  margin-left: 35px;
+}
+
+.form-group label{
+  font-weight: 500;
+  min-height: 18px;
+}
+.pl-20 {
+  padding: 5rem !important;
+}
+.form-control {
+  &::placeholder {
+    color: #333;
+  }
+}
+
+::ng-deep{
+  .mat-mdc-dialog-container {
+    textarea.form-control{
+      font-size: 14px !important;
+      color: #666 !important;
+    }
+  }
+}
+
+:host ::ng-deep quill-editor.quill-editor {
+  .ql-editor {
+    p {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+@media screen and (max-width:1023px){
+  .info-text {
+    padding-left: 0;
+    line-height: 1.4 !important;
+  }
+}

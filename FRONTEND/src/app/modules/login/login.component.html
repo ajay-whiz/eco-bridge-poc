@@ -1,0 +1,251 @@
+<section class="user_signin">
+ <div class="container" *ngIf="pros_login">
+  <div class="col-lg-9 mx-auto">
+    <div class="form_row row">
+      <div class="col-lg-6 col-sm-6 left_wrapper modalInr" [ngClass]="pros_login? 'pro-signin-model' : '' ">
+        <form action="" aria-autocomplete="off" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="form-content">
+            <h5 class="form-title fw-bold fs-px-24 text-333">Welcome back!</h5>
+            <h5 class="form-title fw-semibold text-333">Enter your login credentials</h5>
+            <div *ngIf="showErrorMessage" class="error-msg-container">
+              <div class="error-msg" [ngClass]="pros_login? 'pro-error-msg' : '' ">The email or password entered was invalid. Try again.</div>
+            </div>
+            <div class="row">
+              <div class="col-12 form-group m-0">
+                <div class="input">
+                  <input type="text" formControlName="email" tabindex="1" [ngClass]="{
+                      'red-border':
+                        submitted && f['email'].errors && f['email'].errors['required'],
+                      'is-invalid': showErrorMessage
+                    }" placeholder="Email" />
+  
+                  <span class="input__error meta-text red">Enter correct Email</span>
+                  <span class="icon-cross red toggle"></span>
+                  <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                    <div *ngIf="f['email'].errors['required']">Please enter email.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 form-group m-0">
+                <div class="input password-container">
+                  <input                     
+                    tabindex="2" 
+                    formControlName="password"                     
+                    [ngClass]="{
+                      'red-border':
+                        submitted &&
+                        f['password'].errors &&
+                        f['password'].errors['required'],
+                      'is-invalid': showErrorMessage
+                    }" 
+                    placeholder="Password" 
+                    [type]="passwordFieldType"
+                    [(ngModel)]="password"
+                  />
+                  <button type="button" (click)="togglePasswordVisibility()">
+										<i [ngClass]="passwordFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+									</button>
+                  <span class="input__error meta-text red">Enter correct Password</span>
+                  <span class="icon-cross red toggle"></span>
+                  <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                    <div *ngIf="f['password'].errors['required']">
+                      Please enter password.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 form-group">
+                <div class="d-flex align-items-center justify-content-between">
+                  <!-- <div class="remember-me">
+                    <input type="checkbox" id="remeber-me" />
+                    <label for="remeber-me">Remember me</label>
+                  </div> -->
+
+                  <div class="remember-me rememberDiv checkbox" tabindex="3">
+                    <input type="checkbox" class="checkbox__input" id="cb_default" formControlName="remember_me"
+                      value="1" />
+                    <label for="cb_default" class="checkbox__label text d-flex ms-0 padding-left">
+                      <span class="checkbox__button" style="background: white;"></span>
+                      <span class="text-333">Remember Me</span>
+                    </label>
+                  </div>
+                  <a href="javascript:void(0)" class="forgot-password-text" [routerLink]="['/password/forgot/pro']">Forgot Password?</a>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" [disabled]="loading" class="btn btn-primary btn-login w-100">Sign in to EWO</button>
+              </div>
+              <div class="col-12">
+                <p class="terms-text">By signing in or creating a new account, I agree to EWO's <a href="javascipt:void(0)">Terms of Use</a> and <a href="javascipt:void(0)">Privacy Policy</a>.</p>
+              </div>              
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6 col-sm-6 right_wrapper">
+        <div class="form-marketing-content">
+          <!-- <h5>Welcome back, registered Pro</h5> -->
+          <h3>
+            Enhance your marketing 
+            <span>Manage your  sales funnel</span>
+            <span>Acquire warm leads</span>
+            <span>Track ad metrics</span>
+          </h3>
+          <a href="javascript:void(0)" class="not-account-text">Don’t have an account yet?</a>
+          <button class="btn btn-outline-primary btn-login fw-bold w-100" [routerLink]="['/pro/sign-up']">Create a new account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+ <div class="signInModal" *ngIf="!pros_login">
+    <div class="closeBtn">
+      <a class="icon-close" href="javascript:void(0);" [routerLink]="['/']"></a>
+    </div>
+    <div class="modalTop">
+      <!-- <div class="sign-in-modal-logo-wrapper"><img src="assets/img/logo/ewo_150.png" alt="" srcset="" /></div> -->
+      <div class="row signin-header-wrapper">
+        <div class="col-3"></div>
+        <div class="col-md-6 col-xs-12">
+          <!-- pro sign p at pro portal by nishant on 11/8/2022.EWO-2567 -->
+          <h1 *ngIf="!pros_login" class="">Welcome back, registered user</h1>
+          <h1 *ngIf="pros_login" class="">Welcome back, registered pro</h1>
+        </div>
+        
+      </div>      
+    </div>
+    <div class="modalInr">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="grid middle_align mx-0" [ngClass]="pros_login? 'pro-signin' : '' ">
+          <div class="col6_sm-6_xs-12 px-0 pb-0">
+            <div [ngClass]="!pros_login? 'formLeft' : '' ">
+              <div *ngIf="showErrorMessage" class="error-msg-container">
+                <div class="error-msg" [ngClass]="pros_login? 'pro-error-msg' : '' ">The email or password entered was invalid. Try again.</div>
+              </div>
+              <div class="input">
+                <input type="text" formControlName="email" tabindex="1" [ngClass]="{
+                    'red-border':
+                      submitted && f['email'].errors && f['email'].errors['required'],
+                    'is-invalid': showErrorMessage
+                  }" placeholder="Email" />
+
+                <span class="input__error meta-text red">Enter correct Email</span>
+                <span class="icon-cross red toggle"></span>
+                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                  <div *ngIf="f['email'].errors['required']">Please enter email.</div>
+                </div>
+              </div>
+              <div class="input password-container">
+                <input                  
+                  tabindex="2" 
+                  formControlName="password" 
+                  [ngClass]="{
+                      'red-border':
+                        submitted &&
+                        f['password'].errors &&
+                        f['password'].errors['required'],
+                      'is-invalid': showErrorMessage
+                    }" 
+                  placeholder="Password" 
+                  [type]="passwordFieldType"
+                  [(ngModel)]="password"
+                />
+                <button type="button" (click)="togglePasswordVisibility()">
+                  <i [ngClass]="passwordFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                </button>
+                <span class="input__error meta-text red">Enter correct Password</span>
+                <span class="icon-cross red toggle"></span>
+                <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                  <div *ngIf="f['password'].errors['required']">
+                    Please enter password.
+                  </div>
+                </div>
+              </div>
+              <div class="grid">
+                <div class="col6_sm-6_xs-12 pb-4">
+                  <div class="checkbox rememberDiv" tabindex="3">
+                    <input type="checkbox" class="checkbox__input" id="cb_default" formControlName="remember_me"
+                      value="1" />
+                    <label for="cb_default" class="checkbox__label text">
+                      <span class="checkbox__button"></span>
+                      Remember Me
+                    </label>
+                  </div>
+                </div>
+                <div class="col6_sm-12_xs-12 pb-4">
+                  <div class="forgt_pwd">
+                    <a href="javascript:void(0);" [routerLink]="pros_login ? ['/password/forgot/pro'] : ['/password/forgot']">
+                      Forgot Password?</a>
+                  </div>
+                </div>
+              </div>
+              <div class="joinTerm">
+                By signing in or creating a new account, I agree to EWO's
+                <a [href]="WP_LINK + 'privacy-policy'" tabindex="4" target="_blank">Terms of Use</a>
+                and
+                <a [href]="WP_LINK + 'privacy-policy'" tabindex="5" target="_blank">Privacy Policy.
+                </a>
+              </div>
+              <div class="btnBlock text-center">
+                <button tabindex="6" [disabled]="loading" class="btn btn-primary d-block w-100">
+                  Sign in to EWO
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col6_sm-6_xs-12 px-0 pb-0" *ngIf="!pros_login">
+            <div class="ewoSec">
+              <div class="ewoBtn mB24">
+                <img class="fb-icon" src="assets/img/fb.svg" />
+                <button type="button" class="btn-facebook" (click)="loginWithFacebook()">
+                  Sign In using Facebook
+                </button>
+              </div>
+              <div class="ewoBtn">
+                <img class="google-icon" src="assets/img/google.svg" />
+                <button type="button" class="btn-google" (click)="loginWithGoogle()">
+                  Sign In using Google
+                </button>
+                <div class="btnBlock text-center">
+                  <div class="checkAccount">Don’t have an account yet?</div>
+                  <a tabindex="6" [routerLink]="['/']" class="btn btn-outline-primary w-100">
+                    Create a new account
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+ 
+
+<!-- Button to Open Modal 
+<button (click)="openModal()">Open Modal</button>-->
+
+<!-- Modal -->
+<div *ngIf="isModalOpen" class="customModal">
+  <div class="modal-dialog">
+    <div class="modal-content alert-popup p-0">
+      <div class="popup-header">
+        <h4 class="modal-title w-100">
+            <h4 class="popup-title text-center">
+              Loading...
+            </h4>
+        </h4>
+      </div>
+      <div class="popup-body text-start p-10">
+        <div class="row">
+          <div class="col-12">
+            <p class="text-secondary fs-px-16 text-center">
+              Resuming prior session. Please wait.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+ 

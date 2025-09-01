@@ -1,0 +1,112 @@
+<div class="location-wrapper">
+  <label class="city-code-input-label">Enter the name of a town or a zipcode</label>
+  <!-- <button type="button" class="btn btn-primary" (click)="onclikc()"> click</button> -->
+
+  <!-- class="ng-untouched ng-pristine ng-invalid hide-border"  -->
+  <div class="input-lable-box">
+    <div class="input-box">
+      <div class="row mx-0">
+        <div class="col-5 text-start p-0 position-inherit">
+          <div class="zipcode-search typehead-input">
+            <input type="text" [(ngModel)]="searchKeyword" class="form-control wdth city-keyword-input" #searchInput
+              (ngModelChange)="searchText.next($event)"
+              placeholder="City and State  or Zipcode" #locationSearch="ngModel" [typeahead]="locationSearchList$"
+              [typeaheadAsync]="true" [typeaheadMinLength]="0" typeaheadOptionField="name"
+              [typeaheadScrollable]="true" (typeaheadOnSelect)="onSelectSearchOption($event)"
+              />
+          </div>
+        </div>
+        <div class="col-7 text-end p-0">
+          <!-- display state code in location filter by nishant on 12/09/2022.EWO-2690 -->
+          <div class="zipcode_right_wrapper">
+            <span class="location" *ngIf="!outSideArea && !invalidZip">{{filterService?.location?.city}}{{(filterService?.location?.state_code || filterService?.location?.state ) ? ',' : ''}} {{filterService?.location?.state_code ? filterService?.location?.state_code : filterService?.location?.state}}</span>
+            <!-- <span class="location is-invalid" *ngIf="showResult && outSideArea && searchKeyword !='' && locationList?.length == 0">Zipcode is outside current coverage area. See <a class="cursor-pointer is-invalid" (click)="showDetailsPage(searchKeyword)"><u>details</u></a></span> -->
+            <!-- <span class="location is-invalid" *ngIf="showResult && outSideArea && searchKeyword !='' && locationList?.length > 0">Available towns inside the Seattle metro area</span> -->
+            <span class="location is-invalid" *ngIf="showResult && outSideArea && searchKeyword !='' && locationList?.length > 0">Zipcode is outside current coverage area. See <a class="cursor-pointer is-invalid" (click)="showDetailsPage(searchKeyword)"><u>details</u></a></span>
+            <span class="location is-invalid" *ngIf="invalidZip && searchKeyword !=''">Zipcode does not exist. Please try again.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row common-filter-row">
+    <div class="location-common-search" *ngIf="locationList.length > 0; else errorFrom">
+      <p class="search-color">
+        Surrounding towns <span>(change to another town or click any name to display a local map)</span>
+      </p>
+      <form class="mt-1 location-form-wrapper location-form-list-height">
+        <div class="filter-option-grid fs-scrollbar" #scrollOptionsDiv>
+          <ul class="row">
+            <ng-container *ngIf="locationList.length > 0" >
+              <li class="col-12 col-md-4 filter-outer" *ngFor="let item of locationList">
+                <label class="custom-checkbox" *ngIf="item">
+                  <input type="radio" class="check_active form-control" (click)="onSelect(item)" [ngClass]="{
+                      active: selectedLocation && item &&
+                        (selectedLocation?.city === item?.city ||
+                        selectedLocation === item?.city)
+                    }" />
+                  <span class="custom-checkbox-label">
+                    <a href="javascript:void(0)" (click)="goToMap(item)">{{
+                      item?.city
+                      }}</a>
+                  </span>
+                </label>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </form>
+    </div>
+    <ng-template #errorFrom>
+      <div *ngIf="outSideArea && showResult" class="text-center">
+        <div class="pb-2">
+          <span class="text-ccc fw-500">Zipcode is outside coverage area <a class="text-ccc cursor-pointer fw-normal text-link" (click)="showDetailsPage(searchKeyword)">(Details)</a></span>
+        </div>
+        <div>
+          <span class="text-ccc fw-500">Please enter a location within the coverage area </span>
+        </div>
+      </div>
+    </ng-template>
+    <!-- <div class="d-flex justify-content-center pt-3" *ngIf="allOptions.length !== locationList.length"><a href="javascript:void(0)" (click)="onSeeMore()">See more</a></div> -->
+
+    <!-- <div class="col-md-6 fade location-content-wrapper show active">
+      <div class="map-location">
+        api=1&map_action=map&center=-33.712206%2C150.311941
+        <iframe width="100%" height="195" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+          src="https://www.google.com/maps/@47.6446268,-122.1996865,14z"></iframe>
+        <iframe width="100%" height="195" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+          src="https://www.google.com/maps/search/?api=1&amp;query=47.5951518%2C-122.3316393&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+        <a href="https://www.maps.ie/route-planner.htm">Click to open</a>
+        <iframe width="100%" height="195" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+          src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=1%20Grafton%20Street,%20Dublin,%20Ireland+(My%20Business%20Name)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+        <a href="https://www.maps.ie/route-planner.htm">Click to open</a>
+
+      </div>
+    </div> -->
+  </div>
+  <div class="mt-auto">
+    <h6 class="search-area-text">Select your search radius</h6>
+    <ul class="nav nav-pills map-area-filter" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link" (click)="onChangeRadius('10')" [ngClass]="{ active: searchRadius === '10' }">
+          10 mi
+        </a>
+      </li>
+  
+      <li class="nav-item">
+        <a class="nav-link" (click)="onChangeRadius('25')" [ngClass]="{ active: searchRadius === '25' }">25 mi</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="onChangeRadius('50')" [ngClass]="{ active: searchRadius === '50' }">50 mi</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="onChangeRadius('100')" [ngClass]="{ active: searchRadius === '100' }">100 mi</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" (click)="onChangeRadius('Anywhere')"
+          [ngClass]="{ active: searchRadius === 'Anywhere' }">Anywhere</a>
+      </li>
+    </ul>
+  </div>
+</div>

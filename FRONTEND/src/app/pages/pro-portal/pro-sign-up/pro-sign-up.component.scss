@@ -1,0 +1,16 @@
+.sign-up-page {
+  .sign-up-banner {
+    height: 215px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .sign-up-page {
+    margin-top: 1.25em!important;
+  } 
+}
+
+::ng-deep .btn-outline-primary{
+  &.status-faild{
+    color: red;
+  }
+}

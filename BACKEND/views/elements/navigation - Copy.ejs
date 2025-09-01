@@ -1,0 +1,226 @@
+<!-- ========== Left Sidebar Start ========== -->
+<div class="left side-menu">
+    <div class="sidebar-inner slimscrollleft">
+        <!--- Divider -->
+        <div id="sidebar-menu">
+            <ul>
+                <li class="text-muted menu-title">Navigation</li>
+                <li class="has_sub">
+                    <a href="/" class="waves-effect <%=(controller==='' && action==='') ? 'active' : ''%>">
+                        <i class="ti-home"></i>
+                        <span> DASHBOARD </span>
+                    </a>
+                </li>
+                <% if(currentUser.role == 'access') { %>
+                <li class="has_sub">
+                    <a href="javascript:void(0)" class="waves-effect">
+                        <i class="ti-briefcase"></i>
+                        <span> PROS </span>
+                    </a>
+                    <ul class="list-unstyled" style="">
+                        <li>
+                            <a href="/pros/industries" class="waves-effect">
+                                Manage Industries
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/user/pros" class="waves-effect">
+                                Manage Pros
+                            </a>
+                        </li>
+                    </ul>
+                    
+                </li>
+                <% } %>
+
+                <% if(currentUser.role == 'access') { %>
+                    <li class="has_sub">
+                        <a href="javascript:void(0);" id="menu_anch_users" class="waves-effect">
+                            <i class="ti-user"></i>
+                            <span> USERS </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <ul class="list-unstyled" style="">
+                            <li><a href="/user">User List</a></li>
+                            <li><a href="/user/add">Add User</a></li>
+                        </ul>
+                    </li>
+                <% } else { %>
+                    <li class="has_sub">
+                        <a href="/user" class="waves-effect">
+                            <i class="ti-user"></i>
+                            <span> USERS </span>
+                        </a>
+                    </li>
+                <% } %>
+                <li class="has_sub">
+                    <a href="javascript:void(0);" id="menu_anch_media" class="waves-effect">
+                        <i class="ti-image"></i>
+                        <span> MEDIA </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <ul class="list-unstyled">
+                        <li><a href="/image">Images & XPs</a></li>
+                        <li><a href="/image?xp=true">XPs</a></li>
+                        <li><a href="/gallery">Galleries</a></li>
+                        <li><a href="javascript:void(0);">Listicle</a></li>
+                        <li><a href="javascript:void(0);">Flipbooks</a></li>
+                        <li><a href="javascript:void(0);">Videos</a></li>
+                    </ul>
+                </li>
+                <li class="has_sub">
+                    <a href="javascript:void(0);" id="menu_anch_media" class="waves-effect">
+                        <i class="ti-pin-alt"></i>
+                        <span> STORIES </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="<%= WP_API_URL %>/wp-admin" target="_blank" class="waves-effect">
+                                WP - admin
+                            </a>
+                            <ul class="list-unstyled">
+                                <li>
+                                    <a href="<%= WP_API_URL %>/wp-admin" target="_blank" class="waves-effect">
+                                        WP - admin
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="has_sub">
+                    <a href="javascript:void(0);" id="menu_anch_media" class="waves-effect">
+                        <i class="ti-comments"></i>
+                        <span> CONVERSATIONS </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="/topics" class="waves-effect">
+                                Metrics
+                            </a>
+                        </li>
+                        <li>
+                            <a href="<%= BB_API_URL %>/admin" target="_blank" class="waves-effect">
+                                NodeBB - admin
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="has_sub">
+                    <a href="javascript:void(0);" id="menu_anch_media" class="waves-effect">
+                        <i class="ti-comment-alt"></i>
+                        <span> MESSAGING </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="/events"  class="waves-effect">
+                                Message - Event
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="has_sub">
+                    <a href="/feedback" class="waves-effect">
+                        <i class="ti-comment-alt"></i>
+                        <span>  Feedbacks </span>
+                    </a>
+                </li>
+                <li class="has_sub">
+                    <a href="/category" class="waves-effect">
+                        <i class="ti-comment-alt"></i>
+                        <span>  Categories </span>
+                    </a>
+                </li>
+                <li class="has_sub">
+                    <a href="javascript:void(0);" class="waves-effect">
+                        <i class="ti-shopping-cart"></i>
+                        <span> Advertisements</span>
+                    </a>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="/campaign" class="waves-effect">
+                                Campaigns
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/campaign/add" class="waves-effect">
+                                Create Campaign
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="has_sub">
+                    <a href="/image/image-report" class="waves-effect">
+                        <i class="ti-bar-chart-alt"></i>
+                        <span> METRICS & REPORTS </span>
+                    </a>
+                </li>
+                <li class="has_sub">
+                    <a href="javascript:void(0);" id="menu_anch_config" class="waves-effect">
+                        <i class="ti-settings"></i>
+                        <span> CONFIGURATIONS </span>
+                        <span class="menu-arrow"></span>
+                    </a>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="/configuration/home" class="waves-effect">
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/configuration/explore-features" class="waves-effect">
+                                Explore Features
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <!--
+                <%
+                nav_menus.forEach(function(menu){
+                %>
+                    <% if(menu.access == 1 && menu.slug!='/trip'){ %>
+                    <li class="has_sub">
+                        <%
+                        if(menu.slug.slice(1) == controller && (action == 'edit' || action == 'show' || action == 'assign' ) ){
+                            var activesubdrop = 'active';
+                            var displayblock = 'display:block;';
+                        } else {
+                            var activesubdrop = '';
+                            var displayblock = '';
+                        }
+                        %>
+                        <a href="javascript:void(0);" id="menu_anch_<%= menu.slug.slice(1) %>" class="waves-effect <%= activesubdrop %>">
+                            <i class="<%= menu.icon %>"></i>
+                            <span> <%= menu.title %> </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <ul class="list-unstyled" style="<%= displayblock %>">
+                            <% if(menu.slug == '/image'){ %>
+                                <li><a href="<%= menu.slug %>">Images</a></li>
+                                <li><a href="<%= menu.slug %>?is_gallery=true">Gallery</a></li>
+                                <li><a href="<%= menu.slug %>/image-report">Image Inventory</a></li>
+                            <% }else{ %>
+                                <li><a href="<%= menu.slug %>"><%= menu.title.replace("Manager", "") %> List</a></li>
+                            <% } %>
+
+                            < !--<li><a href="<%= menu.slug %>"><%= menu.title.replace("Manager", "") %> List</a></li>
+                            <% if(menu.create == 1){ %>
+                             <li><a href="<%= menu.slug %>/add">Add <%= menu.title.replace("Manager", "") %></a></li>
+                            <% } %> - ->
+                        </ul>
+                    </li>
+                    <% } %>
+                <%
+                });
+                %> -->
+            </ul>
+            <div class="clearfix"></div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+</div>
+<!-- Left Sidebar End -->

@@ -1,0 +1,497 @@
+<form class="bg-white" [formGroup]="businessProfileForm" (ngSubmit)="saveBP()" [ngClass]="{'rounded': newUser}"
+  autocomplete="off">
+  <h1 class="pro-heading-title-wrap">
+    {{editUser ? '' : 'Create' }} Business Profile
+  </h1>
+  <div class="row m-0">
+    <div class="col-sm-12 p-10 pt-20" [ngClass]="{'col-md-10 mx-auto': newUser}">
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+            <div class="form-group mb-8">
+              <label class="text-666">Business name</label>
+              <div class="form-control form-control-about-our-service-wrapper fs-px-14" readonly>
+                {{f?.['name']?.value}}
+              </div>
+            </div>
+          <!-- <div class="padding-left-main-wrapper">
+            <p class="text-999 fs-px-14 mt-9 lh-5">This data cannot be changed.</p>
+          </div> -->
+        </div>
+        <div class="col-lg-5 col-sm-12"></div>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-0">
+            <label class="text-666">Email address</label>
+            <div class="form-control form-control-about-our-service-wrapper fs-px-14" readonly>
+              {{f?.['email']?.value}}
+            </div>
+          </div>
+        <!-- <div class="padding-left-main-wrapper">
+          <p class="text-999 fs-px-14 mt-9 lh-5">This data cannot be changed.</p>
+        </div> -->
+        </div>
+        <div class="col-lg-5 col-sm-12"></div>
+      </div>
+      <hr class="my-8" />
+      <h4 class="field-section-title pb-2">PART 1: ABOUT OUR BUSINESS</h4>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-4">
+            <label class="text-666" for="tagline">Tagline</label>
+            <input formControlName="tagline" type="text"
+              class="form-control form-control-about-our-service-wrapper fs-px-14" id="tagline" maxlength="80"
+              (change)="autoSave()" (keyup)="resetBtnName();">
+            <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+              {{80 - f?.['tagline']?.value?.length}} remaining
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <!-- <div class="padding-left-main-wrapper"> -->
+            <p class="info-text text-999 mb-3">
+              Enter your business tagline. <span *ngIf="newUser">Example: Seattle's premium acupuncturist.</span>
+            </p>
+          <!-- </div> -->
+        </div>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="row">
+            <div class="col-xl-6 col-sm-12">
+              <div class="form-group mb-8">
+                <label class="text-666 d-flex justify-content-between" for="launch">
+                  <span>Business formation date <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                </label>
+                <div class="form-control form-control-about-our-service-wrapper fs-px-14"
+                  (focus)="toggleDateView(f?.['isDateEdit']?.value)" contenteditable="true" *ngIf="!f?.['isDateEdit']?.value"
+                  [class.text-999]="!f?.['launch']?.value"
+                  [class.launch-date]="bpSubmitted && (f?.['launch']?.errors?.['required'] || f?.['launch']?.errors?.['dateValidator']) || f?.['launch']?.errors?.['dateValidator']"
+                  [class.is-invalid]="bpSubmitted && (f?.['launch']?.errors?.['required'] || f?.['launch']?.errors?.['dateValidator']) || f?.['launch']?.errors?.['dateValidator']">
+                  {{getConvertedDate(f?.['launch']?.value)}}
+                </div>
+                <input formControlName="launch" type="text"
+                  class="form-control form-control-about-our-service-wrapper fs-px-14" id="launch"
+                  [ngClass]="{'is-invalid launch-date':f?.['launch']?.errors?.['required'] || f?.['launch']?.errors?.['dateValidator']}"
+                  placeholder="MM DD YYYY" matInput mask="00 00 0000" 
+                  (blur)="toggleDateView(f?.['isDateEdit']?.value)" *ngIf="f?.['isDateEdit']?.value" (change)="autoSave()"
+                  (keyup)="resetBtnName();" />
+                  <!-- [dropSpecialCharacters]="false"  temp comment-->
+              </div>
+            </div>
+            <div class="col-xl-2 col-md-6 col-sm-12">             
+              <div class="form-group mb-8">
+                <label class="text-666">State</label>
+                <ng-select
+                [multiple]="false"
+                [clearable]="false"
+                (change)="resetBtnName()"
+                formControlName="license_state"
+                bindValue="state_code"
+                class="ng-select-container-wrapper text-secondary fs-px-14 basic-registration-state-dropdown custom-input-wrapper"
+                [items]="stateList"
+                      bindLabel="state_code"
+                      placeholder="Select State">
+              </ng-select>
+              </div>             
+            </div>
+            <div class="col-xl-4 col-md-6 col-sm-12">              
+              <div class="form-group mb-8 flex-1 ms-lg-2">
+                <label class="text-666" for="stateLicense">State license#</label>
+                <input formControlName="license" type="text"
+                  class="form-control  fs-px-14" id="stateLicense" maxlength="20"
+                  (change)="autoSave()" (keyup)="resetBtnName();" />
+                <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                  {{20 - f?.['license']?.value?.length}} remaining
+                </div>
+              </div>              
+            </div>
+          </div>          
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <!-- <p class="info-text text-999 mb-3">
+            When was your business established?
+          </p> -->
+        </div>
+      </div>
+      <!-- <div class="row align-items-center">      
+        <div class="col-lg-5 col-sm-12">
+          <p class="info-text text-999 mb-2">
+            Please enter a current state license#
+          </p>
+        </div>
+      </div> -->
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-4">
+            <label class="text-666 d-flex justify-content-between" for="businessDescription">
+              <span>About Us <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+            </label>
+            <div class="form-control-about-our-service-wrapper">
+
+              <quill-editor (keyup)="resetBtnName()" (paste)="onPaste($event)" (onContentChanged)="textChanged($event ,2000,'aboutMe')" class="quill-editor desc-textarea show-placeholder"
+                id="aboutMe" formControlName="description" [modules]="quillConfig" 
+                placeholder="Explain what your business does."
+                [ngClass]="{'is-invalid': bpSubmitted && (f['description']?.errors?.['cannotContainSpace'] || f?.['description']?.errors?.['required'])}" ></quill-editor>
+
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{2000 - aboutMe > -1 ? 2000 - aboutMe : 0}} remaining
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <!-- <p class="info-text text-999 mb-2">
+            Describe your business but don't list <br />individual services yet (see below).
+          </p> -->
+        </div>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-8">
+            <label class="text-666" for="businessHistory">
+              Business history <span class="text-999 fw-normal fs-px-14">(optional)</span>
+            </label>
+            <div class="form-control-about-our-service-wrapper">
+              <quill-editor (keyup)="resetBtnName()" (paste)="onPaste($event)"
+                placeholder="Tell your customers the story of how you got here."
+              (onContentChanged)="textChanged($event,1500,'businessHistory')" class="quill-editor desc-textarea show-placeholder"
+                id="businessHistory" formControlName="history" [modules]="quillConfig"></quill-editor>
+
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{1500 - businessHistory > -1 ? 1500 - businessHistory : 0}} remaining
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <!-- <p class="info-text text-999 mb-2">
+            Sharing your story helps build rapport with users.
+          </p> -->
+        </div>
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-4">
+            <label class="text-666 d-flex justify-content-between" for="certificates">
+              <span>Academic credentials <span class="text-999 fw-normal fs-px-14">(optional)</span></span>
+              <!-- <span class="text-666 fw-normal fs-px-14 pe-5">Comma separated list</span> -->
+            </label>
+            <div class="form-control-about-our-service-wrapper">
+              <input formControlName="certificates" id="certificates" type="text" class="form-control form-control-about-our-service-wrapper fs-px-14"
+              [ngClass]="{'is-invalid': isAcademicCredentialsInvalid}"
+              maxlength="60" (keyup)="resetBtnName(); checkCertificatesModel(false)" (change)="autoSave();"
+              />
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{60 - f?.['certificates']?.value?.length}} remaining
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <p class="info-text text-999 mb-3">
+            Enter a comma-separated list of your academic credentials
+          </p>
+        </div>
+      </div>
+      <!-- <hr class="mt-0 mb-8 col-md-7"/> -->
+      <h4 class="field-section-title">PART 2: SERVICES</h4>
+      <div fragment="servicetable" id="servicetable" class="m-0">
+        <div class="row align-items-start">
+          <div class="col-lg-7 col-sm-12">
+            <div class="form-group mb-4">
+              <label class="text-666 d-flex justify-content-between" for="services">
+                <span>About our services <span class="text-999 fw-normal fs-px-14">(required)</span></span> 
+                <!-- <span class="pro-user-edit-table" (click)="serviceTable()">Edit Services table (optional)</span> -->
+              </label>
+              <div class="form-control-about-our-service-wrapper">
+                <quill-editor (keyup)="resetBtnName()" (paste)="onPaste($event)" (onContentChanged)="textChanged($event,1500,'services')" class="quill-editor desc-textarea show-placeholder"
+                placeholder="Explain the nature of services you provide."
+                [ngClass]="{'is-invalid': bpSubmitted && (f['services']?.errors?.['cannotContainSpace'] || f?.['services']?.errors?.['required'])}"
+                  id="services" formControlName="services" [modules]="quillConfig"></quill-editor>
+
+                <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                  {{1500 - service > -1 ? 1500 - service : 0}} remaining
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12">
+            <p class="info-text text-999 mt-10">Do not enter the list of services here. They go into another field below.</p>
+          </div>
+        </div>
+      </div>
+      <div class="row align-items-start">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-4">
+            <label class="text-666 d-flex justify-content-between" for="whatsDifferentAboutOurServices">
+              <span>How our services are different <span
+                  class="text-999 fw-normal fs-px-14">(required)</span></span>
+            </label>
+            <div class="form-control-about-our-service-wrapper">
+              <quill-editor (keyup)="resetBtnName()" (paste)="onPaste($event)" (onContentChanged)="textChanged($event,1500,'whatsDifferentAboutOurServices')" class="quill-editor desc-textarea show-placeholder" 
+              placeholder="Explain the benefits and differences customers can expect with your services."
+              [ngClass]="{'is-invalid': bpSubmitted && (f['diff_services']?.errors?.['cannotContainSpace'] || f?.['diff_services']?.errors?.['required'])}"
+                id="whatsDifferentAboutOurServices" formControlName="diff_services" [modules]="quillConfig">
+              </quill-editor>
+
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{1500 - whatsDifferentAboutOurServices > -1 ? 1500 - whatsDifferentAboutOurServices : 0 }} remaining
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <p class="info-text text-999 mt-10">
+            Differentiation is key to making your business stand out.
+          </p>
+        </div>
+      </div>
+      
+      <div class="row align-items-start">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-10">
+            <label class="text-666 mb-3" for="problemsSolvedAndConditionsTreated">
+              <span class="fw-500"> List of services <span class="text-999 fw-normal fs-px-14">(required)</span></span>              
+            </label>
+            <div class="d-flex flex-column flex flex-xl-row justify-content-xl-between align-items-xl-center">
+              <div class="d-flex flex-column flex flex-xl-row align-items-xl-center form-control-about-our-service-wrapper">              
+                <div class="me-7 d-flex flex-column flex-xl-row">
+                  <span class="text-666 fs-px-14 fw-500 pt-1">Select an option:</span>
+                  <div class="btn comma-table-btn ps-xl-3" [ngClass]="{'disable-label': disabledSerivceTableSelected}">
+                    <label class="mb-0" >
+                      <label><input type="checkbox" (click)="serviceTable()" (change)="selectServiceConditionOption($event, 'service');serviceTable();" value="table" [checked]="selectedServiceType == 'table'" /></label>
+                      <label [ngClass]="{'btn-disabled': selectedServiceType != 'table'}"><small (click)="serviceTable()">Table format</small></label>
+                    </label>                  
+                  </div>
+                </div>                              
+                <div class="me-7">
+                  <div class="btn comma-table-btn" [ngClass]="{'disable-label': disabledSerivceCommaSelected}">
+                    <label class="mb-0">
+                      <label><input type="checkbox" (click)="serviceCommaSeparated()" (change)="selectServiceConditionOption($event, 'service');serviceCommaSeparated();" value="csv" [checked]="selectedServiceType == 'csv'" /></label>
+                      <label [ngClass]="{'btn-disabled': selectedServiceType != 'csv'}"><small (click)="serviceCommaSeparated()" >Comma separated list</small></label>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <span class="fs-px-16 text-danger" *ngIf="serviceErrorShow && bpSubmitted">
+                Missing Data
+              </span>
+            </div>
+            <!-- <span class="fs-px-14 text-666 d-inline-block mt-3">Please select a checkbox for the desired format. Then, click the green text to start editing.</span> -->
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">          
+          <p class="info-text text-999 mt-10">
+            Please select an option and click the green link to start editing.
+          </p>
+        </div>
+      </div>
+      <!-- <hr class="mt-0 mb-8 col-md-7"> -->
+      <h4 class="field-section-title">PART 3: PROBLEMS/CONDITIONS TREATED</h4>
+      <div class="m-0" fragment="conditiontable" id="conditiontable">
+        <div class="row align-items-start">
+          <div class="col-lg-7 col-sm-12">            
+            <div class="form-group mb-4">
+              <label class="text-666 d-flex justify-content-between" for="problemsSolvedAndConditionsTreated">
+                <span>About the problems we address <span class="text-999 fw-normal fs-px-14">(required)</span>
+                </span>
+                <!-- <span class="pro-user-edit-table" (click)="conditionTable()">Edit Conditions table(optional)</span> -->
+              </label>
+              <div class="form-control-about-our-service-wrapper">
+                <quill-editor (keyup)="resetBtnName()" (paste)="onPaste($event)" (onContentChanged)="textChanged($event,1500,'problemsSolvedAndConditionsTreated')" class="quill-editor desc-textarea show-placeholder"
+                [ngClass]="{'is-invalid': bpSubmitted && (f['solutions']?.errors?.['cannotContainSpace'] || f?.['solutions']?.errors?.['required'])}"
+                  id="problemsSolvedAndConditionsTreated" formControlName="solutions" [modules]="quillConfig" placeholder="Describe the types of issues you typically address. The full list goes into the next section below.">
+                </quill-editor>
+                <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                  {{1500 - problemsSolvedAndConditionsTreated > -1 ? 1500 - problemsSolvedAndConditionsTreated : 0}} remaining
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12">
+            <p class="text-999 fs-px-14 mt-10 lh-5">Enter 1 or more paras describing the problems/conditions you treat. To enter a list, use the list options below.</p>
+          </div>
+        </div>        
+      </div>
+      <div class="row align-items-center">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mb-8">
+            <label class="text-666 mb-3 d-flex justify-content-between" for="problemsSolvedAndConditionsTreated">
+              <span class="fw-500">List of problems/conditions treated <span class="text-999 fw-normal fs-px-14">(optional)</span></span>             
+            </label>
+            <div class="d-flex flex-column flex flex-xl-row justify-content-xl-between align-items-xl-center">
+              <div class="d-flex flex-column flex-xl-row align-items-xl-center form-control-about-our-service-wrapper">
+                <div class="me-7 d-flex flex-column flex-xl-row">
+                  <span class="text-666 fs-px-14 fw-500 pt-1">Select an option:</span>
+                  <div class="btn comma-table-btn ps-xl-3" [ngClass]="{'disable-label': disabledConditionTableSelected}">
+                    <label class="mb-0">
+                      <label><input type="checkbox" (click)="conditionTable()"  (change)="selectServiceConditionOption($event, 'condition'); conditionTable();" value="table" [checked]="selectedConditionType == 'table'" /></label>
+                      <label [ngClass]="{'btn-disabled': selectedConditionType != 'table'}" ><small (click)="conditionTable()">Table format</small></label>
+                    </label>
+                  </div>
+                </div>
+                <div class="me-7">
+                  <div class="btn comma-table-btn" [ngClass]="{'disable-label': disabledConditionCommaSelected}">
+                    <label class="mb-0">
+                      <label><input type="checkbox" (click)="conditionCommaSeparated()" (change)="selectServiceConditionOption($event, 'condition');conditionCommaSeparated();" value="csv" [checked]="selectedConditionType == 'csv'"  /></label>
+                      <label [ngClass]="{'btn-disabled': selectedConditionType != 'csv'}" ><small (click)="conditionCommaSeparated()">Comma separated list</small></label>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <div class="btn comma-table-btn">
+                    <label class="mb-0">
+                      <label><input type="checkbox" value="csv" (change)="selectServiceConditionOption($event, 'condition')" value="none" [checked]="selectedConditionType == 'none'"   /></label>
+                      <label [ngClass]="{'btn-disabled': selectedConditionType != 'none'}" ><small>Skip data entry</small></label>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <span class="fs-px-16 text-danger" *ngIf="conditionErrorShow && bpSubmitted">
+                Missing Data
+              </span>
+              <!-- <span [ngClass]="(conditionErrorShow && bpSubmitted) ? 'text-danger' : 'text-666'" class="fs-px-14 d-inline-block mt-3">
+                Please select a checkbox for the desired format. Then, click the green text to start editing.
+              </span> -->
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">          
+          <p class="info-text text-999 lh-5 mt-5 mb-0">
+            Please select an option and click the green link to start editing.  Select 'Skip data entry' if you do not want to itemize conditions treated. 
+          </p>
+        </div>
+      </div>
+      <!-- <div class="d-flex">
+        <div class="">
+          <div class="form-group mb-8">
+            <label class="text-666 d-flex justify-content-between" for="zips">
+              <span>Service areas <span class="text-999 fw-normal">(required)</span></span>
+            </label>
+            <input type="text" formControlName="zips"
+              class="form-control form-control-about-our-service-wrapper fs-px-14" id="zips" (change)="autoSave()"
+              [ngClass]="{'is-invalid':bpSubmitted && f.zips.errors && [f.zips.errors['required'] || f.zips.errors['cannotContainSpace'] || f.zips.errors['pattern']]}"
+              (keyup)="resetBtnName();" />
+          </div>
+        </div>
+        <div class="padding-left-main-wrapper">
+          <p class="text-999 fs-px-14 mt-md-4 lh-5">List zip codes (comma separated)</p>
+        </div>
+      </div> -->
+      <!-- <hr class="mt-0 mb-8 col-md-7"> -->
+      <h4 class="field-section-title mt-4 mt-md-0">PART 4: PRICING & HOURS</h4>
+      <div class="row align-items-start">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-control-about-our-service-wrapper">
+            <div class="row align-items-start">
+              <div class="row align-items-start">
+                <div class="col-sm-8">
+                  <label class="text-666 d-flex justify-content-between" for="from">
+                    <span class="text-666 fw-500">Price range<span class="text-999 fw-normal fs-px-14 ms-2">(required)</span></span>
+                  </label>
+                  <div class="row">
+                    <div class="col-md-6 col-sm-12">
+                      <div class="form-group mb-8">                                
+                        <input type="text" formControlName="from" class="form-control fs-px-14" id="from" placeholder="$ Min"
+                          onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                          [ngClass]="{'is-invalid':bpSubmitted && !isPriceValid}"
+                          (change)="autoSave();" (keyup)="resetBtnName(true);" min="0"/>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                      <div class="form-group mb-8">                  
+                        <input type="text" formControlName="to" class="form-control fs-px-14" id="to" placeholder="$ Max"
+                          onkeypress="return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"
+                          [ngClass]="{'is-invalid': bpSubmitted && !isPriceValid}"
+                          (change)="autoSave()" (keyup)="resetBtnName(true);" min="0"/>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                  <div class="form-group mb-8">
+                    <label class="text-666 d-flex fs-px-14 w-100 d-flex justify-content-start mb-2" for="from">
+                      Price basis
+                    </label>
+                    <ng-select [clearable]="true"
+                      [ngClass]="{'is-invalid': bpSubmitted && f['priceBasis'].errors && f['priceBasis']?.errors['required']}"
+                        class="business-type-select ng-select-container-wrapper text-secondary fs-px-14 basic-registration-state-dropdown custom-input-wrapper"
+                        [items]="types"
+                        [searchable]="false"
+                        bindValue="value"
+                        bindLabel="name"
+                        placeholder="Pricing basis"
+                        formControlName="priceBasis"
+                      >
+                      </ng-select>
+                  </div>
+                </div>
+              </div>                          
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <!-- <p class="info-text text-999 mb-0 mt-7">
+            Price ranges allow users to apply filters
+          </p> -->
+        </div>
+      </div>
+      <div class="row align-items-start">
+        <div class="col-lg-7 col-sm-12">
+          <div class="form-group mt-3">
+            <label class="text-666" for="hours">
+              Business hours <span class="text-999 fw-normal fs-px-14">(optional)</span>
+            </label>
+            <div class="form-control-about-our-service-wrapper">
+              <quill-editor (keyup)="resetBtnName()" (paste)="onPaste($event)" (onContentChanged)="textChanged($event,500,'hours')" class="quill-editor desc-textarea show-placeholder" id="hours"
+                formControlName="hours" [modules]="quillConfig" placeholder="Add business hours for each day of the week, followed by a list of holidays."></quill-editor>
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{500 - hours > -1 ? 500 - hours : 0}} remaining
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 col-sm-12">
+          <p class="text-999 fs-px-14 mt-10 lh-5"></p>
+        </div>        
+      </div>
+      <ng-container *ngIf="editUser">
+        <div class="row pt-10 text-end justify-content-end">
+          <div class="d-flex justify-content-end col-sm-12 text-end">
+            <button type="button" class="btn btn-outline-primary" [disabled]="businessProfileForm.pristine"
+              (click)="updateForm();">Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="f?.['btnName']?.value !== 'Save' || formSaved || (bpSubmitted && (businessProfileForm.invalid || serviceErrorShow || conditionErrorShow || isAcademicCredentialsInvalid))">
+              {{f?.['btnName']?.value}}
+            </button>
+          </div>
+          <div
+            *ngIf="bpSubmitted && (businessProfileForm.invalid && (!businessProfileForm.valid ||  !isPriceValid) || (serviceErrorShow) || conditionErrorShow || isAcademicCredentialsInvalid)"
+            class="fs-px-14 me-5 text-red mt-5">
+            If Save button is disabled, please check fields with red borders above
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="newUser">
+        <div class="row d-flex justify-content-end pt-10 mobile-btn">
+          <div class="col-sm-12 text-end">
+            <button type="button" class="btn btn-outline-primary" (click)="previousEvent()" [disabled]="bpSubmitted && isAcademicCredentialsInvalid">
+              Back
+            </button>
+            <button type="button" class="btn btn-outline-primary" (click)="saveEvent()" [disabled]="bpSubmitted && isAcademicCredentialsInvalid" [ngClass]="{'status-faild':saveStatus === 'Save failed'}">
+              {{(isSaveClick ? saveStatus : 'Save')}}
+            </button>
+            <button (click)="pauseEvent()" type="button" class="btn btn-outline-primary">Save & Exit</button>
+            <button type="button" [disabled]="bpSubmitted && (businessProfileForm.invalid || serviceErrorShow || conditionErrorShow || isAcademicCredentialsInvalid || !isPriceValid)"
+              class="btn btn-primary" (click)="nextEvent()">Next</button>
+          </div>
+          <div
+            *ngIf="bpSubmitted && (!businessProfileForm.valid || serviceErrorShow || conditionErrorShow || !isPriceValid || isAcademicCredentialsInvalid)"
+            class="col fs-px-14 me-3 pe-0 text-red text-end mt-5">If Next button is disabled, please check fields with red borders above
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</form>

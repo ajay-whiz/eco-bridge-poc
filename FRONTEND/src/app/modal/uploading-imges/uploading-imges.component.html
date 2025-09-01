@@ -1,0 +1,15 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Uploading images</h4>
+  </div>
+  <div class="popup-body text-start">
+    <p>Images must be 500KB to 10MB in size. Accepted formats include JPG, PNG, GIF, WEBP.</p>
+    <!-- <p class="mt-2">Use the Subject and Description fields to create detailed descriptions with selected keywords to achieve maximum exposure during user searches. <br/></p> -->
+    <!-- <p class="mt-2">The Tags field can be used to add additional search terms.</p> -->
+    <label class="donot-show-checkbox" for="donotShow"><input type="checkbox" id="donotShow" [(ngModel)]="doNotShowAgainCheck"> Do not show again</label>
+  </div>
+  <div class="popup-footer text-end">
+    <button type="button" class="btn btn-primary" (click)="closeDialog('done')">Close</button>
+  </div>
+</div>
+

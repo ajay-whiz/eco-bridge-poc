@@ -1,0 +1,194 @@
+<% layout('layouts/admin1') %>
+
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Add Industry</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li><a href="/pros/industries">Industry</a></li>
+            <li class="active">Add industry</li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+        <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+        <span id="errorMsg"></span>
+    </div>
+    <form method="post" role="form" enctype="multipart/form-data" id="addIndustryForm" autocomplete="off">
+        <div class="card-box">
+            <div class="col-md-8"> 
+                <div class="row form-group add_ind_form">
+                    <div class="col-md-6" style="display:flex;align-items:baseline;">
+                        <label for="name" class="control-label col-md-3">Name:<span class="text-danger">*</span></label>
+                        <input type="text" tabindex="1" style="margin:0 0 10px;" class="form-control" required name="name" placeholder="Industry Name" maxlength="30">
+                    </div>
+                </div>
+                <div class="row form-group add_ind_form ">
+                    <div class="col-md-6" style="display:flex;align-items:baseline;">
+                        <label for="field-1" class="control-label col-md-3">Status<span class="text-danger">*</span></label><br>
+                        <label class="radio-inline" style="margin: 0 0 10px;">
+                            <input type="radio" name="status" value="true" checked >Active
+                        </label>
+                        <label class="radio-inline">
+                            <input type="radio" name="status" value="false" >Inactive
+                        </label>
+                    </div>
+                </div>
+                <div class="row form-group add_ind_form ">
+                    <div class="col-md-6" style="display:flex;align-items:baseline;">
+                        <label for="field-1"  class="control-label col-md-3">Pro Categories<span class="text-danger">*</span></label><br>
+                        <input type="text" tabindex="2" style="margin: 0 0 10px;" id="pro-categories" name="categories" class="form-control" required placeholder="Categories" >
+                    </div>
+                </div>
+                <div class="row form-group add_ind_form">
+                    <div class="col-md-6">
+                        <p style="width: 100%;background: #ada6a6;color: #fff;padding: 7px;">Ordering</p>
+                        <p>Drag and Drop to reorder selected Categories</p>
+                        <ul id="category-order" style="list-style: none; padding: 0;">
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row form-group add_user_form justify-content-end">
+                <button tabindex="14" type="button" id="buttonCancel" style="z-index: 0;width: 150px;" class="btn btn-outline-secondary waves-effect waves-light ladda-button me-3">Cancel</button>
+                <button tabindex="14" type="button" id="buttonSubmit" style="z-index: 0;width: 150px;" class="btn btn-primary waves-effect waves-light ladda-button">Submit</button>                
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+// declared array to maintain categories 
+ var categoriesNames = [];
+ var categoriesData = [];
+
+// Ready function start 
+ $(document).ready(function(){
+// ajax to fill categories
+    $.ajax({
+        url: "/pros/get-categories",
+        type: "GET",
+        success: function (data) {
+            categoriesNames = data.map(e=>e.name);
+            categoriesData = data;
+        }
+    });
+// sortable allows motion in chips
+    $( "#category-order" ).sortable();
+
+// Pro categories drop down
+    function split( val ) {
+      return val.split( /,\s*/ );
+    }
+    function extractLast( term ) {
+      return split( term ).pop();
+    }
+    $( "#pro-categories" )
+      .autocomplete({
+        minLength:0,
+        source: function( request, response ) {
+          response( $.ui.autocomplete.filter(
+            categoriesNames, extractLast( request.term ) ) );
+        },
+        search: function() {
+          var term = extractLast( this.value );
+        },
+        select: function( event, ui ) {
+            var selectedItem = ui.item.value;
+            var catNames = categoriesData.map(e=>e.name);
+            var index = catNames.indexOf(selectedItem);
+            var id = categoriesData[index]['_id'];
+            $('#category-order').append(`<li id="${id}" style='margin:20px; color:white;display:flex;'><div style='padding :5px;cursor:pointer' 
+                class='btn-success'>${selectedItem}</div><button type='button' style='padding :5px; cursor:pointer' 
+                onclick='removeChip(event)' class='btn-success' > x </button></li>`);
+            categoriesNames.splice(categoriesNames.indexOf(selectedItem),1);
+            $(this).blur();
+            this.value='';
+            return false;
+        }
+      }).focus(function () {
+            $(this).autocomplete("search","");
+        });   
+});
+
+// Ready function end 
+function removeChip(event)  {
+    var id = event.target.parentNode.id;
+    $("#" + id).remove();
+    var category = event.target.previousSibling.innerText;
+    categoriesNames.push(category);
+}
+// navigation on click cancel
+$('#buttonCancel').on('click', function (event) {
+    window.location.href = "/pros/industries";
+}); 
+// Submission handler
+$('#buttonSubmit').on('click', function (event) {
+        event.preventDefault();
+        var error_status = false;
+        var categories = [];
+        $(".error-class").remove();
+        $('#category-order li').each(function(index, elm) {
+            categories.push(elm.id);
+        });
+        
+        $("form :input").each(function(index, elm) {
+            if(elm.name==="categories") {
+                elm.value = categories.join();
+            } 
+            if(elm.value == '' && elm.name != '' ) {
+                $('input[name="'+elm.name+'"]').after("<span class='error-class'>This field is required</span>");
+                error_status = true;
+            }
+        });
+        
+        if(error_status === false) {
+            event.preventDefault();
+            $("#loaderImg").show(); 
+            var submitUrl = '/pros/pro-industry';
+            var formData = new FormData($("form#addIndustryForm")[0]);
+            
+            $.ajax({
+                url: submitUrl,
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                type: 'POST',
+                success: function ( data ) {
+                    if (data.status == "success") {
+                        window.location.href    =   "/pros/industries"
+                    } else {
+                        if (data.status == "error" && data.messages.length > 0) {
+                            data.messages.forEach(element => {
+                                $('input[name="'+element.name+'"]').after("<span class='error-class'>"+element.message+"</span>");
+                            });
+                            $("form :input").each(function(index, elm) {
+                                if(elm.name==="categories") {
+                                    elm.value = "";
+                                } 
+                            });
+                        }else{
+                            $("#errorMsg").text(data.fmessage);
+                            $(".errorMessage").show();
+                            $("form :input").each(function(index, elm) {
+                                if(elm.name==="categories") {
+                                    elm.value = "";
+                                } 
+                            });
+                        }
+                        window.scroll(0,0);
+                    }
+                    $("#loaderImg").hide(); 
+                }
+            }) 
+        } else {
+            $("form :input").each(function(index, elm) {
+                if(elm.name==="categories") {
+                    elm.value = "";
+                } 
+            });
+        }
+});
+</script>

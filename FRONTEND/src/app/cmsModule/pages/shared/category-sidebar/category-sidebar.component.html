@@ -1,0 +1,65 @@
+<div class="category-sidebar">
+    <div>
+        <h4>Highlights</h4>
+        <ul>
+            <li>
+                <a class="accordion_title latest default_latest active" href="https://alpha.ewo360.com/magazine/" onclick="setClass('latest');">Latest</a>
+            </li>
+            <li>
+                <a class="accordion_title feature" href="https://alpha.ewo360.com/magazine/featured/" onclick="setClass('feature');">Featured</a>
+            </li>
+            <li>
+                <a class="accordion_title popular" href="https://alpha.ewo360.com/magazine/popular-stories/" onclick="setClass('popular');">Popular</a>
+            </li>
+            <li>
+                <a class="accordion_title trending" href="https://alpha.ewo360.com/magazine/trending-stories//" onclick="setClass('trending');">Trending Now</a>
+            </li>
+        </ul>
+    </div>
+    <div>
+        <h4>Categories</h4>
+        <ul>
+            @for( cat of categories; track cat){
+                <li>
+                    <!-- Parent categories -->
+                    @if(cat.children && cat.children.length > 0){
+                        <a
+                        class="accordion_title"
+                        [ngClass]="{ active: activeCategory === cat.slug }"
+                        href="javascript:;"
+                        (click)="toggleDropdown(cat)"
+                        >
+                        <span>{{ cat.label }}</span>
+                        <span class="arrow" [class.open]="isOpen"><i class="fa-solid fa-caret-down"></i></span>
+                        </a>
+                    } @else {
+                        <a
+                            class="accordion_title"
+                            [routerLink]="cat.url"
+                            (click)="setClass(cat.slug)"
+                            [ngClass]="{ active: activeCategory === cat.slug }"
+                        >
+                            {{ cat.label }}
+                        </a>
+                    }
+                    <!-- Dropdown for children -->
+                    @if(isOpen && cat.children && activeCategory === cat.slug){
+                        <ul class="sub-categories">
+                            @for(sub of cat.children; track sub){
+                                <li>
+                                <a
+                                [routerLink]="sub.url"
+                                (click)="setClass(sub.slug)"
+                                [ngClass]="{ active: activeCategory === sub.slug }"
+                                >
+                                {{ sub.label }}
+                                </a>
+                            </li>
+                            }
+                        </ul>
+                    }
+                </li>
+            }
+        </ul>
+   </div>
+</div>

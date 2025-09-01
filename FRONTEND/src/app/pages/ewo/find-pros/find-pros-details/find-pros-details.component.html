@@ -1,0 +1,699 @@
+<div class="container find-pros-details w-1920 rounded bg-white position-relative" >
+  <!-- detect-scroll [bottomOffset]="500" temp comment -->
+  <div class="row align-items-center justify-content-center">
+    <div class="col-md-12 px-10">
+      <ng-container *ngIf="!(!isLoading && showResult)">
+        <div class="page-loader">
+          <div class="theme-loader"></div>
+        </div>
+      </ng-container>
+      <!-- Category MAP -->
+      <div class="search-categories-list"
+        *ngIf="proData?.length > 0 && showCategoryMapSection && !showServiceCategoryMap && showCategoryMaps">
+        <div class="rounded bg-white px-16 py-5 mb-3">
+          <div class="filter-breadcrumb text-333 mb-5">
+            <a href="javascript:;" class="breadcrumb-item" (click)="BackToFindPros()">Find Pros</a>
+            <a href="javascript:;" class="breadcrumb-item" (click)="BackToFindPros()">Search</a>
+            <a href="javascript:;" class="breadcrumb-item">{{
+              qp?.searchString ? qp?.searchString : qp?.oldSearchString
+              }}</a>
+          </div>
+          <div class="filter-content-area">
+            <div class="d-flex flex-wrap mx-0 justify-content-between mb-3">
+              <h3 class="search-title-text mt-0">
+                You searched for ‘{{ qp?.searchString || qp?.oldSearchString }}’.
+              </h3>
+              <button class="btn btn-primary h-100" (click)="showCategoryMaps = false">
+                View listing
+              </button>
+            </div>
+            <label class="categories-list-label fw-bold pb-2">Select a category to view listings</label>
+            <ul class="filter-categories-list" #elements>
+              <li *ngFor="let data of filterCategories; let i = index">
+                <!-- // condition_treated, service,subcategory add for categorymap by nishant on 2/09/2022 -->
+                <!-- subcategory add in category map by nishant on 7/09/2022.EWO-1984 -->
+                <!-- view all enable by nishant on 3/10/2022.EWO-2774 -->
+                <a href="javascript:void(0)" [ngClass]="{
+                'selected-filter-category fw-bold': qp?.subcategory ? qp?.subcategory === data?.subcategory_id :
+                qp?.category === data?.category_id && qp?.subcategory === data.subcategory_id
+              }" (click)="showCategoryMapsfn()" [routerLink]="['/find-pros/details']" queryParamsHandling="merge"
+                  [queryParams]="
+              qp?.subcategory ?  qp?.category ?
+              {
+                category: data?.category_id,
+                searchString: undefined,
+                oldSearchString: qp?.searchString
+                  ? qp?.searchString
+                  : qp?.oldSearchString,
+                conditions_treated: undefined,
+                subcategory_name: data.subcategory,
+                service: undefined,
+                subcategory: data.subcategory_id,
+                isClicks:true
+              } :
+              {
+                category: data?.category_id,
+                searchString: undefined,
+                oldSearchString: qp?.searchString
+                  ? qp?.searchString
+                  : qp?.oldSearchString,
+                conditions_treated: undefined,
+                subcategory_name: undefined,
+                service: undefined,
+                subcategory: undefined,
+                isClicks:true
+              } :
+              {
+                category: data?.category_id,
+                searchString: undefined,
+                oldSearchString: qp?.searchString
+                  ? qp?.searchString
+                  : qp?.oldSearchString,
+                conditions_treated: undefined,
+                subcategory_name: data.subcategory,
+                service: undefined,
+                subcategory: data.subcategory_id,
+                isClicks:true
+              }
+              "placement="top" [disableTooltip]="disableTooltip(i, elements)" tooltipClass="category-tooltip" [ngbTooltip]="data.subcategory || data.category">{{ data.subcategory || data.category }}
+                  <!-- EWO-4206 removing tooltip -->
+                  <!-- <span placement="top" [ngbTooltip]="data.category" tooltipClass="category-tooltip">{{ data.subcategory || data.category }}</span> -->
+                  <!-- <span>{{ data.subcategory || data.category }}</span> -->
+                  <!-- EWO-4496 1.a -->
+                  <!-- <span placement="top" [ngbTooltip]="data.subcategory || data.category" tooltipClass="category-tooltip">{{ data.subcategory || data.category }}</span> -->
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category MAP -->
+      <div class="search-categories-list" *ngIf="proData?.length > 0 && showServiceCategoryMap && showCategoryMaps">
+        <div class="rounded bg-white px-16 py-5 mb-3">
+          <div class="filter-breadcrumb text-333 mb-5">
+            <a href="javascript:;" class="breadcrumb-item" (click)="BackToFindPros()">Find Pros</a>
+            <a href="javascript:;" class="breadcrumb-item" (click)="BackToFindPros()">Search</a>
+            <a href="javascript:;" class="breadcrumb-item">{{
+              qp?.searchString ? qp?.searchString : qp?.oldSearchString
+              }}</a>
+          </div>
+          <div class="filter-content-area">
+            <div class="d-flex flex-wrap mx-0 justify-content-between mb-3">
+              <h3 class="search-title-text">
+                You searched for ‘{{ qp?.searchString || qp?.oldSearchString }}’.
+              </h3>
+              <button class="btn btn-primary h-100" (click)="showCategoryMaps = false">
+                View listing
+              </button>
+            </div>
+            <label class="categories-list-label">Select a category to view listings</label>
+            <ul class="filter-categories-list" #elements>
+              <li *ngFor="let data of filterCategories; let i = index">
+                <!-- subcategories add in service group by nishant on 04/10/2022.EWO-1984 -->
+                <a href="javascript:void(0)" [ngClass]="{
+                    'selected-filter-category': qp.subcategory ? qp.subcategory === data.subcategory_id :
+                    qp.category === data.category_id && qp.subcategory === data.subcategory_id
+                  }" (click)="showCategoryMapsfn()" [routerLink]="['/find-pros/details']" queryParamsHandling="merge"
+                  [queryParams]="
+                  {
+                    category: data?.category_id,
+                    searchString: undefined,
+                    oldSearchString: qp?.searchString
+                      ? qp?.searchString
+                      : qp?.oldSearchString,
+                    conditions_treated: undefined,
+                    subcategory_name: data.subcategory,
+                    service: undefined,
+                    subcategory: data.subcategory_id,
+                    isClicks:true
+                  }"
+                  (selectCategory)="selectCategory($event)" [disableTooltip]="disableTooltip(i, elements)"
+                  placement="top" [ngbTooltip]="data.subcategory || data.category" tooltipClass="category-tooltip"
+                  >{{ data.subcategory || data.category }}
+                  <!-- <span placement="top" [ngbTooltip]="data.category" tooltipClass="category-tooltip"
+                    (selectCategory)="selectCategory($event)">{{ data.subcategory || data.category }}</span> -->
+                  <!-- EWO-4206 removing tooltip -->
+                  <!-- <span (selectCategory)="selectCategory($event)">{{ data.subcategory || data.category }}</span> -->
+                  <!-- EWO-4496 1.a -->
+                    <!-- <span placement="top" [ngbTooltip]="data.subcategory || data.category" tooltipClass="category-tooltip"
+                    (selectCategory)="selectCategory($event)">{{ data.subcategory || data.category }}</span> -->
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+
+    <!-- <div class="rounded bg-white px-12 p-4 mb-3" *ngIf="proData?.length>0">
+
+      <div class="filter-breadcrumb">
+        <a href="javascript:;" class="breadcrumb-item">Beauty & Antiaging</a>
+        <a href="javascript:;" class="breadcrumb-item">Med spas</a>
+        <a href="javascript:;" class="breadcrumb-item">Kirkland-WA</a>
+        <a href="javascript:;" class="breadcrumb-item">98033</a>
+      </div>
+      <div class="filter-content-area">
+        <h3 class="search-title-text">Medspas in Kirkland, WA (28,003)</h3>
+        <ul class="filter-setting-dropdown-menu">
+          <li>
+            <a href="javascript:;" class="filter-setting-dropdown-item">
+              Location
+            </a>
+            <a href="javascript:;" class="filter-setting-dropdown-item">
+              Provider specialty
+            </a>
+            <a href="javascript:;" class="filter-setting-dropdown-item">
+              Insurance
+            </a>
+            <a href="javascript:;" class="filter-setting-dropdown-item">
+              Ratings
+            </a>
+            <a href="javascript:;" class="filter-setting-dropdown-item">
+              Budget
+            </a>
+            <a href="javascript:;" class="filter-setting-dropdown-item">
+              Provider types
+            </a>
+            <a href="javascript:;" class="filter-setting-dropdown-item all-filter active">
+              <img src="/assets/img/setting-filter.svg" alt="">
+              All filters
+            </a>
+          </li>
+        </ul>
+        <ul class="setting-categories-list">
+          <li *ngFor="let data of settingCategories">
+            <a href="javascript:;"> {{ data.settingCategoriesName }} <img src="/assets/img/filter-close.svg" alt=""></a>
+          </li>
+        </ul>
+      </div>
+    </div> -->
+      <div class="rounded bg-white">
+        <!-- zipcode not found -->
+        <ng-container *ngIf="!isLoading && showResult">
+          <div class="zipcode-not-found" *ngIf="!zipcodeInCoverage">
+            <h2>
+              <span class="ttu"> {{qp?.zipcode}} </span> not found in current coverage area.
+            </h2>
+            <h4>The <span *ngIf="isNumber(qp.zipcode)"> zipcode </span> <span *ngIf="!isNumber(qp.zipcode)"> town </span> you entered is outside our current service area. New service areas will be added in coming
+              weeks.<br />
+              In the meantime, our current list of active service areas is shown below.
+            </h4>
+            <h6>West coast</h6>
+            <ul>
+              <li>Seattle metro area</li>
+            </ul>
+            <div class="d-flex align-items-center">
+              <button class="btn btn-primary" (click)="BackToFindPros()">Find Services</button>
+              <p class="d-block m-0 ms-4 fw-bold fs-px-20">Start new search.</p>
+            </div>
+          </div>
+
+          <!-- EWO-3903 display the final result -->
+          <ng-container *ngIf="zipcodeInCoverage">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="d-flex breadcrumbs">
+                  <div class="breaditems text-666 py-md-5 py-3 fs-px-14 text-truncate"
+                    *ngFor="let breaducrumbItem of breadcrumb; let i = index" (click)="onBreadCrumbClick(breaducrumbItem)">
+                    <a href="#" class="breaducrumbText" *ngIf="breaducrumbItem != 'undefined'">{{ breaducrumbItem }}</a>
+                    <a href="#" class="breaducrumbText" *ngIf="breaducrumbItem != 'undefined'">{{
+                      breadcrumb?.length > i + 1 &&
+                      breaducrumbItem !== "" &&
+                      breaducrumbItem !== undefined
+                      ? " /"
+                      : ""
+                      }}</a>
+                    &nbsp;
+                    <!-- <a href="#" class="breaducrumbText">{{ breadcrumb.length > i + 1 ? "/ " : "" }}{{zipcode}}</a> &nbsp; -->
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap mx-0 justify-content-between">
+                  <div class="text-000 fs-px-30 fw-light mt-4 mt-md-0 mb-4 text-truncate find-services-title"
+                    *ngIf="filterCount < 3 || proData?.length > 0">
+                    <ng-container *ngIf="proData?.length == 0">
+                      No results found for
+                      <span class="italic fs-px-30">{{ "'" + searchTitle + "'" }}</span>
+                    </ng-container>
+                    <ng-container *ngIf="locationSerachTitle">
+                      <!-- {{ searchTitle }} in {{ locationSerachTitle }} -->
+
+                      <!-- <ng-container *ngIf="locationSerachTitle">
+                {{ searchTitle }} in {{ locationSerachTitle }}
+                , {{ currentUser.country | titlecase }}
+                {{ currentUser.zipcode }} ({{
+                  proMetaData?.total ? proMetaData?.total : 0
+                }})-->
+                    </ng-container>
+                    <ng-container *ngIf="proData?.length > 0">
+                      {{ searchTitle.name || searchTitle }} in {{ locationSerachTitle }}{{ qp?.location?.st ? ',' : '' }}
+                      {{ qp?.location?.st }}
+                      <span>
+                        ({{ proMetaData?.total ? proMetaData?.total : 0 }})</span>
+                    </ng-container>
+                  </div>
+                  <div class="view-categories-btn"
+                    *ngIf="proData?.length > 0 && showCategoryMapSection || proData?.length > 0 && showCategoryMapSection && !showServiceCategoryMap">
+                    <button class="btn btn-primary" (click)="showCategoryMaps = true;">View choices</button>
+                    <!-- <span>Searching: {{qp?.searchString || qp?.oldSearchString}}</span> -->
+                  </div>
+                </div>
+                <div class="row d-flex justify-content-between">
+                  <div class="col-8 mb-4 pb-2" *ngIf="proData && filterCount > 2 && proData?.length == 0">
+                    <h5 class="no-result">
+                      No results found for
+                      <i>
+                        {{
+                        trendingSearchStr ? "'" + trendingSearchStr + "'" :
+                        "'" + searchTitle + "'"
+                        }}
+                        <!-- {{
+                      trendingSearchStr ? "'" + trendingSearchStr + "'"  :
+                      "'" +
+                        (qp?.searchString
+                          ? qp?.searchString
+                          : selectedCategory?.name
+                          ? selectedCategory?.name
+                          : selectedCategory) +
+                        "'"
+                    }} -->
+                      </i>
+                    </h5>
+                  </div>
+                  <div class="col-4 mb-4 pb-2" *ngIf="proData && filterCount > 2 && (proData && proData?.length === 0)">
+                    <!-- <button class="btn btn-primary px-4 py-2" (click)="openDialog(true)">
+                      {{!suggestValue && !suggestValue?.length ? 'Customize Search' : 'Back to Search'}}
+                    </button> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-5 mt-1 d-flex">
+              <div class="col-md-1 mt-3 fw-bold" style="color: #666666" *ngIf="!proData && !proData?.length">
+                Filters
+              </div>
+              <div class="col-md-12">
+                <!-- <span class="setting-text">Your current selections</span>  Add here -->
+                <!-- individual filters open in all filters by nishant on 6/09/2022 -->
+                <ul class="filter-setting-dropdown-menu" *ngIf="proData && proData?.length > 0">
+                  <li>
+                    <!-- <div ngbDropdown class="filter-box-list" [autoClose]="'outside'" #locDropdown="ngbDropdown">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic1" ngbDropdownToggle
+                        (click)="openDialog('location')">
+                        Location
+                      </button>
+                    </div>
+                    <div ngbDropdown class="filter-box-list" [autoClose]="'outside'">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic2" ngbDropdownToggle
+                        (click)="openDialog('top')"> Provider specialty</button>
+                    </div>
+                    <div ngbDropdown class="filter-box-list">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic3" ngbDropdownToggle disabled
+                        (click)="openDialog('insurance')">
+                        Insurance
+                      </button>
+                    </div>
+                    <div ngbDropdown class="filter-box-list">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic4" ngbDropdownToggle
+                        (click)="openDialog('ratingAndBudget')">
+                        Ratings & Budget
+                      </button>
+                    </div> -->
+                    <div ngbDropdown class="filter-box-list">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic7" (click)="openDialog(true)">
+                        Customize search
+                      </button>
+                    </div>
+                    <div ngbDropdown class="filter-box-list">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic7" [routerLink]="['/find-pros']">
+                        New search
+                      </button>
+                    </div>
+                  </li>
+                </ul>
+                <div class="filter-list-item-wrapper" *ngIf="proData && proData?.length === 0">
+                  <!-- <span class="filter-list-wrappper fs-px-16 fw-bold mb-4 text-666">
+                    Filter
+                  </span> -->
+                  <ul class="filter-setting-dropdown-menu">
+                    <li>
+                    <div ngbDropdown class="filter-box-list">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic7" (click)="openDialog(true)">
+                        Customize search
+                      </button>
+                    </div>
+                    <div ngbDropdown class="filter-box-list">
+                      <button type="button" class="btn btn-outline-primary" id="dropdownBasic7" [routerLink]="['/find-pros']">
+                        New search
+                      </button>
+                    </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="d-flex align-items-end filter-search-tile">
+                  <div class="d-flex flex-wrap p-0">
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.location">
+                      <label>Location</label>
+                      <span class="filter-list-wrappper">
+                        {{
+                        qp?.location
+                        ? qp?.location?.city
+                        ? qp?.location?.city
+                        : qp?.location
+                        : ""
+                        }}{{
+                        qp?.radius
+                        ? ", " +
+                        (qp?.location?.st ? qp?.location?.st + " " : "") +
+                        (qp?.radius === "Anywhere"
+                        ? qp?.radius
+                        : qp?.radius + " mi")
+                        : ""
+                        }}
+                        <span class="filter-remove-icon" (click)="removeQP('location')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="selectedCategory">
+                      <label>Pro type</label>
+                      <span class="filter-list-wrappper">
+                        <span class="selected-filter">{{
+                          selectedCategory?.name || selectedCategory
+                          }}</span>
+                        <span class="filter-remove-icon" (click)="removeQP('category')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.insurance">
+                      <label>Insurance</label>
+                      <span class="filter-list-wrappper">
+                        <span class="selected-filter"> {{ qp?.insurance }} </span>
+                        <span class="filter-remove-icon" (click)="removeQP('insurance')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.rating">
+                      <label>Ratings</label>
+                      <span class="filter-list-wrappper">
+                        {{ qp?.rating?.name ? qp?.rating?.name : qp?.rating }}
+                        <span class="filter-remove-icon" (click)="removeQP('rating')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.price">
+                      <label>Budget</label>
+                      <span class="filter-list-wrappper">
+                        Price Range: {{ qp?.price }}
+                        <span class="filter-remove-icon" (click)="removeQP('price')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.customerGender">
+                      <label>Customer gender</label>
+                      <span class="filter-list-wrappper">
+                        {{ qp?.customerGender }}
+                        <span class="filter-remove-icon" (click)="removeQP('customerGender')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.providerGender">
+                      <label>Customer age</label>
+                      <span class="filter-list-wrappper">
+                        {{ qp?.providerGender }}
+                        <span class="filter-remove-icon" (click)="removeQP('providerGender')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.language?.length > 0">
+                      <label>Pro language</label>
+                      <span class="filter-list-wrappper">
+                        {{ qp?.language }}
+                        <span class="filter-remove-icon" (click)="removeQP('language')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="filter-list-item-wrapper" *ngIf="qp?.ageType">
+                      <label>Pro age</label>
+                      <span class="filter-list-wrappper">
+                        {{ qp?.ageType }}
+                        <span class="filter-remove-icon" (click)="removeQP('ageType')">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                              fill="#3AA757" />
+                          </svg>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr class="mb-4 mt-7" *ngIf="proData && proData?.length > 0" />
+            <ng-container *ngFor="let data of proData; let i = index">
+              <app-pros-card [prosDetails]="data"></app-pros-card>
+            </ng-container>
+            <div class="pagination-list 123">
+              <ngb-pagination *ngIf="proData?.length > 0" [collectionSize]="proMetaData?.total"
+                class="d-flex justify-content-center py-6" [(page)]="qp.page" [maxSize]="3" [rotate]="true"
+                [pageSize]="qp.page_limit" (pageChange)="pageChange(qp.page)"></ngb-pagination>
+            </div>
+
+            <hr class="mb-4 mt-0" *ngIf="proData && proData?.length > 0" />
+            <!-- <section *ngIf="proData?.length > 0">
+              <div class="mb-md-11 pb-3 d-inline-block w-100">
+                <div class="d-flex justify-content-between title-hedding">
+                  <h2>Explore related services</h2>
+                  <small><b>pages 3</b> of 8</small>
+                </div>
+                <div class="position-relative">
+                  <ngx-hm-carousel [(ngModel)]="currentIndex" show-num="6" [scroll-num]="6" [breakpoint]="breakpoint"
+                    [between-delay]="500" align="left" [data]="cardDetails" class="carousel">
+                    <section ngx-hm-carousel-container class="content w3">
+                      <article class="item cursor-pointer related-box" ngx-hm-carousel-item
+                        *ngFor="let card of cardDetails; let i = index" [ngClass]="{ visible: currentIndex === i }">
+                        <div class="related-box">
+                          <img [src]="card.imgPath" alt="card-image" />
+                          <h5>Experience our outdoor protection</h5>
+                          <p>
+                            {{
+                            cardText?.length > 70
+                            ? (cardText | slice: 0:70) + "..."
+                            : cardText
+                            }}
+                          </p>
+                          <div class="related-brand">
+                            <p class="mb-0">
+                              <img src="./assets/img/nivea-logo.jpg" alt="nivea-logo" class="me-1" />
+                              <span>NIVEA SKINCARE</span>
+                            </p>
+                            <p class="related-rating mb-0">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                  d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                              </svg>
+                              <span>3.4</span>
+                            </p>
+                          </div>
+                        </div>
+                      </article>
+                      <ng-template #infiniteContainer></ng-template>
+                      <div class="left-arrow" #carouselPrev (click)="showPreviousSlides(currentIndex, 5)">
+                        <div class="click-area">
+                          <img src="assets/img/arrow-left.svg" />
+                        </div>
+                      </div>
+    
+                      <div class="right-arrow" #carouselNext (click)="showNextSlides(currentIndex, 5)">
+                        <div class="click-area">
+                          <img src="assets/img/arrow-right.svg" />
+                        </div>
+                      </div>
+                    </section>
+                    <!-- <ng-template #carouselPrev>
+                      <div class="click-area">
+                        <img src="assets/img/arrow-left.svg" />
+                      </div>
+                    </ng-template>
+                    <ng-template #carouselNext>
+                      <div class="click-area">
+                        <img src="assets/img/arrow-right.svg" />
+                      </div>
+                    </ng-template> - ->
+                  </ngx-hm-carousel>                
+                </div>
+              </div>
+
+              <div class="mb-md-11 pb-3 d-inline-block w-100">
+                <div class="d-flex justify-content-between title-hedding">
+                  <h2>Services based on your browsing history</h2>
+                  <small><b>pages 3</b> of 8</small>
+                </div>
+                <div class="position-relative">
+                  <ngx-hm-carousel [(ngModel)]="liveIndex" show-num="6" [scroll-num]="6" [breakpoint]="breakpoint"
+                    [between-delay]="500" align="left" [data]="avatars" class="carousel">
+                    <section ngx-hm-carousel-container class="content">
+                      <article class="item cursor-pointer related-box" ngx-hm-carousel-item
+                        *ngFor="let card of avatars; let i = index" [ngClass]="{ visible: liveIndex === i }">
+                        <div class="related-box">
+                          <img src="./assets/img/services-img.png" alt="card-image" />
+                          <h5>Experience our outdoor protection</h5>
+                          <p>
+                            {{
+                            cardText?.length > 70
+                            ? (cardText | slice: 0:70) + "..."
+                            : cardText
+                            }}
+                          </p>
+                          <div class="related-brand">
+                            <p class="mb-0">
+                              <img src="./assets/img/nivea-logo.jpg" alt="nivea-logo" class="me-1" />
+                              <span>NIVEA SKINCARE</span>
+                            </p>
+                            <p class="related-rating mb-0">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                  d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                              </svg>
+                              <span>3.4</span>
+                            </p>
+                          </div>
+                        </div>
+                      </article>
+                      <ng-template #infiniteContainer></ng-template>
+                    </section>
+                  </ngx-hm-carousel>
+
+                  <div class="left-arrow" #carouselPrev (click)="showLivePrevSlides(liveIndex, 5)">
+                    <div class="click-area">
+                      <img src="assets/img/arrow-left.svg" />
+                    </div>
+                  </div>
+
+                  <div class="right-arrow" #carouselNext (click)="showLiveNextSlides(liveIndex, 5)">
+                    <div class="click-area">
+                      <img src="assets/img/arrow-right.svg" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section> -->
+
+            <!-- ERROR Form #2 when zipcode is inside covrage but data is empty -->
+            <ng-container *ngIf="proData && proData?.length === 0">
+              <div class="no-search-result-found">
+                <!-- <h6 class="py-5 text-center">Providers not found.</h6> -->
+                <div *ngIf="
+                isMisspelled(qp?.searchString) &&
+                searchTitle != 'All Pros' &&
+                searchTitle != selectedCategory?.name
+              ">
+                  <h4 class="searched-text-result">
+                    You searched for
+                    <span class="font-italic text-666">
+                      '{{searchTitle}}'
+                    </span>
+                    in Pro categories
+                  </h4>
+                  <ng-container *ngIf="!suggestValue && !suggestValue?.length">
+                    <h4 class="searched-text-result">
+                      Did you mean
+                      <span *ngFor="
+                      let item of suggestValue | slice: 0:4;
+                      let i = index;
+                      let last = last
+                    " [routerLink]="['/find-pros/details']" queryParamsHandling="merge"
+                        [queryParams]="{ searchString: item }">{{ item }}<span *ngIf="!last">, </span></span>? Click to
+                      generate
+                      results.
+                    </h4>
+                  </ng-container>
+                </div>
+                <h4 class="heading-nodata mb-2">Other options:</h4>
+                <ul class="empty-result-list">
+                  <li>Check your spelling and try again. Keep the search term simple.</li>
+                  <li>Widen the radius of your search.</li>
+                  <li>{{ filterCount < 3 ? "using the Customize Search button, " : "" }} Reduce the number of filters. Too
+                      many can limit results.</li>
+                  <li>Search for a different Pro category</li>
+                  <li>Search for a related term. You can search by Pro name, category, service or condition treated.</li>
+                </ul>
+                <h4 class="searched-text mt-4 pt-2">
+                  Start a new search from the
+                  <span class="text-primary cursor-pointer" (click)="BackToFindPros()">
+                    Find Pros page
+                  </span>
+                  or go to the
+                  <span class="text-primary cursor-pointer">Site Home page</span>
+                </h4>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+
+        <div class="custom-dialog" *ngIf="isShowWarningPopup">
+          <div class="alert-popup">
+            <div class="popup-header">
+              <h4 class="popup-title">{{ warningPopup.title }}</h4>
+            </div>
+            <div class="popup-body">
+              <p>{{ warningPopup.description }}</p>
+            </div>
+            <div class="popup-footer">
+              <button (click)="isShowWarningPopup = false" class="btn btn-outline-primary">
+                {{ warningPopup.leftBtn }}
+              </button>
+              <button class="btn btn-primary" (click)="onPopupAction(warningPopup.type)">
+                {{ warningPopup.rightBtn }}
+              </button>
+            </div>
+          </div>
+          <div class="dialog-overlay" (click)="isShowWarningPopup = false"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,103 @@
+@import '../../../../../scss/variables';
+
+html {
+  scroll-behavior: smooth;
+}
+
+.pro-user-account {
+  .location-dd {
+    padding: 17px 20px;
+
+    .ng-select.location {
+      max-width: 150px;
+
+      @media (max-width:767px){
+        max-width:210px;
+      }
+      
+      .ng-input, .ng-value {
+        width: 90%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      span {
+        width: 90%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        &.ng-value-label {
+          width: 90%;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+  }
+
+
+  .staff-bios {
+    .btn-hw {
+      height: calc(1.5em + 0.75rem) !important;
+    }
+  }
+}
+
+
+::ng-deep{
+  .pro-user-account {
+    .ng-select.location {
+      .ng-select-container{
+        .ng-value-container{
+          .ng-value{
+            padding-right: 12px !important;
+            padding-left: 12px !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+.account-nav{
+  padding: 16px 0;
+  .account-nav-list{
+    li{
+      a{
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+        display: block;
+        padding: 8px 20px;
+        &.parent{
+          font-weight: 500;
+        }
+      }
+      ul{
+        li{
+          a{
+            color: #333;
+            &:hover:not(.disable),&.active:not(.disable){
+              background-color: transparent;
+              color: #3AA757;              
+            }
+            &.active:not(.disable){
+              font-weight: 700;
+            }
+            &.disable{
+              opacity: 0.5;
+              user-select: none;
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
+  }
+  .account-inner-nav{
+    margin-left: 15px;
+    margin-bottom: 12px;
+  }
+}

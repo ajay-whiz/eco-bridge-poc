@@ -1,0 +1,530 @@
+<% layout('layouts/list') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Edit Gallery</h4>
+        <ol class="breadcrumb">
+            <li><a href="/gallery">Media/Galleries</a></li>
+            <li><a href="/gallery">Bulk Actions</a></li>
+            <li class="active">Edit Gallery Form</li>
+        </ol>
+    </div>
+</div>
+<% 
+
+let cssClass    =   '';
+if(data.is_promotion == false){
+    cssClass    =   'none';
+ }else{
+    cssClass    =   'block';
+ }
+ <!-- var added_date = data.created; -->
+var is_banner_yes = '';
+var is_banner_no = '';
+if(data.is_banner == false) {
+    is_banner_no = "checked";
+} else {
+    is_banner_yes = "checked";
+}
+
+var is_gallery_yes = '';
+var is_gallery_no = '';
+if(data.is_gallery == false) {
+    is_gallery_no = "checked";
+} else {
+    is_gallery_yes = "checked";
+}
+
+var is_promotion_yes = '';
+var is_promotion_no = '';
+if(data.is_promotion == false) {
+    is_promotion_no = "checked";
+} else {
+    is_promotion_yes = "checked";
+}
+
+%>
+<!-- <div class="row card-box"> -->
+    <!-- <form  method="post" role="form" enctype="multipart/form-data">
+    <input type="hidden" tabindex="0" class="form-control" required name="image_id" value="<%= data.image_id %>"> -->
+<div class="row">    
+    <div class="card-box editimageFourm">
+        <div class="col-md-10">
+            <div class="row form-group">
+                <div class="col-md-12 g_title_class">
+                    <label for="field-1" class="control-label">Gallery Title<span class="text-danger">*</span></label>
+                    <input type="text" tabindex="1" class="form-control" required name="gallery_title" id="gallery_name" placeholder="Image Title" value="<%= data.title %>">
+                    <span class="error_span" style="display: none;">Please add gallery title!</span>
+                    <input type="hidden" name="image_id" id="image_id" value="<%= data._id %>">
+                </div>
+            </div>
+        </div>    
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="controlsFields">
+                    <div class="formTitle border-top border-bottom">Metadata</div>
+                </div>
+            </div>
+            <div class="col-md-10">
+                <div class="imageSection controlForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Industry</label>
+                                <div class="form-group">
+                                    <select class="form-select" data-style="btn-white" name="category" id="category">
+                                        <option value="">Select Industry</option>
+                                        <option value="Beauty & Anti-aging" <%= (data.category == "Beauty & Anti-aging")?'selected':"" %>>Beauty & Anti-aging</option>
+                                        <option value="Nutrition & Weight Loss" <%= (data.category == "Nutrition & Weight Loss")?'selected':"" %>>Nutrition & Weight Loss</option>
+                                        <option value="Wellness Tourism (spa and wellness)" <%= (data.category == "Wellness Tourism (spa and wellness)")?'selected':"" %>>Wellness Tourism (spa and wellness)</option> 
+                                        <option value="Fitness & Mind-Body" <%= (data.category == "Fitness & Mind-Body")?'selected':"" %>>Fitness & Mind-Body</option> 
+                                        <option value="Preventative & Personalized Medicine and Public Health" <%= (data.category == "Preventative & Personalized Medicine and Public Health")?'selected':"" %>>Preventative & Personalized Medicine and Public Health</option> 
+                                        <option value="Alternative & Complementary Medicine" <%= (data.category == "Alternative & Complementary Medicine")?'selected':"" %>>Alternative & Complementary Medicine</option> 
+                                        <option value="Wellness Lifestyle Real Estate" <%= (data.category == "Wellness Lifestyle Real Estate")?'selected':"" %>>Wellness Lifestyle Real Estate</option> 
+                                        <option value="Spa Industry" <%= (data.category == "Spa Industry")?'selected':"" %>>Spa Industry</option> 
+                                        <option value="Thermal/Mineral Springs" <%= (data.category == "Thermal/Mineral Springs")?'selected':"" %>>Thermal/Mineral Springs</option> 
+                                        <option value="Workplace Wellness" <%= (data.category == "Workplace Wellness")?'selected':"" %>>Workplace Wellness</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                        </div>                                                                                                                                
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Alert</label> 
+                                <div class="form-group">
+                                    <!-- <input type="text" required="" placeholder="Y" class="form-control" id="alert" name="alert" value="<%= data.is_alert %>">  -->
+                                    <select class="form-select" data-style="btn-white" id="is_alert" name="is_alert">
+                                        <option value="Y" <%= (data.is_alert == "Y")?'selected':"" %> >On</option>
+                                        <option value="N" <%= (data.is_alert == "N")?'selected':"" %> >Off</option>
+                                    </select>
+                                </div>                                                                              
+                            </div>
+                        </div>
+                        <div class="col-md-4">                                        
+                            <label>Gallery Status</label>
+                            <div class="form-group">
+                                <select class="form-select" data-style="btn-white" id="image_status" name="image_status">
+                                    <option value="Staging" <%= (data.image_status == "Staging")?'selected':"" %> >Staging</option>
+                                    <option value="Published" <%= (data.image_status == "Published")?'selected':"" %> >Published</option>
+                                    <option value="Archived" <%= (data.image_status == "Archived")?'selected':"" %> >Archived</option>
+                                    <option value="Hidden" <%= (data.image_status == "Hidden")?'selected':"" %> >Hidden</option>
+                                </select>                            
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Tags (Internal)</label> 
+                                <div class="form-group">
+                                    <input type="text" placeholder="Enter tags" class="form-control" id="tags_internal" name="tags_internal" value="<%= data.tags %>" data-role="tagsinput"> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Tags (External)</label> 
+                                <div class="form-group">
+                                    <input type="text" placeholder="Enter tags" class="form-control"  id="tags_external" name="tags_external" value="<%= data.tags_external %>" data-role="tagsinput"> 
+                                </div>
+                            </div> 
+                        </div>                                    
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>Gallery Type</label> 
+                                <div class="form-group">
+                                    <select class="form-select" data-style="btn-white" id="image_type" name="image_type">
+                                        <option value="Organic" <%= (data.image_type == "Organic")?'selected':"" %>>Organic</option>
+                                        <option value="Pro" <%= (data.image_type == "Pro")?'selected':"" %> >Pro</option>
+                                        <option value="User" <%= (data.image_type == "User")?'selected':"" %> >User</option>
+                                    </select>
+                                </div>  
+                            </div>
+                        </div>                                
+                    </div>                
+                </div>
+            </div>
+        </div>
+    
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="controlsFields">
+                <div class="formTitle border-top border-bottom">Advertising</div>
+            </div> 
+        </div> 
+        <div class="col-md-10">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="row ">
+                        <div class="imageSection controlForm ">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label>Label</label> 
+                                        <div class="form-group">
+                                            <input type="text" placeholder="Enter label " class="form-control" id="label" name="label" value="<%= data.promotion_title %>"> 
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">                            
+                                    <div class="col-sm-12">
+                                        <label>Label Link</label> 
+                                        <div class="form-group">
+                                            <input type="text" placeholder="Enter link : e.g. https://www.xyz.com" class="form-control" id="label_link" name="label_link" value="<%= data.label_link %>"> 
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>  
+                        </div>       
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="imageSection controlForm">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-5 text-end">
+                                            <label class="paddinR10">Paid Ad?</label>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="radio radio-inline">
+                                                <input type="radio" name="is_promotion" id="is_promotion" value="1"  data-parsley-multiple="radio" <%= is_promotion_yes %>>
+                                                <label for="is_promotion">
+                                                    Yes
+                                                </label>
+                                            </div>
+                                            <div class="radio radio-inline">
+                                                <input type="radio" name="is_promotion" id="is_promotion1" value="0" data-parsley-multiple="radio" <%= is_promotion_no %>>
+                                                <label for="is_promotion1">
+                                                    No
+                                                </label>
+                                            </div>
+                                        </div>    
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">                                
+                            <div class="col-sm-5 text-end">
+                                <label>Ad Campaign</label>
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="form-group">
+                                    <select class="form-select" data-style="btn-white" id="ad_campaign_type" name="ad_campaign_type">
+                                        <option value="Active" <%= (data.ad_campaign_type == "Active")?'selected':"" %> >Active</option>
+                                        <option value="Past" <%= (data.ad_campaign_type == "Past")?'selected':"" %> >Past</option>
+                                        <option value="NA" <%= (data.ad_campaign_type == "NA")?'selected':"" %> >NA</option>
+                                    </select>
+                                </div>
+                            </div>                                                                             
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+        
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="controlsFields">
+                <div class="formTitle border-top border-bottom">Experience</div>
+            </div> 
+        </div>
+        <div class="col-md-10">
+            <div class="imageSection controlForm">                        
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <div class="form-group">
+                                <input type="text" required="" placeholder="Subject" class="form-control" id="subject" name="subject" value="<%= data.subject %>"> 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Author</label>
+                            <div class="form-group">
+                                <input type="text" required="" placeholder="Author " class="form-control" id="author" name="author" value="<%= data.author %>" disabled> 
+                            </div>
+                        </div> 
+                    </div>
+                </div> 
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Description</label>
+                            <div class="form-group">
+                                <textarea placeholder="Descriptions" class="form-control textarea" id="description" name="description"><%= data.description %></textarea>
+                            </div>
+                        </div>       
+                    </div>
+                    <div class="col-md-6">                        
+                        <div class="form-group">
+                            <label>Age</label>
+                            <div class="form-group">
+                                <input type="text" placeholder="Age" class="form-control" id="age" name="age" value="<%= data.age_new %>" disabled> 
+                            </div>
+                        </div> 
+                        <div class="form-group">
+                            <label>Comments</label>
+                            <div class="form-group">
+                                <textarea placeholder="Comments" class="form-control" id="comments" name="comments"><%= data.comments %></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="controlsFields">
+                <div class="formTitle border-top border-bottom">Gallery</div>
+            </div>
+        </div>
+        <div class="col-md-10">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table sequencetable dataTable table-bordered">
+                        <thead>
+                            <tr> 
+                                <th>
+                                    Image Icon
+                                </th> 
+                                <th style="display:none">Image ID</th> 
+                                <th>Sequence</th> 
+                                <th> Action </th> 
+                            </tr>
+                        </thead>
+                        <tbody class="sequenceImgTBody ui-sortable" style="">
+                            <!-- Header Image -->
+                            <%
+                            var total_count = gallery_data.length; 
+                            var current_count = 1;
+                            total_count = total_count + 1;
+                            %>
+                            <tr>
+                                <td>
+                                    <a href="<%= data.picture_url%>" title="Image" class="image-popup"><img src="<%= data.picture_thumb_url%>" alt="<%= data.title%>" width="80"></a>
+                                </td>
+                                <td style="display:none"><%= 'IM-'+data.main_image_id.seq%></td>
+                                <td class="td_counts_seq"><%= current_count%> of <%= total_count%> H
+                                </td>
+                                
+                                <td class="td_del_gal">
+                                    <input id="main_image_id<%= current_count%>" class="main_image_id" name="main_image_ids[]" type="hidden" value="<%= data.main_image_id._id%>">
+                                    <input id="gallery_pic<%= current_count%>" class="gallery_pic" name="gallery_pic[]" type="hidden" value="<%= data.picture%>">
+                                    <input id="gallery_id<%= current_count%>" class="gallery_id" name="gallery_id[]" type="hidden" value="<%= data._id%>">
+                                    <input class="order_no" type="hidden" name="order_no[]" id="order_no<%= current_count%>" value="<%= current_count%>">
+                                    <input class="is_delete_flag" type="hidden" name="is_delete_flag[]" id="is_delete_flag<%= current_count%>" value="false">
+                                    <a href="<%= data.picture_url%>" title="Image" class="image-popup btn btn-xs btn-icon btn-xs waves-effect btn-success waves-light ">
+                                        <i class="glyphicon glyphicon-eye-open"></i>
+                                    </a>
+                                    <a href="javascript:void(0);" class="btn btn-xs btn-icon btn-xs waves-effect btn-danger waves-light delete_gal_item_button1" data-bs-toggle="tooltip" data-id="<%= data._id%>">
+                                        <i class="glyphicon glyphicon-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <%
+                                for(var i = 0; i < gallery_data.length; i++) {
+                                    current_count = current_count + 1;
+                                    %>
+                                    <tr>
+                                        <td>
+                                            <a href="<%= gallery_data[i].picture_url%>" title="Image" class="image-popup"><img src="<%= gallery_data[i].picture_thumb_url%>" alt="<%= gallery_data[i].title%>" width="80"></a>
+                                        </td>
+                                        <td style="display:none"><%= 'IM-'+gallery_data[i].main_image_id.seq%></td>
+                                        <td class="td_counts_seq"><%= current_count%> of <%= total_count%>
+                                            
+                                        </td>
+                                        
+                                        <td class="td_del_gal">
+                                            <input id="main_image_id<%= current_count%>" class="main_image_id" name="main_image_ids[]" type="hidden" value="<%= gallery_data[i].main_image_id._id%>">
+
+                                            <input id="gallery_pic<%= current_count%>" class="gallery_pic" name="gallery_pic[]" type="hidden" value="<%= gallery_data[i].picture%>">
+                                            <input id="gallery_id<%= current_count%>" class="gallery_id" name="gallery_id[]" type="hidden" value="<%= gallery_data[i]._id%>">
+                                            <input class="order_no" type="hidden" name="order_no[]" id="order_no<%= current_count%>" value="<%= current_count%>">
+
+                                            <input class="is_delete_flag" type="hidden" name="is_delete_flag[]" id="is_delete_flag<%= current_count%>" value="false">
+                                            <a href="<%= gallery_data[i].picture_url%>" title="Image" class="image-popup btn btn-xs btn-icon btn-xs waves-effect btn-success waves-light ">
+                                                <i class="glyphicon glyphicon-eye-open"></i>
+                                            </a>
+                                            <a href="javascript:void(0);" class="btn btn-xs btn-icon btn-xs waves-effect btn-danger waves-light delete_gal_item_button" data-bs-toggle="tooltip" data-id="<%= gallery_data[i]._id%>">
+                                                <i class="glyphicon glyphicon-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <%  } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+                        
+    <div class="row mT35 justify-content-end"> 
+        <button type="button" class="btn btn-secondary modalBtns waves-effect me-3" onclick="location.href = '/gallery';" title="Cancel gallery changes">Cancel</button>
+        <a href="/image?add_images=true&gallery=<%= data._id%>" class="btn btn-primary modalBtns waves-effect me-3" title="Add more images" >Add Images</a>
+        <button type="submit" title="Update gallery form" class="btn modalBtns btn-primary waves-effect waves-light updateGalleryNow me-3">Save</button>
+        <button type="button" class="btn btn-danger modalBtns waves-effect deleteGallery" title="Delete gallery form" data-id="<%= data._id%>">Delete Gallery</button>               
+        <!-- <button type="submit"  tabindex="4" class="btn btn-info pull-right waves-effect waves-light ladda-button">Submit</button> -->
+    </div>        
+</div>
+
+<div id="deleteGalleryPop" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Delete Gallery </h4>
+                </div>
+                <div class="modal-body">
+                    Are you sure, you want to delete this gallery?
+                    <input type="hidden" name="gal_id" id="gal_id">
+                </div>
+                <div class="modal-footer">
+                    <div class="text-center">
+                        <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNowGal">Delete</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="deleteGalleryPop1" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Delete Gallery </h4>
+                </div>
+                <div class="modal-body">
+                    Are you sure, you want to delete this gallery image?
+                    <input type="hidden" name="gal_id" id="gal_id">
+                    <input type="hidden" name="gal_img_id_cls1" id="gal_img_id_cls1">
+                </div>
+                <div class="modal-footer">
+                    <div class="text-center">
+                        <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNowGal1">Delete</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="deleteGalleryImgPop" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Delete Gallery Image </h4>
+                </div>
+                <div class="modal-body">
+                    Are you sure, you want to delete this gallery image?
+                    <input type="hidden" name="gal_img_id" id="gal_img_id">
+                    <input type="hidden" name="gal_img_id_cls" id="gal_img_id_cls">
+                </div>
+                <div class="modal-footer">
+                    <div class="text-center">
+                        <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNowGalImg">Delete</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script>
+    $(document).ready(function() {
+        if (localStorage.getItem("htmlDataAddGallery") != null) {
+            var html = localStorage.getItem("htmlDataAddGallery");
+            $('.sequenceImgTBody').append(html);
+            localStorage.removeItem("htmlDataAddGallery") 
+
+            var count = $('td.td_counts_seq').parent().length;
+            $('td.td_counts_seq').parent().each(function (i) {
+                var current_count = i+1;
+                if(current_count == 1) {
+                    $(this).children('td.td_counts_seq').html(current_count + ' of ' + count + ' H ');
+                } else {
+                    $(this).children('td.td_counts_seq').html(current_count + ' of ' + count);
+                }
+            });
+
+            $('td .order_no').parent().each(function (e) {
+                var current_count = e+1;
+                $(this).children('td .order_no').val(current_count);
+            });
+
+        }
+    });
+    $(function() {
+        // code for drag and drop for image sequence while create gallery
+        var fixHelperModified = function(e, tr) {
+            var $originals = tr.children();
+            var $helper = tr.clone();
+            $helper.children().each(function(index) {
+                $(this).width($originals.eq(index).width())
+            });
+            return $helper;
+        },
+        updateIndex = function(e, ui) {
+
+            var count = $('td.td_counts_seq', ui.item.parent()).length;
+            $('td.td_counts_seq', ui.item.parent()).each(function (i) {
+                var current_count = i+1;
+
+                if(current_count == 1) {
+                    $(this).html(current_count + ' of ' + count + ' H ');
+                } else {
+                    $(this).html(current_count + ' of ' + count);
+                }
+            });
+
+            $('td .order_no', ui.item.parent()).each(function (e) {
+                var current_count = e+1;
+
+                $(this).val(current_count);
+            });
+
+            /*$('td .gallery_pic', ui.item.parent()).each(function (i) {
+                var current_count = i+1;
+                $(this).val(current_count);
+            });*/
+        };
+
+        $("tbody.sequenceImgTBody").sortable({
+            items: " tr",
+            appendTo: "parent",
+            helper: fixHelperModified,
+            stop: updateIndex
+        }).disableSelection();
+
+
+        $('.image-popup').magnificPopup({
+            type: 'image',
+            closeOnContentClick: true,
+            mainClass: 'mfp-fade',
+            gallery: {
+                enabled: false,
+                navigateByImgClick: true,
+                preload: [0, 1] // Will preload 0 - before current, and 1 after the current image
+            }
+        }); 
+    });
+</script>

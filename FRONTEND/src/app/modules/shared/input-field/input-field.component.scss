@@ -1,0 +1,37 @@
+.my-input {
+    display: flex;
+    flex-direction: column;
+    margin-top: 50px;
+  }
+  
+  .my-input__wrapper {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  
+  .my-input__label {
+    bottom: 4px !important;
+    color: rgba(0, 0, 0, 0.6); 
+    font-size: 14px;
+    position: absolute;
+    transition: all 0.3s ease-in-out;
+    padding-left: 20px !important;
+  }
+  
+  .my-input__input {
+    border: none;
+    border: 2px solid darkgray;
+    color: 2px solid blue;
+    transition: border-color 180ms linear;
+  }
+  
+  .state-my-input--active .my-input__wrapper .my-input__label {
+      transform: translateY(-30px);
+      cursor: default;
+      padding-left: 20px !important;
+  }
+  
+  .state-my-input--active .my-input__wrapper .my-input__input {
+    border: 1px solid #bdbdbd;
+  }

@@ -1,0 +1,96 @@
+<div class="tab-pane" [ngClass]="{ 'show active': tabname == 'top' }">
+  <div class="search-category-title typehead-input">
+    <label>Enter Pro category, service or condition</label>
+    <ng-template  #customItemTemplate let-model="item" let-index="index">
+      <span *ngIf="noResultFound" [innerHtml]="model" class="error-text"></span>
+     <span *ngIf="!noResultFound" [innerHtml]="model?.nameValue | boldText: searchstring"></span>
+    </ng-template>
+    <input type="text" [(ngModel)]="searchProCategoryKeyword" 
+      [ngClass]="noResultFound ? ' no-type-found' : ''"
+      class="form-control w-100 city-keyword-input sepc-keyword-input"
+      placeholder="Search Pro category, service or condition" #specialityControl="ngModel"
+      [typeahead]="searchingSuggestion$" [typeaheadOptionsLimit]="50" [typeaheadAsync]="true" [typeaheadWaitMs]="500"
+      typeaheadOptionField="name" [typeaheadScrollable]="true" (typeaheadOnSelect)="onSelectSearchOption($event)"
+      (keyup)="startSearchingcategory($any($event).target.value)"
+      [typeaheadItemTemplate]="customItemTemplate"
+       />
+  </div>
+  <div class="row search-category-data">
+    <div class="col-12 col-md-6">
+      <div class="tab-content tab-content-position-wrapper" id="pills-tabContent">
+        <div class="tab-pane fade" id="pills-home" [ngClass]="{ 'show active': tabnames == 'tops' }">
+          <div class="attribute-common-search">
+            <p class="search-color mb-0">
+              {{ listLabel }}
+            </p>
+            <form class="mt-3 overflow-hidden position-relative">
+              <div *ngIf="selectedCommonSearch" class="tops-tab-wrapper">
+                <label class="custom-checkbox">
+                  <input type="radio" class="check_active form-control" [ngClass]="{
+                      active: selectedCategory == selectedCommonSearch
+                    }" name="procategory" value="{{ selectedCommonSearch }}" />
+                  <span class="custom-checkbox-label">
+                    {{ selectedCommonSearch }}
+                  </span>
+                </label>
+              </div>
+              <div *ngIf="!selectedCommonSearch"
+                class="tops-tab-wrapper community-scroll fs-scrollbar category-list-box" #categoryListBox>
+                  <label class="custom-checkbox pro-specilty-check" *ngFor="let category of proCategoriesList">
+                    <input type="radio" class="check_active form-control" (click)="onSelectCategory(category)"
+                      [ngClass]="{
+                      active: (selectedSubCategory != '' && selectedSubCategory == category.text) || (selectedSubCategory == '' && category.text == selectedCategory)
+                    }" />
+                    <span class="custom-checkbox-label"
+                      [ngClass]="{'search-selected': (selectedSubCategory != '' && selectedSubCategory == category.text) || (selectedSubCategory == '' && category.text == selectedCategory)}">
+                      {{ category.text }}
+                    </span>
+                  </label>
+              </div>
+              <!-- <div class="category-list-arrow" *ngIf="proCategoriesList && proCategoriesList.length > 5">
+                <span class="category-list-top" (click)="scrollToTop()"></span>
+                <span class="category-list-bottom" (click)="scrollToBottom()"></span>
+              </div> -->
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 common-search-content-wrapper ps-0">
+      <div class="fade common-search-single-content-wrapper show active" *ngIf="!selectedCommonSearch && proCategoriesList.length > 0">
+        <div class="text-alignment fs-scrollbar" id="catDescription" [ngClass]="{ 'mb-4': pageName === 'providerFilter' }">
+          <h4 class="pro-specialty-title">{{ selectedSubCategory || selectedCategory }}</h4>
+          <p class="disc" *ngIf="categoryDescription">{{ categoryDescription }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="service-title">Select a service preference</p>
+  <div class="row flex-column flex-md-row flex-md-nowrap col-12 mb-2 mt-3">
+    <div class="col attribute-input checkbox rememberDiv me-3" tabindex="2">
+      <label [for]="pageName + 'physical'" class="custom-checkbox pro-specilty-check">
+        <input type="radio" class="check_active form-control" name="officeType" [id]="pageName + 'physical'"
+          value="physical" [ngClass]="{'active': currentOfficeType === 'physical'}"
+          (click)="changeOfficeType('physical')" />
+        <span class="custom-checkbox-label">Physical location</span>
+      </label>
+    </div>
+    <div class="col attribute-input checkbox rememberDiv me-3" tabindex="1">
+      <label [for]="pageName + 'virtual'" class="custom-checkbox pro-specilty-check">
+        <input type="radio" class="check_active form-control" name="officeType" [id]="pageName + 'virtual'"
+          value="virtual" [ngClass]="{'active': currentOfficeType === 'virtual'}"
+          (click)="changeOfficeType('virtual')" />
+        <span class="custom-checkbox-label">Virtual services</span>
+      </label>
+    </div>
+    <div class="col attribute-input checkbox rememberDiv" tabindex="3">
+      <label [for]="pageName + 'all'" class="custom-checkbox pro-specilty-check">
+        <input type="radio" class="check_active form-control" name="officeType" [id]="pageName + 'all'" value="all"
+          [ngClass]="{'active': currentOfficeType === 'all'}" (click)="changeOfficeType('all')" />
+        <span class="custom-checkbox-label">
+          Both
+        </span>
+      </label>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<% layout('layouts/list') %>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">CSV Export</h4>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="/">Dashboard</a>
+                </li>
+                <li class="active">Export CSV</li>
+            </ol>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 text-center">
+            <h4 class="page-title text-uppercase">Export Ads Csv</h4>
+            <% if(currentUser.role=='access' ) { %>
+                <div class="btn-group m-t-15">
+                    <button id="csvDownload" style="margin-right: 5px;"
+                        class="btn btn-primary dropdown-toggle waves-effect waves-light" type="button">Export CSV</button>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    
+
+    <!-- /.panel -->
+    <script>
+        $('#csvDownload').on('click', function () {
+            let url = '/adsimage/ads-csv';
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    const contentDisposition = response.headers.get('Content-Disposition');
+                    const filename = contentDisposition.match(/filename="?([^"]+)"?/)[1];
+                    return response.blob().then(blob => ({ filename, blob }));
+                })
+                .then(({ filename, blob }) => {
+
+                    const link = document.createElement('a');
+                    const url = window.URL.createObjectURL(blob);
+                    link.href = url;
+                    link.download = filename;
+
+
+                    document.body.appendChild(link);
+
+                    link.click();
+
+                    document.body.removeChild(link);
+                    window.URL.revokeObjectURL(url);
+                })
+                .catch(error => {
+                    console.error('There has been a problem with your fetch operation:', error);
+                });
+        });
+    </script>

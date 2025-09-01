@@ -1,0 +1,41 @@
+.user-name-title {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 21px;
+  color: #333;
+  margin-bottom: 18px;
+}
+
+.popup-body p {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: #333333;
+}
+
+.privacy-checkbox {
+  input {
+    margin-top: 2px;
+    width: 13px;
+    height: 13px;
+  }
+  span {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}
+
+.finish-reg-container {
+  margin: 30px 0;
+  text-align: center;
+}
+
+::ng-deep {
+  .alert-popup{
+    &.complete-register-popup{
+      .popup-body {
+        padding: 30px 40px;
+      }
+    }
+  }
+}

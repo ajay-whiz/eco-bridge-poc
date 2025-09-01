@@ -1,0 +1,49 @@
+<form [formGroup]="flagForm" (ngSubmit)="onFlagSubmit()">
+  <div class="alert-popup">
+    <div class="popup-header">
+      <h4 class="popup-title">Reason for flagging</h4>
+    </div>
+    <div class="popup-body text-start">
+      <div class="row flex-row justify-content-between">
+        <div class="col form-checkbox">
+          <div class="custom-radio">
+            <input type="radio" class="radio_btn" formControlName="flag_rsn" name="flag_rsn" id="exampleRadios1"
+              value="Spam" [checked]="true" />
+            <span class="radio-circle"></span>
+            <label>Spam</label>
+          </div>
+        </div>
+        <div class="col form-checkbox">
+          <div class="custom-radio">
+            <input type="radio" class="radio_btn" formControlName="flag_rsn" name="flag_rsn" id="exampleRadios2"
+              value="Offensive" />
+            <span class="radio-circle"></span>
+            <label>Offensive</label>
+          </div>
+        </div>
+        <div class="col form-checkbox">
+          <div class="custom-radio">
+            <input type="radio" class="radio_btn" formControlName="flag_rsn" name="flag_rsn" id="exampleRadios3"
+              value="Other" />
+            <span class="radio-circle"></span>
+            <label>Other</label>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="f['flag_rsn'].value === 'Other'" class="row">
+        <div class="col-12">
+          <div class="form-group">
+            <textarea class="form-control fs-px-14 resize-none" formControlName="flag_note" maxlength="120"
+              placeholder="Tell us your reasons for flagging this review" class="other_textarea"></textarea>
+            <div class="d-flex justify-content-end pt-1 text-999 fs-px-14">
+              {{ 120 - f["flag_note"].value.length }} chars left
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="popup-footer text-end">
+      <button type="submit" class="btn btn-primary" (click)="bsModalRef.hide()">Submit</button>
+    </div>
+  </div>
+</form>

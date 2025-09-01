@@ -1,0 +1,5 @@
+#!/bin/bash
+APP_HOME="/var/www/epam/"
+cd $APP_HOME
+
+rm -rf public

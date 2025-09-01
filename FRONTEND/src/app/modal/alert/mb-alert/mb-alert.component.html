@@ -1,0 +1,30 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">
+      <ng-container *ngIf="!data.heading" class="col align-items-center fw-bold fs-px-16 text-primary">
+        Alert
+      </ng-container>
+      <ng-container *ngIf="data.heading" class="col align-items-center fs-px-16 text-primary">
+        {{ data.heading }}
+      </ng-container>
+    </h4>
+  </div>
+  <div class="popup-body">
+    <!-- <ng-container *ngIf="data.heading2" [ngClass]="data.heading2 ? 'multiple-header-content-wrapper' : ''">
+      <p>{{data.heading2}}</p>
+    </ng-container> -->
+      <p class="text-alignment"
+        [innerHtml]="sanitizer.bypassSecurityTrustHtml(data && data.message)">
+      </p>
+  </div>
+  <div class="popup-footer text-end">
+    <ng-container>
+      <button type="button" class="btn btn-outline-primary" (click)="closeDialog({continueButton:false})">
+        Cancel
+      </button>
+      <button type="button" class="btn btn-primary" (click)="closeDialog({continueButton:true})">
+        Continue
+      </button>
+    </ng-container>
+  </div>
+</div>

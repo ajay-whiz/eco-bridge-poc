@@ -1,0 +1,153 @@
+<section class="container w-1920 profile-banner">
+  <ng-container *ngIf="showLoader">
+    <div class="page-loader bg-white rounded mb-2">
+      <div class="theme-loader"></div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!showLoader">
+  <div class="row user-profile-container mx-0"
+    [ngStyle]="{ background: 'linear-gradient(180deg, rgba(196, 196, 196, 0) 0%, rgba(0, 0, 0, 0.8) 105.61%), url(\'' + 
+    (user && user?.cover_picture_url && !user.cover_picture_url.includes('noImage')
+    ? (user?.cover_picture_url | imageExists: 'assets/img/cover-img-gallery/6.jpg' | async) : 'assets/img/cover-img-gallery/6.jpg') + '\')'}">
+    <div class="col-lg-2 col-md-3 col-sm-3 col-4 hidesm">
+      <div class="avatar position-absolute rounded-circle"
+        [ngStyle]="{ 'background-image': 'url(\'' + (user && user?.picture_url ? (user.picture_url | imageExists: 'assets/img/noImage.png' | async) : 'assets/img/noImage.png') + '\')'}">
+        <label class="avatar-hint rounded-circle" *ngIf="username === currentUser?.username">
+          <input #avatar type="file" (change)="changeProfile($event)" id="getFile" name="image" accept="image/*"
+            onclick="this.value = null;" />
+          <img src="assets/img/camera.svg" />
+          <div class="text-center">
+            <p>Change profile photo</p>
+            <p class="fs-px-12 mb-0 lh-4">Images must be 20KB to 10MB. Accepted formats: JPEG, PNG, GIF, WEBP.</p>
+          </div>
+        </label>
+        <div class="row opacity-progress" *ngIf="isLoading">
+          <div class="progress-bar">
+            <span class="bar">
+              <span class="progress"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-10 col-md-9 col-sm-9 col-12 username-container user-profile">
+      <div class="row mx-0 cover-upload-wrapper">
+        <button (click)="changeCoverPhoto()"  class="btn-cover-photo ms-auto fs-px-14" *ngIf="username === currentUser?.username ">
+          Change cover photo
+        </button>
+      </div>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="mt-5 overflow-hidden">
+          <h1 class="user-name m-0 pb-1">
+            {{ userName }}
+          </h1>
+          <h1 class="col-lg-12 col-md-9 col-sm-9 col-9 user-location p-0">&nbsp;</h1>
+        </div>
+      </div>
+      <div class="row account-info-row">
+        <div class="col-12">
+          <div class="d-flex justify-content-md-end">
+            <ng-container *ngIf="username != 'ewot' && isPreviousChatHistory && ffData">
+              <button (click)="contactUs()" type="button" 
+                class="btn btn-primary me-2 message-btn"
+                [ngClass]="{'disable': ffData.disableButton || ffData.blocked}"
+                >
+                Message
+              </button>
+            </ng-container>
+            <ng-container *ngIf="username != 'ewot' && !isPreviousChatHistory && ffData">
+              <button (click)="contactUs()" type="button"  class="btn btn-primary message-btn"
+              *ngIf="username !== currentUser?.username && (ffData?.allow_message ? (!ffData?.isFollowingEachOther && !ffData?.isFollowing || !ffData?.isFollowingEachOther || !ffData?.isFollowing) : '')"
+              [ngClass]="{ 'disable' : ffData.disableButton || ffData.blocked }">
+                Message
+              </button>
+              <button (click)="contactUs()" type="button" id="disableMessageBtn" class="btn btn-primary ms-2 message-btn"
+              [ngClass]="{'disable':  ffData.disableButton || ffData.blocked}"
+              *ngIf="username !== currentUser?.username && (ffData?.allow_message ? ffData?.isFollowingEachOther && ffData?.isFollowing : !ffData?.allow_message)">
+                Message
+              </button>
+            </ng-container>
+            <button class="btn btn-primary message-btn hidesm" [routerLink]="['/user/' + username + '/edit-profile']"
+              (click)="broadcaster.showMyInfoView(true);" 
+              *ngIf="username === currentUser?.username && !router.url.includes('/edit-profile') && !router.url.includes('/profile-info') && !router.url.includes('/security') && !router.url.includes('/messaging') && !router.url.includes('/settings') ">
+              Edit Profile
+            </button>
+            <button class="btn btn-outline-primary message-btn hidesm"
+             [routerLink]="['/user/' + username]"
+             (click)="broadcaster.showMyInfoView(true);"
+             *ngIf="username === currentUser?.username && (router.url.includes('/edit-profile') || router.url.includes('/profile-info') || router.url.includes('/security') || router.url.includes('/messaging') || router.url.includes('/settings'))">
+              View Profile
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 hidemd">
+      <div class="avatar position-absolute rounded-circle"
+        [ngStyle]="{ 'background-image': 'url(\'' + (user && user?.picture_url ? (user.picture_url | imageExists: 'assets/img/noImage.png' | async) : 'assets/img/noImage.png') + '\')'}">
+        <label class="avatar-hint rounded-circle" *ngIf="username === currentUser?.username">
+          <input #avatar type="file" (change)="changeProfile($event)" id="getFile" name="image" accept="image/*"
+            onclick="this.value = null;" />
+          <img src="assets/img/camera.svg" />
+          <div class="text-center">
+            <p>Change profile photo</p>
+            <p class="fs-px-12 mb-0 lh-4">Images must be 20KB to 10MB. Accepted formats: JPEG, PNG, GIF, WEBP.</p>
+          </div>
+        </label>
+        <div class="row opacity-progress" *ngIf="isLoading">
+          <div class="progress-bar">
+            <span class="bar">
+              <span class="progress"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+        <button class="btn btn-primary message-btn hidemd" [routerLink]="['/user/' + username + '/edit-profile']"
+          (click)="broadcaster.showMyInfoView(true);" 
+          *ngIf="username === currentUser?.username && !router.url.includes('/edit-profile') && !router.url.includes('/profile-info') && !router.url.includes('/security') && !router.url.includes('/messaging') && !router.url.includes('/settings') ">
+          Edit Profile
+        </button>
+        <button class="btn btn-outline-primary message-btn hidemd"
+          [routerLink]="['/user/' + username]"
+          (click)="broadcaster.showMyInfoView(true);"
+          *ngIf="username === currentUser?.username && (router.url.includes('/edit-profile') || router.url.includes('/profile-info') || router.url.includes('/security') || router.url.includes('/messaging') || router.url.includes('/settings'))">
+          View Profile
+        </button>
+    </div>
+  </div>
+  <div class="row border border-top-0 rounded mx-0 overflow-hidden">
+    <div class="col-md-4 col-lg-4 col-xl-3 col-sm-12 bg-white hidesm"></div>
+    <div class="col-md-8 col-lg-8 col-xl-9 col-sm-12 bg-white profile-nav">
+      <ul class="navtab pb-1 pb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3" [routerLink]="['/user/' + username]" [class.active]="
+              router.url === '/user/' + username ||
+              router.url.includes('/edit-profile') || router.url.includes('/profile-info') || router.url.includes('/security') || router.url.includes('/messaging') 
+              || router.url.includes('/settings')
+            ">Profile</a>
+        </li>
+        <li class="nav-item" *ngIf="username === currentUser?.username">
+          <a class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3" [routerLink]="['/user/' + username + '/my-reviews']"
+           [routerLinkActive]="['active']" >My Reviews </a>
+        </li>
+        <li class="nav-item" *ngIf="user?._id != '635b58519519a85b07b31e59'">
+          <a class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3" [routerLink]="['/user/' + username + '/mediabooks']"
+            [routerLinkActive]="['active']">
+            Mediabooks
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="username === currentUser?.username && user._id != '635b58519519a85b07b31e59'">
+          <a [routerLink]="['/user/' + username + '/message-chat']" [routerLinkActive]="['active']"
+            class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3">Messages</a>
+        </li>
+        <li class="nav-item" *ngIf="user?._id != '635b58519519a85b07b31e59'">
+          <a [href]="profileUrl" [ngClass]="router.url.includes('/conversations') ? 'active' : ' '" class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3">
+            Community
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <router-outlet></router-outlet>
+</ng-container>
+</section>

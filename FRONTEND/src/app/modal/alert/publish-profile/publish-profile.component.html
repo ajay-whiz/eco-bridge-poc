@@ -1,0 +1,26 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">
+      <ng-container *ngIf="!data.heading">
+        Alert
+      </ng-container>
+      <ng-container *ngIf="data.heading">
+        {{ data.heading }}
+      </ng-container>
+    </h4>
+  </div>
+  <div class="popup-body">
+    <ng-container *ngIf="data.heading2" [ngClass]="data.heading2 ? 'multiple-header-content-wrapper' : ''">
+      <p>{{data.heading2}}</p>
+    </ng-container>
+    <ng-container [ngClass]="data.heading2 ? 'multiple-header-content-wrapper' : ''">
+      <p [ngClass]="{ 'change-cover': data.message.includes('8MB') }"
+          [innerHtml]="sanitizer.bypassSecurityTrustHtml(data && data.message)"></p>
+    </ng-container>
+  </div>
+  <div class="popup-footer text-end">
+    <button type="button" class="btn btn-primary" (click)="closeDialog(true)">
+      Close
+    </button>
+  </div>
+</div>

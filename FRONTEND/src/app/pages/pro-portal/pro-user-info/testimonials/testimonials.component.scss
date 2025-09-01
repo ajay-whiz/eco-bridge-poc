@@ -1,0 +1,14 @@
+.testimonials {
+  .btn-save, .btn-cancel {
+    width: 83px;
+    height: 40px;
+  }
+}
+
+.form-control.is-invalid {
+  background-position: right calc(1em + 0.1875rem) center !important;
+}
+
+::ng-deep hr{
+  border-top: 0.5px #d5d3d3 solid;
+}

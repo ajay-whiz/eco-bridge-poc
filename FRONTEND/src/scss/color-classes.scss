@@ -1,0 +1,57 @@
+@import 'variables';
+
+.text-primary {
+  color: $primary !important;
+}
+
+.text-666 {
+  color: $gray-666 !important;
+}
+.text-333 {
+  color: $gray-333 !important;
+}
+.text-ccc{
+  color: $gray-ccc !important;
+}
+
+.text-999 {
+  color: $gray-999 !important;
+}
+.text-red {
+  color: $red !important;
+}
+
+.text-fff {
+  color: $white !important;
+}
+
+.text-000 {
+  color: $black !important;
+}
+
+.text-blue {
+  color: #2179AA;
+}
+.text-9e9{
+  color: #9E9E9E !important;
+}
+.bg-skyblue {
+  background: $skyblue;
+}
+
+.bg-darkblue {
+  background: $darkblue;
+}
+
+typeahead-container {
+  button {
+    font-size: 14px;
+    font-family: Roboto;
+  }
+
+  .dropdown-item.active {
+    background: $bg-gray;
+    color: $secondary;
+  }
+}
+

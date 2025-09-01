@@ -1,0 +1,43 @@
+<div class="preference-box-wrapper">
+  <h6 class="search-text insurance-header-wrapper">Find Pros based on your gender and age group </h6>
+  <div class="preference-wrapper">
+    <div class="customer-gender-wrapper">
+      <span class="search-area-text">Select your gender</span>
+      <div class="mt-4">
+        <label class="custom-checkbox" for="customer-male">
+          <input type="radio" class="check_active form-control" (click)="emitGenderRadio('Male', 'customer')"
+            [ngClass]="{ active: customerGender === 'Male' }" id="customer-male" name="customer" value="Male" />
+          <span class="custom-checkbox-label">
+            Male
+          </span>
+        </label>
+        <label class="custom-checkbox" for="customer-female">
+          <input type="radio" class="check_active form-control" (click)="emitGenderRadio('Female', 'customer')"
+            [ngClass]="{ active: customerGender === 'Female' }" id="customer-female" name="customer" value="Female" />
+          <span class="custom-checkbox-label">
+            Female
+          </span>
+        </label>
+        <label class="custom-checkbox" for="customer-other">
+          <input type="radio" class="check_active form-control" (click)="emitGenderRadio('Other', 'customer')"
+            [ngClass]="{ active: customerGender === 'Other' }" id="customer-other" name="customer" value="Other" />
+          <span class="custom-checkbox-label">
+            Other
+          </span>
+        </label>
+      </div>
+    </div>
+    <div class="customer-age-wrapper">
+      <span class="search-area-text">Select your age group <span>(some Providers specialize by age group)</span></span>
+      <div class="mt-4">
+        <label class="custom-checkbox" *ngFor="let type of ageTypes">
+          <input type="radio" class="check_active form-control" (click)="ageRadio.emit(type)"
+            [ngClass]="{ active: ageType == type.name }" id="type" name="age" value="type" />
+          <span class="custom-checkbox-label">
+            {{type.name}}
+          </span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>

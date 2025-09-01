@@ -1,0 +1,19 @@
+<div class="alert-popup">
+  <div class="popup-header mt-2">
+    <h4 class="popup-title fs-px-18">Video URL</h4>
+  </div>
+  <div class="popup-body text-start">
+    <p>
+      Please enter video url
+    </p>
+    <p>
+      <input class="form-control" name="" id="" [(ngModel)]="videoURL" maxlength="500" />
+    </p>
+  </div>
+  <div class="popup-footer text-end pb-10 mb-1">
+    <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeEvent()">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary" value="Submit" (click)="submit()">OK</button>
+  </div>
+</div>

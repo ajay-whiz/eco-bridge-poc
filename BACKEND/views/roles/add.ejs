@@ -1,0 +1,201 @@
+<% layout('layouts/admin') %>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">Add Role</h4>
+            <ol class="breadcrumb">
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/role">Role</a></li>
+                <li class="active">Add Role</li>
+            </ol>
+        </div>
+    </div>
+
+
+    <form  method="post" role="form" enctype="multipart/form-data">
+    <div class="row card-box">       
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="field-1" class="control-label">Role Name<span class="text-danger">*</span></label> 
+                        <input type="text" class="form-control" required  name="name" placeholder="Role Name"> 
+                    </div>
+                    <div class="col-md-6"> 
+                        <label for="field-1" class="control-label">Role Slug<span class="text-danger">*</span></label> 
+                        <input type="text" class="form-control" required name="slug" placeholder="Role Slug"> 
+                    </div>
+                </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <h4>Add Permissions</h4>
+        </div>
+    </div>
+
+    <div class="row card-box">
+    <table id="menus-config-datatable" class="table table-striped table-bordered">
+        <thead>
+        <tr>
+            <th>Access</th>
+            <th>Menu</th>
+            <th>Add</th>
+            <th>View</th>
+            <th>Edit</th> 
+            <th>Delete</th>
+        </tr>
+        </thead>
+        <tbody>
+            <% var per_menu_ids = [] %>
+            <% for(var i = 0; i < role.length; i++){ %>
+                <% var permissions = role[i]; %>
+                <tr>
+                    <td onclick='toggleRoles("access","<%= permissions._id %>")'>
+                        <% 
+                        if(permissions.access === 1){ 
+                            var checked = 'checked';
+                        } else { 
+                            var checked = '';
+                        } 
+                        %>
+                        <input type='checkbox' <%= checked %> class='check-status-1' id='access-<%= permissions._id %>' >
+                    </td>
+                    <td><a href="<%= permissions.slug %>" target="_blank"> <%= permissions.title %> </a> </td>
+                    <td onclick='toggleRoles("create","<%= permissions._id %>")'>
+                        <% 
+                        if(permissions.create === 1){ 
+                            var checked = 'checked';
+                        } else { 
+                            var checked = '';
+                        } 
+                        %>
+                        <input type='checkbox' <%= checked %> class='check-status-1' id='create-<%= permissions._id %>' >
+                    </td>
+                    <td onclick='toggleRoles("read","<%= permissions._id %>")'>
+                        <% 
+                        if(permissions.read === 1){ 
+                            var checked = 'checked';
+                        } else { 
+                            var checked = '';
+                        } 
+                        %>
+                        <input type='checkbox' <%= checked %> id='read-<%= permissions._id %>' >
+                    </td>
+                    <td onclick='toggleRoles("update","<%= permissions._id %>")'>
+                        <% 
+                        if(permissions.update === 1){ 
+                            var checked = 'checked';
+                        } else { 
+                            var checked = '';
+                        } 
+                        %>
+                        <input type='checkbox' <%= checked %> id='update-<%= permissions._id %>' >
+                    </td>
+                    <td onclick='toggleRoles("delete","<%= permissions._id %>")'>
+                        <% 
+                        if(permissions.delete === 1){ 
+                            var checked = 'checked';
+                        } else { 
+                            var checked = '';
+                        } 
+                        %>
+                        <input type='checkbox' <%= checked %> id='delete-<%= permissions._id %>'>
+                    </td>
+                </tr>
+
+                <input style="display:none;" type="text" name="permissions-<%= permissions._id %>" id="permissions-<%= permissions._id %>" value="<%= permissions.access %>-<%= permissions.create %>-<%= permissions.read %>-<%= permissions.update %>-<%= permissions.delete %>">
+            <% 
+            per_menu_ids.push(permissions._id);
+        } %>
+        </tbody>
+    </table> 
+
+    <div class="row form-group"> 
+        <input style="display:none;" type="text" name="permissions" value="<%= per_menu_ids.join(',') %>">
+        <button type="submit" class="btn btn-info pull-right waves-effect waves-light ladda-button" data-style="slide-left">Save</button>
+    </div>
+
+</div>
+</form>
+
+
+
+
+
+
+    <script>
+    function toggleRoles(type,id){
+        if(type && id){
+            if(type == 'access'){
+                if($('#access-'+id).is(":checked")){
+                    var newStatus = true;
+                } else {
+                    var newStatus = false;
+                }
+                
+                $("#create-"+id).prop("checked",newStatus);
+                $("#read-"+id).prop("checked",newStatus);
+                $("#update-"+id).prop("checked",newStatus);
+                $("#delete-"+id).prop("checked",newStatus);
+
+                if(newStatus == false){
+                    var newVal = 0;
+                } else {
+                    var newVal = 1;
+                }
+                $('#permissions-'+id).val(newVal+'-'+newVal+'-'+newVal+'-'+newVal+'-'+newVal);
+
+            } else {
+                // CRUD check boxes
+                if($('#'+type+'-'+id).is(":checked")){
+                    var newStatus = true;
+                } else {
+                    var newStatus = false;
+                }
+                if(newStatus == false){
+                    var newVal = 0;
+                } else {
+                    var newVal = 1;
+                }
+                
+                var currentVal = $('#permissions-'+id).val();
+                var currentArr = currentVal.split("-");
+
+                //access check box
+                if($('#access-'+id).is(":checked")){
+                    var newStatusAccess = false;
+                } else {
+                    var newStatusAccess = true;
+                }
+                if(newStatusAccess == false){
+                    var newValAccess = 0;
+                } else {
+                    var newValAccess = 1;
+                    currentArr[0]  = newValAccess;
+                    $("#access-"+id).prop("checked",newStatusAccess);
+                }
+                
+                
+                switch (type) {
+                    case 'access':
+                        currentArr[0]  = newVal;
+                        break;
+                    case 'create':
+                        currentArr[1]  = newVal;
+                        break;
+                    case 'read':
+                        currentArr[2]  = newVal;
+                        break;
+                    case 'update':
+                        currentArr[3]  = newVal;
+                        break;
+                    case 'delete':
+                        currentArr[4]  = newVal;
+                        break;
+                    default:
+                        break;
+                }
+                var newVals = currentArr.join('-');
+                $('#permissions-'+id).val(newVals);
+            }
+        }
+    } 
+</script>

@@ -1,0 +1,111 @@
+<% layout('layouts/admin1') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Add Image</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li><a href="/image">Image</a></li>
+            <li class="active">Add image</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <form method="post" role="form" enctype="multipart/form-data">
+        <div class="row form-group">
+            <div class="col-md-4"> 
+                <label for="field-1" class="control-label">Industry<span class="text-danger">*</span></label>
+                <select tabindex="1" id="category" name="category" required="required" class="form-control" >
+                    <option value="">Select Industry</option>
+                    <option value="Beauty & Anti-aging">Beauty & Anti-aging</option>
+                    <option value="Healthy Eating, Nutrition & Weight Loss">Healthy Eating, Nutrition & Weight Loss</option>
+                    <option value="Wellness Tourism (spa and wellness)">Wellness Tourism (spa and wellness)</option> 
+                    <option value="Fitness & Mind-Body">Fitness & Mind-Body</option> 
+                    <option value="Preventative & Personalized Medicine and Public Health">Preventative & Personalized Medicine and Public Health</option> 
+                    <option value="Alternative & Complementary Medicine">Alternative & Complementary Medicine</option> 
+                    <option value="Wellness Lifestyle Real Estate">Wellness Lifestyle Real Estate</option> 
+                    <option value="Spa Industry">Spa Industry</option> 
+                    <option value="Thermal/Mineral Springs">Thermal/Mineral Springs</option> 
+                    <option value="Workplace Wellness">Workplace Wellness</option> 
+                </select>
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Is this a paid ad image?<span class="text-danger">*</span></label>
+                <input type="radio" tabindex="2" required name="is_promotion" value="true" id="is_promotion1" onclick="myFunction('is_promotion1')" > Yes
+                <input type="radio" tabindex="3" required name="is_promotion" value="false" id="is_promotion2" onclick="myFunction('is_promotion2')" checked> No
+            </div>
+        </div>
+        <div class="row form-group" id="promotion_title" style="display:none">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Label<span class="text-danger">*</span></label>
+                <input type="text" tabindex="4" class="form-control" name="promotion_title" placeholder="Label" value="Label">
+            </div>
+        </div>
+        <!-- <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Banner Image<span class="text-danger">*</span></label>
+                <input type="radio" tabindex="5" required name="is_banner" value="true" > Yes
+                <input type="radio" tabindex="6" required name="is_banner" value="false" checked> No
+            </div>
+        </div> -->
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Is Gallery?<span class="text-danger">*</span></label>
+                <input type="radio" tabindex="7" required name="is_gallery" value="true" > Yes
+                <input type="radio" tabindex="8" required name="is_gallery" value="false" checked> No
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Title<span class="text-danger">*</span></label>
+                <input type="text" tabindex="9" class="form-control" required name="title" placeholder="Title" > 
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Description<span class="text-danger">*</span></label>
+                <textarea class="form-control" tabindex="10"  name="description" placeholder="Description" rows ="6"></textarea>
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Link<span class="text-danger">*</span></label>
+                <input type="url" tabindex="11" class="form-control" required name="link" placeholder="Link"  >
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-8">
+                <label for="field-1" class="control-label">Tags<span class="text-danger">*</span></label><br/>
+                <input id="tagPlaces" type="text" tabindex="12" class="form-control" required name="tags" data-role="tagsinput" placeholder="Image Tags" >
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-md-6">
+                <label for="picture" class="control-label">Add Image<span class="text-danger">*</span></label>
+                <input tabindex="13" type="file" required id="picture" name="picture" multiple>
+                <label for="picture" style="width:100%; height:34px; position: absolute; top: 24px; z-index:99"></label>
+                <span class="file_name"> 
+                </span><br/>
+                 <!-- <span class="evtsinfo">
+                    <%= DM.IMAGE_SIZE_VALIDATION %>
+                </span> -->
+            </div>
+        </div>
+
+        <div class="row mT35 justify-content-end">
+            <button tabindex="14" type="submit" class="btn btn-primary waves-effect waves-light ladda-button">Submit</button>
+        </div>
+    </form>
+</div>
+<script> 
+    function myFunction(id) {
+        var x = document.getElementById("promotion_title"); 
+        var isPromotion = document.getElementById(id).value;  
+        if (isPromotion == 'true') {
+            x.style.display = "block"; 
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>

@@ -1,0 +1,18 @@
+.bg--grey--gray{
+    background-color: #a2a2a2;
+}
+.pointer-none{
+    pointer-events: none;
+    opacity: .65;
+    border: 1px solid transparent;
+}
+
+.form-control::-moz-placeholder {
+    color: #999;
+}
+.form-control::-webkit-placeholder {
+    color: #999;
+}
+.form-control:-moz-placeholder {
+    color: #999;
+}

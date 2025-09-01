@@ -1,0 +1,150 @@
+<section class="main_content pros-search-result">
+  <div class="container w-1920 rounded bg-white">
+    <div class="row align-items-center justify-content-center">
+      <div class="col-md-12 px-10">
+        <ng-container *ngIf="!loaded">
+          <div class="page-loader">
+            <div class="theme-loader"></div>
+          </div>
+        </ng-container>
+        <div class="page-title pt-5" *ngIf="proData.length">
+          <div class="text-000 fs-px-30 fw-light mb-4 text-truncate find-services-title">
+            Search results for '{{ qp?.searchString }}' <span>({{proMetaData?.total ? proMetaData?.total : 0}})</span>
+          </div>
+        </div>
+        <hr class="my-5" />
+        <ng-container *ngFor="let data of proData;let i = index">
+          <div class="row row-fixed pt-4">
+            <div class="col-12">
+              <div class="row details-box d-flex pb-4 mb-4">
+                <div class="col-32">
+                  <div style="max-width: 90%;">
+                    <a [routerLink]="['/pro/user/'+ data?.user?.username]" [queryParams]="{locId: data?.location?._id}" class="text-secondary fs-px-20 fw-bold d-flex text-666 justify-content-between mt--8">{{data?.name?.name}}</a>
+                    <p class="sub-contant">{{data?.tagline}}</p>
+                    <p class="text-333 text-justify fs-px-14 lh-5 description">{{data?.location?.description}}</p>
+                    <div class="d-flex align-items-center">
+                      <div class="rating pe-1 pt-0">
+                        <app-rating [rate]="data.location.ratings" [spacing]="0" [readonly]="true"></app-rating>
+                      </div>
+                      <span class="ms-1 reviews me-2">({{data?.location?.review_count}} Reviews)</span>
+                      <span class="mx-2 text-666 fs-px-14 pe-3"> Price Range: {{data?.location?.price_category}} </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-25 pt-2">                  
+                  <div class="testimonial-text fs-px-14 text-666 pr-5">
+                    <!-- <p class="testimonial-title text-666">Testimonials</p>  -->
+                    <!-- <h6 class="testimonial-title">Testiminials</h6> 
+                    <div class="testimonial-wrapper">                                  
+                      <p class="text-666 fs-px-14">I recently had the most rejuvenating experience at Canyon Ranch. From the moment I arrived, I was enveloped in a serene atmosphere that allowed me to truly disconnect from the stresses of everyday life.</p>                      
+                      <span class="testimonial-owner">
+                        <span class="text-999 fs-px-12">Joe Doe, </span>
+                        <span class="text-999 fs-px-12">Customer <span class="mx-2 text-999 fs-px-12">|</span></span>
+                        <span class="text-999 fs-px-12"> November, 2006</span>
+                      </span>
+                    </div>  
+                    <div class="testimonial-wrapper">                                  
+                      <p class="text-666 fs-px-14">I recently had the most rejuvenating experience at Canyon Ranch. From the moment I arrived, I was enveloped in a serene atmosphere that allowed me to truly disconnect from the stresses of everyday life.</p>                      
+                      <span class="testimonial-owner">
+                        <span class="text-999 fs-px-12">Joe Doe, </span>
+                        <span class="text-999 fs-px-12">Customer <span class="mx-2 text-999 fs-px-12">|</span></span>
+                        <span class="text-999 fs-px-12"> November, 2006</span>
+                      </span>
+                    </div>    -->
+                    <div *ngFor="let testimonial of data.testimonials" class="testimonial-wrapper">                                  
+                      <p class="text-666 fs-px-14">{{ testimonial.testimonial }}</p>                      
+                      <span class="testimonial-owner">
+                        <span class="text-999 fs-px-12">{{ testimonial.provider }}, </span>
+                        <span class="text-999 fs-px-12">{{ testimonial.relationship }} <span class="mx-2 text-999 fs-px-12">|</span></span>
+                        <span class="text-999 fs-px-12">{{ testimonial.provided_at | date:'MMMM, yyyy' }}</span>
+                      </span>
+                    </div>  
+                  </div>                     
+                </div>
+                <div class="col-18 ps-0 pt-2">
+                  <div class="msg-column">
+                    <button type="text" class="btn btn-outline-primary btn-hw mb-6"
+                      (click)="contact()">
+                    Message
+                    </button>
+                    <div class="text-333 lh-5">
+                      <p class="mb-2" (click)="viewPhoneNumber(i)" *ngIf=" i!=showContactInfo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#666"
+                          class="bi bi-telephone-fill phonenumber me-2" viewBox="0 0 16 16">
+                          <path fill-rule="evenodd"
+                            d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                        </svg><span class="contact-number-wrapper fs-px-14 text-333">View phone number</span>
+                      </p>
+                      <p class="mb-2" *ngIf="i==showContactInfo"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                          fill="#3aa757" class="bi bi-telephone-fill me-2" viewBox="0 0 16 16">
+                          <path fill-rule="evenodd"
+                            d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+                        </svg>
+                        <span class="fs-px-14">
+                          {{data?.location?.phone?.num }}
+                          <!-- | mask: '(000) 000 0000'  temp comment -->
+                        </span>
+                      </p>
+                    </div>
+                    <p class="text-secondary fs-px-14 fw-bold mb-2 contact-info-title-wrapper"
+                      *ngIf="data?.location?.address">
+                      <span class="cursor-pointer">
+                        <svg (click)="redirectToLocation(getLocInfo(data?.location)?.address+getLocInfo(data?.location)?.address1)" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#3aa757" class="bi bi-geo-alt-fill me-2"
+                        viewBox="0 0 16 16">
+                        <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                      </svg>
+                    </span>
+                      <span class="text-333 fs-px-14 fw-normal contact-info-wrapper position-relative">
+                        {{getLocInfo(data?.location)?.address}} <br>
+                        {{getLocInfo(data?.location)?.address1}} 
+                        <!-- <span class="ms-2"><a class="text-green mapview">Map</a></span> -->
+                      </span>                      
+                    </p>                    
+                  </div>
+                </div>
+                <div class="col-25 pt-4 pb-3 pe-0 text-end img-col">
+                  <span class="fw-500 text-align-left fs-px-14 lh-5 sponsored-name"
+                    *ngIf="data?.user?.role.toLowerCase() == 'pro-premium'">Premium
+                  </span>
+                  <ngx-hm-carousel name="carousel" class="mediabook-item-carousel" style="margin-left: 0;max-height: 240px; max-width: 400px;">
+                    <section ngx-hm-carousel-container class="content">
+                      <article *ngFor="let img of carousel;let i = index" class="item cursor-pointer visible_important"
+                        ngx-hm-carousel-item>
+                        <div><img class="image" [src]="img.path" /></div>
+                      </article>
+                    </section>
+                    <ng-template #carouselPrev>
+                      <div class="click-area">
+                        <img style="width: 25px!important;" src="assets/img/left1-arrow.svg">
+                      </div>
+                    </ng-template>
+                    <ng-template #carouselNext>
+                      <div class="click-area">
+                        <img style="width: 25px!important;" src="assets/img/right-arrow.svg">
+                      </div>
+                    </ng-template>
+                  </ngx-hm-carousel>
+                  <!--<div class="fs-px-16 text-666 my-2">Work & play: vacation in leavenworth</div>-->
+                </div>
+              </div>
+              <!-- <div class="sep-devider-result pt-4"></div> -->
+            </div>
+          </div>
+        </ng-container>
+    
+        <!-- add pagination by nishant on 15/11/2022.EWO-2963 -->
+        <div class="pagination-list mt-5">
+          <ngb-pagination *ngIf="proData?.length > 0" [collectionSize]="proMetaData?.total"
+            class="d-flex justify-content-center pb-6" [(page)]="qp.page" [maxSize]="3" [rotate]="true"
+            [pageSize]="qp.page_limit" (pageChange)="pageChange(qp.page)"></ngb-pagination>
+        </div>
+        <div class="noRecordFound" *ngIf="loaded && proData && !proData.length">
+          <p class="result-not-found font18 mb20 mt20">No results were found in this category. </p>
+          <h4 class="noRecordFound">Things to try</h4>
+          <p class="result-not-found">Please search in a different category or try different keywords. </p>
+          <p class="result-not-found">To see trending searches, just place your cursor in the top search box.</p>
+        </div>    
+      </div>
+    </div>
+  </div>
+</section>

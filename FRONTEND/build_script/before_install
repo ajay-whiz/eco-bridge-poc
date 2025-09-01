@@ -1,0 +1,9 @@
+#!/bin/bash
+APP_HOME=/var/www/ewo
+
+if [ -d $APP_HOME ]
+then
+ rm -rf $APP_HOME
+fi
+
+mkdir -p $APP_HOME

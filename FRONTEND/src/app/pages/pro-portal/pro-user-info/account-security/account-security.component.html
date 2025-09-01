@@ -1,0 +1,102 @@
+<form class="account-security" [formGroup]="accountSecurityForm" (ngSubmit)="onASSubmit()">
+  <h1 class="pro-heading-title">Change Password</h1>
+  <div class="row m-0">
+    <div class="col p-10">
+      <div class="row">
+        <div class="col-md-6 col-lg-5 col-sm-12">
+          <div class="form-group mb-8">
+            <div class="password-container">
+              <label class="text-666 d-flex flex-column flex-lg-row justify-content-lg-between align-items-lg-center">
+                <span>Old password <span class="text-999 fw-normal">(required)</span></span>
+                  <span class="text-danger fs-px-12" *ngIf="asSubmitted && f['oldPassword'].errors && f['oldPassword'].errors['required']">
+                      Please enter old password.
+                  </span>
+              </label>
+              <input                  
+                class="form-control fs-px-14" 
+                placeholder="Old password"
+                [ngClass]="{'is-invalid':asSubmitted && f['oldPassword'].errors && f['oldPassword'].errors['required']}"
+                formControlName="oldPassword"
+                [type]="passwordOldFieldType"
+                [(ngModel)]="passwordOld" 
+              >
+              <button type="button" (click)="togglePasswordOldVisibility()">
+                <i [ngClass]="passwordOldFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </button>
+          </div>
+        </div>
+          <div class="position-relative">
+            <div class="form-group mb-8">
+              <div class="password-container">
+                <label class="text-666 d-flex flex-column flex-lg-row justify-content-lg-between align-items-lg-center">
+                  <span>New password <span class="text-999 fw-normal">(required)</span></span>
+                  <span class="text-danger fs-px-12" *ngIf="asSubmitted && f['newPassword'].errors && f['newPassword'].errors['required']">
+                      Please enter new password.
+                    </span>
+                  <span class="text-danger fs-px-12" *ngIf="f['newPassword'].dirty && f['newPassword'].errors && f['newPassword'].errors['pattern']">
+                    Entered new password must be valid as per guidelines.
+                  </span>
+                  <span class="text-danger fs-px-12" *ngIf="f['newPassword'].dirty && f['newPassword'].errors && f['newPassword'].errors['mustNotMatch']">
+                    Your new password cannot be the same as your old password.
+                  </span>
+                </label>
+                <input 
+                  formControlName="newPassword"                  
+                  class="form-control fs-px-14" 
+                  placeholder="New password"
+                  [ngClass]="{'is-invalid':asSubmitted && f['newPassword'].errors && [f['newPassword'].errors['required'] || f['newPassword'].errors['pattern']]}"
+                  [type]="passwordNewFieldType"
+                  [(ngModel)]="passwordNew"
+                >
+                <button type="button" (click)="togglePasswordNewVisibility()">
+                  <i [ngClass]="passwordNewFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                </button>
+              </div>
+          </div>
+            <div class="tooltips-container px-3">
+              <div class="tooltips-head">Password Guidelines</div>
+              <div class="tooltips-text">Select a password with six or more characters. Include at least one
+                uppercase and one lowercase character, one integer and one special character.
+              </div>
+            </div>
+          </div>
+          <div class="form-group mb-8">
+            <div class="password-container">
+              <label class="text-666 d-flex flex-column flex-lg-row justify-content-lg-between align-items-lg-center">
+                <span>Confirm password <span class="text-999 fw-normal">(required)</span></span>
+                <span class="text-danger fs-px-12"
+                    *ngIf="asSubmitted && f['confirmPassword'].errors && f['confirmPassword'].errors['required']">
+                  Enter a confirm password.
+                </span>
+                <span class="text-danger fs-px-12"
+                    *ngIf="asSubmitted && f['confirmPassword'].errors && f['confirmPassword'].errors['mustMatch']">
+                  Passwords must match.
+                </span>
+              </label>
+              <input                 
+                class="form-control fs-px-14" 
+                placeholder="Confirm password"
+                formControlName="confirmPassword" [ngClass]="{'is-invalid':asSubmitted && f['confirmPassword'].errors &&
+                      [f['confirmPassword'].errors['required'] || f['confirmPassword'].errors['mustMatch']]}"
+                [type]="passwordConfirmFieldType"
+                [(ngModel)]="passwordConfirm"
+              >
+              <button type="button" (click)="togglePasswordConfirmVisibility()">
+                <i [ngClass]="passwordConfirmFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-7 col-sm-12"></div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-md-7 col-sm-12">
+          <div class="text-end">
+            <button [disabled]="formSaved" type="reset" class="btn btn-outline-primary">Cancel</button>
+            <button [disabled]="formSaved || (asSubmitted && accountSecurityForm.invalid)" type="submit" class="btn btn-primary">{{saveButtonText}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

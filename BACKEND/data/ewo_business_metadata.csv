@@ -1,0 +1,610 @@
+industry,category,subcategory,service_group,services,conditions_treated
+Mental Health,Addiction Psychiatrists,,Stress counseling,"EMDR
+Trauma Recovery
+Grief, Loss, and Bereavement","Gambling Addiction
+Drug and Alcohol Addiction
+Substance use disorders"
+Mental Health,Therapists,Trauma treatment,Outdoor therapies,"Weekend Virtual Retreats
+Wilderness therapy","Trauma (Basic/Complex)
+PTSD (Post-traumatic stress disorder)
+Personality disorders
+Depression
+Anxiety
+Chronic low self-esteem"
+Mental Health,Therapists,Family issues,Group therapy,"Individual/Couples Therapy, EMDR
+Group therapy
+Mindfulness
+Yoga/meditation","Recovery from domestic violence
+Spiritual abuse 
+Grief
+Loss
+Bereavement
+Life transitions"
+Mental Health,Art Therapists,,Art & Crafts Therapies,"Traditional talk therapy
+Art therapy
+Creative writing & poetry
+Music therapy
+Play Therapy","Grief and loss
+Anger issues
+Trauma
+Anxiety
+Bullying
+Living with disabilities
+Living with HIV
+Identity formation
+Sex positivity
+Families of and individuals who are LGBTQIA+
+Depression
+Difficult life transitions
+Grief and loss
+Questions around gender
+Sexual identification
+Infertility
+Relationship Issues
+Stress and trauma
+Anxiety disorders"
+Mental Health,Art Therapists,Mindfulness,,"Existential humanistic psychotherapy
+EMDR
+DBT
+CBT","Self-esteem
+Self-discovery
+Adjustment issues (moving, divorce, etc.)
+Anxiety
+Depression
+Self-harm
+Exploration of gender and sexuality"
+Mental Health,Art Therapists,Somatics,,"Talk therapy
+Therapeutic play
+Expressive arts
+Mindfulness
+Somatic techniques","Anxiety
+Depression
+PTSD
+Adjustment and attachment disorders"
+Mental Health,Family and marriage counselors,,Couples Therapy,"Psychotherapy
+Couples Counseling","Anxiety & Depression
+Trauma & PTSD
+Stress Management
+Adolescent Issues
+Life Transitions
+Self Esteem
+Burnout
+LGBTQ+ affirming"
+Mental Health,Social workers,,,Client-Centered Counseling,"Eating disorders
+Grief/loss
+Depression/anxiety
+Relationship issues
+Life transitions"
+Mental Health,Family and marriage counselors,,,Counseling,"Relationship issues
+Conflict Resolution
+Grief
+Loss
+Anxiety
+Depression
+Pain Management
+Life Transitions
+Family-of-Origin Issues
+Eating Disorders
+Work and Career Issues
+Job Displacement
+Stress Management
+Parenting Support
+Aging Issues"
+Mental Health,Family and marriage counselors,Trauma specialists,,"Psychotherapy
+Couples Counseling","Traumas
+Difficult transitions"
+Mental Health,Mental Health Counselors,,,Psychotherapy,"Loneliness
+Isolation
+Social anxiety
+Self-esteem
+Relationship issues
+Struggle with making decisions and trusting yourself
+HSP
+Heal past trauma
+Anxiety
+Depression
+Relational conflicts
+Personality disorders
+Bipolar disorders
+Psychotic disorders"
+Mental Health,Mental Health Counselors,,,"Ketamine-Assisted Psychotherapy
+Talk therapy for adults","Anxiety
+Depression
+Unresolved trauma
+Insecure attachment
+Relationship problems
+Existential crises
+Low self-esteem"
+Mental Health,Mental Health Counselors,,,DBT (Dialectical Behavioral Therapy),"Depression
+Loneliness
+Emptiness
+Anxiety
+LGBTQIA"
+Mental Health,Mental Health Counselors,Counseling,,Couples and individual counseling,"Anxiety or Fears
+Depression
+Loss or Grief
+Relationship and Marriage Counseling
+Life Transitions
+Goal Setting"
+Mental Health,Mental Health Counselors,Meditation specialists,,Meditation therapy,"Anxiety or Fears
+Chronic Pain or Illness
+Depression
+Forgiveness
+OCD
+Sleep Disorder
+Social Anxiety
+Spirituality
+Stress
+Suicidal Thoughts
+Trauma and PTSD"
+Mental Health,Mental Health Counselors,Mindfulness,,"Mental health counseling
+Energy medicine (Reiki)
+Energy Psychology (EFT Tapping)","Anxiety or fears
+Forgiveness
+Self Esteem
+Spirituality"
+Mental Health,Mental Health Counselors,Naturopathic Mental Health,,couples and individual counseling,"Trauma
+PTSD & C-PTSD
+Personality disorders
+Grief"
+Mental Health,Mental Health Counselors,Reiki specialists,,Psychotherapy,"Loneliness
+Isolation
+social anxiety
+Self-esteem
+Relationship issues
+Struggle with making decisions and trusting yourself
+HSP
+Heal past trauma"
+Mental Health,Psychiatric nurses,,,"Mental Health
+Therapy and Counseling
+Prescription Refills
+Therapy and Counseling","Depression
+Anxiety
+ADHD
+Chronic Illness
+Weight Loss
+Medication Management
+Grief/Loss
+PTSD
+Stress
+Spirituality
+Mindfulness"
+Mental Health,Psychiatric nurses,,,Psychiatric Medication Management,"Depression
+Anxiety
+Bipolar Disorder
+Trauma
+Psychosis"
+Mental Health,Psychiatric nurses,,,"Psychiatric Evaluations
+Medication Management","Anxiety disorders
+Depression
+Bipolar disorder"
+Mental Health,Psychiatric nurses,,,"Therapy
+Medication management","Alzheimer’s dementia
+Bipolar Disorder
+Major Depressive Mood Disorder,
+Anxiety
+Panic attacks
+Schizophrenia
+Asperger’s Syndrome
+Autism
+Behavioral Issues Chronic Illness
+Chronic Pain
+Coping Skills
+Sleep or Insomnia
+Stress
+Trauma"
+Mental Health,Psychiatric nurses,,,Adult psychotherapy medications,"Post traumatic stress disorder
+Anxiety and panic
+OCD
+Adult Attention Deficit /Hyperactive Disorder
+Family and relationship difficulties
+Addiction recovery including
+Disordered eating
+Career Counseling
+Chronic Pain
+Coping Skills
+Depression
+Divorce
+Domestic Abuse
+Domestic Violence
+Emotional Disturbance
+Family Conflict
+Grief
+Life Coaching
+Peer Relationships
+Relationship Issues
+Self Esteem
+Sexual Abuse
+Sleep or Insomnia
+Transgender
+Trauma and PTSD
+Weight Loss"
+Mental Health,Psychiatrists,,,"Mental health counseling
+Energy medicine (Reiki)
+Energy Psychology (EFT Tapping)","Depression
+Anxiety
+Post-traumatic stress disorder (PTSD)
+Panic attacks
+Interpersonal relationship difficulties
+Life Transitions
+Existential concerns
+Pregnancy and postpartum issues
+Grief and mourning
+Adjusting to acute or chronic medical conditions
+Obsessive compulsive disorder (OCD)"
+Mental Health,Psychiatrists,,,"Therapy
+Medication management","ADHD/ADD
+Depression
+Substance abuse disorders
+Psychosis
+Bipolar disorder
+OCD
+Schizophrenia
+Borderline personality disorder
+Depression
+Anxiety
+Disruptive behavior disorders
+Substance abuse or dependence
+Attention deficit/hyperactivity disorder
+Autism Spectrum Disorders"
+Mental Health,Psychiatrists,,,"Psychopharmacology
+Psychodynamic psychotherapy
+ADD/ADHD and FAA Evaluations","Depression
+Bipolar disorder
+Anxiety and panic disorders
+OCD
+Eating disorders
+ADD-spectrum disorders"
+Mental Health,Psychiatrists,,,"Adult psychiatry
+Psychotherapy","Stress and adjustment difficulties
+Anxiety disorders
+Mood disorders"
+Mental Health,Psychiatrists,,,"Brain SPECT Therapy
+Psychiatric Evaluations
+Supplement and Medication Management
+Memory Rescue Program
+Concussion Rescue Program
+Hyperbaric Oxygen Therapy
+Integrative Medicine
+Psychotherapy
+qEEG
+Neurofeedback
+IV Nutrient Therapy
+Hormone Evaluation and Replacement Therapy
+Irlen Screening
+Brain Health Nutrition Coaching
+Coaching
+Sports Psychiatry Program
+EMDR Therapy
+Interactive Metronome Training","Attention Deficit Disorder (ADD)
+Anger Issues, Violent Behavior & IED
+Anxiety
+Autism Spectrum Disorder
+Behavioral & School Problems
+Behavioral Addictions
+Bipolar Disorder
+Body Dysmorphic Disorder
+Borderline Personality Disorder
+Brain Optimization & Peak Performance
+Child Psychiatry
+Complex Conditions
+Concussions & Traumatic Brain Injury
+Depression
+Dissociative Disorders
+Drugs and Alcohol Addiction
+Dual Diagnosis
+Eating Disorders
+Hormonal Imbalances
+Learning Disabilities
+Lyme Disease and Other Infections
+Mania and Hypomania
+Marital Conflict and Relationship Issues
+Memory Problems & Dementia
+Multiple Personality Disorder
+Narcissistic Personality Disorder
+Obsessive Compulsive Disorder
+Oppositional Defiant Disorder
+Panic Disorder & Panic Attacks
+Personality Disorders
+Phobias
+Post-Traumatic Stress Disorder
+Postpartum Depression
+Psychosis and Early Psychosis
+Schizophrenia & Schizoaffective
+Seasonal Affective Disorder
+Self-Esteem Issues
+Self-Harm
+Sleep Disorders
+Stress
+Suicidal Thoughts & Behavior
+Toxic Mold Exposure & Other Toxins
+Treatment-Resistant Conditions
+Weight Issues"
+Mental Health,Psychoanalysts,,,Psychotherapy,"Aging & mortality
+Anxiety
+Anger
+Creativity and self-actualization
+Depression
+Dissatisfaction
+Emotion dysregulation
+Existential concerns
+Family of origin issues
+Fear
+Grief and loss
+Identity
+​Insomnia/sleep disorders
+Intimacy
+Life transitions
+LGBTQ issues
+Mood disorders
+Perfectionism
+Procrastination
+Relationship issues
+​Somatic (physical) symptoms
+Spirituality
+Spiritual bypassing
+Stress
+Trauma
+Work and fulfillment"
+Mental Health,Psychoanalysts,,,Counseling,Hair pulling (trichotillomania)
+Mental Health,Psychoanalysts,,,Individual therapy,"Depression
+Anxiety
+Social anxiety
+Sleep issues
+Panic attacks
+Relationship troubles
+Struggling with motivation
+Attention issues
+Desire to make a lifestyle change"
+Mental Health,Psychoanalysts,,,"Ault therapy
+Couples therapy","Depression
+Anxiety
+Relationships
+Addiction
+Mental health concerns"
+Mental Health,Psychoanalysts,,,"Individual Therapy
+Couples Therapy
+Therapy for Adolescents","Depression
+Anxiety
+Relationships
+Addiction
+Mental health concerns"
+Mental Health,Psychoanalysts,Family specialists,,Psychotherapy,"Addiction
+Other mental health issues"
+Mental Health,Psychologists,,,"College Counseling 
+Therapy","Loneliness
+Depression
+Anxiety"
+Mental Health,Psychologists,,,"Traditional psychotherapy
+Psychological testing and evaluation","Anxiety & Depression
+Grief & Loss
+Identity & Existential Issues
+Personal Growth
+ADHD
+LD
+Autism
+Anxiety/Depression
+Dyslexia
+Concussions
+TBI’s
+Dementia"
+Mental Health,Psychologists,,,"EMDR therapy
+Mindfulness meditation
+Relaxation techniques
+Focusing
+Lifespan Integration","Childhood traumas
+Abuse
+Adult ADHD
+Depression and anxiety
+Major life transition
+Grief
+Relationship problems
+Insecurities
+Self-doubt
+Self-loathing"
+Mental Health,Psychologists,EMDR therapy,,"EMDR therapy
+Mindfulness meditation
+Relaxation techniques
+Focusing
+Lifespan Integration","Posttraumatic stress
+Depression
+Anxiety
+Panic disorder
+Relationships and life transitions"
+Mental Health,Psychotherapists,,,"Medication management
+Psychotherapy","Depression
+Anxiety
+Bipolar disorder
+PTSD
+Relationship issues
+Career issues
+Family issues
+Poor self-esteem"
+Mental Health,Psychotherapists,Addiction specialists,,"Psychotherapy
+Psychological services","Anxiety
+Depression
+Addiction
+Substance Use Disorders
+Self Esteem
+Relationship Issues
+Health Behavior
+Coping Skills
+Life Transitions"
+Mental Health,Psychotherapists,Addiction specialists,,"INTERVENTIONS
+CASE MANAGEMENT
+SOBER COACHING","Alcohol addiction
+Drugs addiction
+Gambling addiction
+Sex addiction"
+Mental Health,Psychotherapists,Addiction specialists,,"EMDR
+Weekend Virtual Retreats","Gambling Addiction
+Drug and Alcohol Addiction
+Trauma"
+Mental Health,Psychotherapists,Cognitive behavioral therapy,,Psychotherapies,"Parenting
+Grief and loss
+Depression
+ADHD
+Chronic illness
+Spiritual conflict"
+Mental Health,Psychotherapists,Emotionally focused therapists,,"Emotionally Focused Therapy (EFT)
+Discernment Counseling","Separation
+Uncoupling"
+Mental Health,Psychotherapists,Family therapy,,"Psychotherapy
+Counseling","Eating disorders
+Grief/loss
+Depression/anxiety
+Relationship issues
+Life transitions"
+Mental Health,Psychotherapists,Family therapy,,"Counseling
+Psychotherapy","Psychoses
+Personality disorders
+Workplace stress
+Substance abuse
+Discordant relationships
+Divorce
+Parenting
+Grief and loss
+Depression
+ADHD
+Chronic illness
+Spiritual conflict"
+Mental Health,Psychotherapists,Group therapists,,"Relational Psychotherapy
+Psychoanalysis","Divorce
+Parenting
+Grief and loss"
+Mental Health,Psychotherapists,Psychodynamics,,Psychotherapies,Relationship issues
+Mental Health,Religious counselors,,,"Cognitive Behavioral Therapy (CBT)
+Trauma-Focused Cognitive Behavioral Therapy (TF-CBT)
+Motivational Interviewing (MI)
+Acceptance and Commitment Therapy (ACT)
+Mindful Awareness in Body-Oriented Therapy (MABT)
+Christian Counseling","Depression
+Self-Harm
+Suicidal Thoughts
+Anxiety
+Panic Attacks
+Trauma (Abuse, Violence, Loss)
+Interpersonal Problems
+Communication and Social Skills
+Self-Esteem
+Anger Management
+Family Systems
+Adjustment (Life Transitions/Stressors)"
+Mental Health,Religious counselors,,,Mindfulness-Based Therapy,"Relationship Issues
+Overcoming Creativity and Emotional Blocks
+Chronic Pain
+Trauma, PTSD
+Life Balance and Stress Management
+Life Threatening Illness of Self or Loved Ones
+Grief and Loss, bereavement or divorce
+Career and Life Transitions
+Anxiety, Panic Attacks, Generalized Worry
+Depression
+Anger, irritability
+Spiritual emptiness
+Anxiety
+Depression
+Relationships
+Interfaith dating
+LGBTQ, coming out and gender identity issues
+Eating and body image issues
+Substance abuse and recovery
+Pre-marital concerns
+Grief and loss
+Violence and abuse
+Job-related concerns
+Jewish identity issues"
+Mental Health,Religious counselors,,,"Individual therapy
+Couples Therapy
+Asylum Evaluations","Depression
+Anxiety
+Relationships
+Addiction
+Mental health concerns"
+Mental Health,Religious counselors,,,"Existential psychotherapy
+Medication management
+Personal development","Depression
+Anxiety
+PTSD
+Bipolar disorder
+Psychosis
+Personality disorders/difficulties
+Addiction
+Insomnia
+Chronic pain"
+Mental Health,Social workers,,,Discernment Counseling,"Co-dependency
+Sex and love addiction
+Depression and anxiety
+Relationship issues
+Low self esteem"
+Mental Health,Social workers,,,Psychotherapist,"Anxiety
+Depression
+Self-esteem
+Work stress management
+Issues of transition
+Grief and loss
+Family of origin issues
+Relationship and communication issues
+Adult children of alcoholics
+Chronic pain issues"
+Mental Health,Social workers,,,"Acceptance Commitment Therapy
+Exposure Response Prevention","OCD
+Panic attacks
+Generalized anxiety
+Health anxiety
+Phobias"
+Mental Health,Social workers,,,"Mental health therapy
+Eco-anxiety therapy
+Racial-trauma therapy","Transitions
+Anxiety
+Depression
+Grief
+Loss
+Chronic pain"
+Mental Health,Social workers,LGBTQ issues,,"Mental health therapy
+Eco-anxiety therapy
+Racial-trauma therapy","Transitions
+Anxiety
+Depression
+Grief
+Loss
+Chronic pain"
+Mental Health,Therapists,Marriage & Family Therapists,,"Individual Therapy
+Child/ Adolescent Therapy
+Couple’s Therapy
+Pregnancy Loss
+Parenting
+Pregnancy
+Life Transitions
+Life Purpose & Direction","Anxiety
+Worry
+Stress
+Depression
+Self esteem
+Loss and grief
+Painful or difficult childhoods
+Relationship concerns
+Identity issues"
+Mental Health,Therapists,Marriage & Family Therapists,,"Somatic Psychotherapy
+Expressive Arts therapy
+Gestalt
+EMDR
+Psychodynamics
+Sandplay
+Solution-Focused Therapy
+Cognitive Behavioral Therapy","Addiction
+Adoption
+Anger Management
+Career Counseling
+Codependency
+Creativity
+Divorce
+Domestic Abuse
+Domestic Violence
+Grief
+Men's Issues
+Parenting
+Self Esteem
+Spirituality
+Substance Use
+Trauma and PTSD"

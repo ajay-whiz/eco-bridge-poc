@@ -1,0 +1,48 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title" *ngIf="data.heading">{{ data.heading }}</h4>
+    <button type="button" class="close-btn" (click)="closeDialog(true)">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="3.88871" y1="3.88912" x2="11.6669" y2="11.6673" stroke="#666666" />
+        <line x1="3.88863" y1="11.6674" x2="11.6668" y2="3.88927" stroke="#666666" />
+      </svg>
+    </button>
+  </div>
+  <div class="popup-body text-start">
+    <div class="row">
+      <div class="col-md-8 pe-md-14">
+        <p class="mb-6">From: <b>Your business name</b></p>
+        <p class="text-style">Dear Client,</p>
+        <p class="text-style" [innerHtml]="sanitizer.bypassSecurityTrustHtml( data.message)"></p>
+        <p class="mt-6">Your friends at, <br/><b>Your business name</b></p>
+      </div>
+      <div class="col-md-4">
+        <div class="reviews-img">
+          <div class="profile_image">
+            <img src="{{ data.profile_image }}" width="120">
+          </div>
+          <h5>Your business name</h5>    
+          <p>The most effective weight loss specialists in the US</p>          
+        </div>
+        <button style="width:180px" type="button" class="btn btn-primary mt-4" (click)="closeDialog(true)">
+          Close form
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="popup-footer">
+    <div class="row justify-content-center">
+      <div class="col-auto mb-3 mb-md-0">
+        <img class="email-logo" src="assets\img\logo\ewo_150.png" width="73" style="max-width: 73px;"/>
+      </div>
+      <div class="col-auto">
+        <div class="footer-copyright">
+          <p>&copy;{{ FullYear }} EWO All Right Reserved</p>
+        </div>
+        <div class="footer-navigation">
+          <a href="javascript:void(0);">contact us</a><span> | </span><a href="javascript:void(0);">Terms of Use</a><span> | </span><a href="javascript:void(0);">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="magazine-container">
+     <!-- Banner Section -->
+    <div class="main-banner"  [ngStyle]="{'background-image': 'url(' + ('http://localhost:1337' + body[0]?.featured_image?.url) + ')'}">
+      <div class="banner-text">
+        <div class="banner-content">
+          <h1 class="fs-px-45 lh-14 text-fff">{{body[0]?.title || ''}}</h1>
+          <p class="fs-px-22 lh-8 text-fff">{{body[0]?.excerpt || ''}}</p>
+        </div>
+        <!-- <button class="btn greenBtn" [routerLink]="['stories', body[0]?.slug]">Read More</button> -->
+        <a class="btn greenBtn" [routerLink]="['stories', body[0]?.slug]">Read More</a>
+      </div>
+    </div>
+    
+    <!-- Cards Section -->
+    <div class="cards">
+      @for(item of body; track item){
+        <div class="card">
+          <div class="card-context">
+            <a [routerLink]="['stories', item.slug]" class="card-image-link">
+              <div class="card-image" 
+                  [ngStyle]="{'background-image': 'url(' + ('http://localhost:1337' + item.featured_image.url) + ')'}">
+              </div>
+            </a>
+          </div>
+          <div class="card-body">
+            <p class="fs-px-14 lh-6 text-primary mb-0">{{ item.sub_category }}</p>
+            <h3 class="fs-px-20 lh-8 text-333">
+              <a [routerLink]="['stories', item.slug]" class="text-333 no-underline hover:underline">
+                {{ item.title }}
+              </a>
+            </h3>
+            <p class="fs-px-14 lh-6 author text-000">By {{ item.author.name }}</p>
+            <p class="fs-px-14 lh-6 desc text-333">{{ item.content }}</p>
+            <div class="story-card-footer">
+              <a href="#" class="read-more fs-px-14 lh-6 text-primary">Read more</a>
+              <div class="meta">
+                <span class="fs-px-12 lh-4  text-666">1 Likes <span class="comment-dots">.</span></span>
+                <span class="fs-px-12 lh-4  text-666">2 Comments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+</div>
+<app-pagination
+  [config]="{ totalPages: 3, currentPage: currentPage }"
+  (pageChange)="onPageChange($event)"
+></app-pagination>

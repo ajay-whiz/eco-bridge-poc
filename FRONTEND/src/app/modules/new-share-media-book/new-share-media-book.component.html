@@ -1,0 +1,159 @@
+<app-header></app-header>
+<section class="share-mediabook-wrapper">
+  <div class="container bg-white mb-5" style="padding: 0 40px;">
+    <div class="share-media-filter directory-filter" [ngClass]="shareType == 'Members' ? '' : 'd-none'">
+      <h4 class="directory-title">Followers ({{memberList.length}})</h4>
+      <div class="fiter-right-wrapper">
+        <div class="selected-counter" [ngClass]="shareType == 'Members' ? '' : 'd-none'">
+          <label>
+            <input type="checkbox" id="member_select_all" [(ngModel)]="masterMemberSelected" (change)="checkUncheckAllMember()" />
+            <ng-container for="member_select_all">{{masterMemberSelected ? 'Unselect' : 'Select'}} all</ng-container>
+          </label>
+          <span>Selected: {{selectedMembersList.length}}</span>
+        </div>
+        <div class="search-filter">
+          <label class="search-label">Search:</label>
+          <div class="position-relative" #hiddenMemberLabel>
+            <input type="search" class="form-control " placeholder="Find your people" [(ngModel)]="searchMemberText" (keyup)="onSearchMember()"/>
+            <div class="search-content" *ngIf="searchMemberText">
+              <ng-container *ngIf="searchedMemberList.length">
+                <ul>
+                  <li *ngFor="let item of searchedMemberList;">
+                    <div class="search-content-item">
+                      <input type="checkbox" class="checkbox" [id]="item?.business_name ? item.business_name : item.fullname" [checked]="item.isSelected" (change)="checkUncheckSearchedMember(item, $event)"/>
+                      <label class="share-person-member" [for]="item?.business_name ? item.business_name : item.fullname">
+                        <div class="share-person-image">
+                          <img [src]="item?.picture ? item?.picture : 'assets/img/noImage.png'"
+                            onerror="this.src = 'assets/img/noImage.png'" alt="pImg" />
+                        </div>
+                        <div class="share-person-name">
+                          <h4>{{item?.business_name ? item.business_name : item.fullname}}</h4>
+                        </div>
+                      </label>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-center justify-content-end mt-4">
+                  <button class="btn" (click)="onCancelMemberSearchPopup()">Cancel</button>
+                  <button class="btn" (click)="onDoneMemberSearchPopup()">Done</button>
+                </div>
+              </ng-container>
+              <div class="text-center" *ngIf="!searchedMemberList.length">
+                  No results found
+              </div>
+          </div>
+          </div>
+          <h5 class="search-result">Results: {{searchedMemberList.length}}</h5>
+        </div>
+        <div class="filter-by">
+          <label>Filter by:</label>
+          <ng-select class=" action-dd z-index-500" [closeOnSelect]="true" [clearable]="false" [searchable]="false"
+            [(ngModel)]="selectedFilter" bindLabel="name" bindValue="id" [items]="filters"
+            (change)="changefilterOption($event.id)">
+          </ng-select>
+        </div>
+      </div>
+    </div>
+    <div class="email-directory-filter directory-filter" [ngClass]="shareType == 'Email' ? '' : 'd-none'">
+      <h4 class="directory-title">My email directory</h4>
+      <div class="d-flex flex-column flex-md-row align-items-md-center gap-m-15">
+        <div class="selected-counter" [ngClass]="shareType == 'Email' ? '' : 'd-none'">
+          <label>
+            <input type="checkbox" id="email_select_all" [(ngModel)]="masterEmailSelected" (change)="checkUncheckAllEmail()" />
+            <ng-container for="email_select_all">{{masterEmailSelected ? 'Unselect' : 'Select'}} all</ng-container>
+          </label>
+          <span>Selected: {{selectedEmailList.length}}</span>
+        </div>
+        <div class="search-filter">
+          <label class="search-label">Search</label>
+          <div class="position-relative" #hiddenEmailLabel>
+            <input type="search" class="form-control " placeholder="Find your people" [(ngModel)]="searchEmailText" (keyup)="onSearchEmail()"/>
+            <div class="search-content" *ngIf="searchEmailText">
+              <ng-container *ngIf="searchedEmailList.length">
+                <ul>
+                  <li *ngFor="let item of searchedEmailList">
+                    <div class="search-content-item">
+                      <input type="checkbox" class="checkbox" [id]="item.email" [(ngModel)]="item.isSelected" (change)="checkUncheckSearchedEmail(item)"/>
+                      <label class="share-person-email mb-0" [for]="item.email">{{item.email}}</label>
+                    </div>
+                  </li>
+                </ul>
+                <div class="d-flex align-items-center justify-content-end mt-4">
+                  <button class="btn btn-outline-primary" (click)="onCancelEmailSearchPopup()">Cancel</button>
+                  <button class="btn btn-primary" (click)="onDoneEmailSearchPopup()">Done</button>
+                </div>
+              </ng-container>
+              <div class="card-body text-center" *ngIf="!searchedEmailList.length">
+                  No results found
+              </div>
+          </div>
+          </div>
+          <h5 class="search-result">Results: {{searchedEmailList.length}}</h5>
+        </div>
+        <div class="email-address-wrap">
+          <input type="text" class="form-control" placeholder="Add email addresses here" [(ngModel)]="typedEmail" (keyup)="onEnterKeyboardEvent($event)">
+          <a href="javascript:void(0)" [class.disabled]="true">Import Gmail contacts</a>
+        </div>
+        <div class="btn-add">
+          <button [disabled]="isAddEmailDisable" (click)="onAddEmail()">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="share-media-wrapper">
+      <ul class="share-list" [ngClass]="shareType == 'Members' ? '' : 'd-none'">
+        <li class="media-list-item" *ngFor="let item of filteredMemberList">
+          <input type="checkbox" class="checkbox" [(ngModel)]="item.isSelected" (change)="isAllMemberSelected(item)" />
+          <div class="share-person-image">
+            <img [src]="item?.picture ? item?.picture : 'assets/img/noImage.png'"
+              onerror="this.src = 'assets/img/noImage.png'" alt="pImg" />
+          </div>
+          <div class="share-person-name">
+            <h4>
+              <span class="pro-badge" *ngIf="proUserRoles.indexOf(item.userrole) !== -1">Pro</span>
+              <a *ngIf="proUserRoles.indexOf(item.userrole) !== -1" [routerLink]="[ '/pro/user', item.username]"> {{item?.business_name ? item.business_name : item.fullname}}</a>
+              <a *ngIf="proUserRoles.indexOf(item.userrole) == -1" [routerLink]="[ '/user', item.username ]"> {{item?.business_name ? item.business_name : item.fullname}}</a>
+              <!-- <a href="javascript:void(0)">{{item?.business_name ? item.business_name : item.fullname}}</a> -->
+            </h4>
+            <a class="mutual-button" href="javascript:void(0)" *ngIf="item.isFollowing == true">
+              <span class="mutual">Mutual</span>
+              <span (click)="followerFollowing(item)" class="unfollow">Unfollow</span>
+            </a>
+            <a class="mutual-button" href="javascript:void(0)" [class.disabled]="followUnfollowLoader" *ngIf="item.isFollowing == false">
+              <span class="mutual">Follow</span>
+              <span (click)="followerFollowing(item)" class="unfollow">Mutual</span>
+            </a>
+          </div>
+        </li>
+        <ng-container *ngIf="memberList.length">
+          <li *ngIf="!filteredMemberList.length" class="no-result-found">No results found</li>
+        </ng-container>
+        <li class="no-result-found" *ngIf="!loading && !memberList.length">Not currently shared</li>
+      </ul>
+      <ul class="share-list" [ngClass]="shareType == 'Email' ? '' : 'd-none'">
+        <li class="email-list-item" *ngFor="let item of emailList">
+          <input type="checkbox" class="checkbox" [id]="item.email" [(ngModel)]="item.isSelected" (change)="isAllEmailSelected(item)" />
+          <a href="javascript:void(0)" (click)="deleteEmail(item)" class="email-action-icon">
+            <svg width="20" height="20" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.00033 1.02051C7.48457 1.02048 7.95048 1.20575 8.30246 1.53832C8.65444 1.87088 8.86583 2.32554 8.89324 2.80901L8.89616 2.91634H11.9587C12.0695 2.91638 12.1762 2.95848 12.2572 3.03416C12.3382 3.10983 12.3875 3.21343 12.395 3.32402C12.4026 3.43461 12.3679 3.54394 12.2979 3.62993C12.228 3.71592 12.128 3.77215 12.0182 3.78726L11.9587 3.79134H11.4943L10.7477 11.3863C10.7102 11.765 10.5395 12.118 10.2658 12.3824C9.99216 12.6467 9.63345 12.8052 9.25374 12.8295L9.15108 12.833H4.84958C4.46893 12.833 4.10069 12.6976 3.81066 12.4511C3.52064 12.2046 3.32773 11.8629 3.26641 11.4873L3.25299 11.3858L2.50574 3.79134H2.04199C1.93627 3.79134 1.83413 3.75305 1.75445 3.68356C1.67477 3.61407 1.62295 3.51808 1.60858 3.41334L1.60449 3.35384C1.6045 3.24812 1.64278 3.14598 1.71227 3.0663C1.78176 2.98662 1.87775 2.9348 1.98249 2.92042L2.04199 2.91634H5.10449C5.10449 2.41353 5.30423 1.93132 5.65977 1.57578C6.01531 1.22025 6.49752 1.02051 7.00033 1.02051ZM10.6152 3.79134H3.38483L4.12391 11.3C4.14027 11.4675 4.21411 11.6243 4.33287 11.7436C4.45164 11.8629 4.60803 11.9374 4.77549 11.9545L4.84958 11.958H9.15108C9.50108 11.958 9.79799 11.7101 9.86566 11.3735L9.87733 11.3L10.6147 3.79134H10.6152ZM8.02116 5.39551C8.12688 5.39551 8.22902 5.4338 8.3087 5.50329C8.38838 5.57278 8.4402 5.66877 8.45458 5.77351L8.45866 5.83301V9.91634C8.45862 10.0272 8.41652 10.1339 8.34084 10.2149C8.26517 10.2959 8.16157 10.3451 8.05098 10.3527C7.94039 10.3602 7.83105 10.3255 7.74507 10.2556C7.65908 10.1856 7.60285 10.0857 7.58774 9.97584L7.58366 9.91634V5.83301C7.58366 5.71698 7.62975 5.6057 7.7118 5.52365C7.79385 5.4416 7.90513 5.39551 8.02116 5.39551ZM5.97949 5.39551C6.08521 5.39551 6.18736 5.4338 6.26704 5.50329C6.34671 5.57278 6.39853 5.66877 6.41291 5.77351L6.41699 5.83301V9.91634C6.41696 10.0272 6.37485 10.1339 6.29917 10.2149C6.2235 10.2959 6.1199 10.3451 6.00931 10.3527C5.89872 10.3602 5.78939 10.3255 5.7034 10.2556C5.61741 10.1856 5.56118 10.0857 5.54608 9.97584L5.54199 9.91634V5.83301C5.54199 5.71698 5.58809 5.6057 5.67013 5.52365C5.75218 5.4416 5.86346 5.39551 5.97949 5.39551ZM7.00033 1.89551C6.74413 1.89552 6.49731 1.99186 6.30885 2.1654C6.12039 2.33895 6.00407 2.57702 5.98299 2.83234L5.97949 2.91634H8.02116C8.02116 2.6456 7.91361 2.38595 7.72216 2.1945C7.53072 2.00306 7.27107 1.89551 7.00033 1.89551Z" fill="#666"/>
+            </svg>              
+          </a>
+          <label [for]="item.email" class="d-flex align-items-center mb-0">
+            <div class="share-person-image">
+              <img [src]="item?.picture ? serverURL+'/uploads/thumb/'+item?.picture : 'assets/img/noImage.png'" onerror="this.src = 'assets/img/noImage.png'" alt="pImg">
+            </div>
+            <h4 class="share-person-email">{{item.email}}</h4>
+          </label>
+        </li>
+        <li *ngIf="!loading && !emailList.length" class="no-result-found">Not currently shared</li>
+      </ul>
+    </div>
+    <div class="share-media-filter" [ngClass]="shareType == 'social' ? '' : 'd-none'">
+      <h6 class="followers-count">Social site</h6>
+    </div>
+    <div class="text-end pb-5" [ngClass]="shareType == 'Email' || shareType == 'Members' ? '' : 'd-none'">
+      <button class="btn btn-outline-primary" [disabled]="isSaveLoader" (click)="onCancel()">Cancel</button>
+      <button class="btn btn-primary ms-2" [disabled]="isSaveLoader" (click)="onSendMediabook()">Done</button>
+    </div>
+  </div>
+</section>
+<app-footer></app-footer>

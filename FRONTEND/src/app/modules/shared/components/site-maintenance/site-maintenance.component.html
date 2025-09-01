@@ -1,0 +1,7 @@
+
+  <section class="maintenanceText">
+    <div class="d-flex fs-px-30 text-black mb-4">System maintenance in progress </div>
+    <div class="d-flex mb-4"><div style="width: 80px; text-align: left;">From:</div>{{maintenance?.start_date || 'Sunday, Apr 2, 1pm' | date:'EEEE, MMM d, h a'}} (PST)</div>
+    <div class="d-flex"><div style="width: 80px; text-align: left;">To:</div>{{maintenance?.end_date || 'Sunday, Apr 2, 5pm' | date:'EEEE, MMM d, h a'}} (PST)</div>
+  </section>
+

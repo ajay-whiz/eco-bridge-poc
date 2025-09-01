@@ -1,0 +1,256 @@
+<% layout('layouts/admin1') %>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">Edit Category</h4>
+            <ol class="breadcrumb">
+                <li><a href="/">ePam Home</a></li>
+                <li><a href="/category">Categories</a></li>
+                <li class="active">Edit category</li>
+            </ol>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row card-box editimageFourm m-0 p-3">
+        <div class="col-sm-12">
+            <form method="put" role="form" enctype="multipart/form-data" id="addFeedbackForm" autocomplete="off">
+                <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+                    <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+                    <span id="errorMsg"></span>
+                </div>
+                <div class="row align-items-start">
+                    <div class="col-md-5">            
+                        <div class="row add_user_form align-items-start">
+                            <div class="col-12">
+                                <div class="form-group mb-30">
+                                    <div style="display: flex; align-items: flex-start; justify-content: space-between;height: 24px;">
+                                        <label for="business" class="text-333 fz-12 me-2 mb-0">Image label</label> 
+                                        <span class="text-999 fs-12">Displayed on Find services homepage</span>
+                                    </div>                                                              
+                                    <% if (data.updated_name) { %>
+                                        <input type="text" id="name" class="form-control" value="<%= data.updated_name %>">
+                                        <% } else { %>
+                                        <input type="text" id="name" class="form-control" value="<%= data.name %>">
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group mb-30">
+                                    <div style="display: flex; align-items: flex-start; justify-content: space-between;height: 24px;">
+                                        <label for="business" class="text-333 fz-12 me-2 mb-0">Description</label> 
+                                        <span class="text-999 fs-12">Use the Dimension Mgr to edit Description</span>
+                                    </div>
+                                    <textarea id="description" class="form-control height190" rows="4" readonly><%= data.description %></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-6 ">
+                            <label for="field-1" class="control-label" style="margin-top: 20px;">Status<span
+                                    class="text-danger">*</span></label>
+                            <select tabindex="2" id="status" name="status" required="required" class="form-control">
+                                <option value="true" <%=(data.status==true ) ? 'selected' : '' %>>Enable</option>
+                                <option value="false" <%=(data.status==false ) ? 'selected' : '' %>>Disable</option>
+                            </select>
+                        </div> -->
+                    </div>
+                    <div class="col-md-4 ms-3"> 
+                        <div class="row align-items-start">
+                            <div class="col-md-6">
+                                <div class="form-group mb-30">
+                                    <label for="business" class="text-333 fz-12 me-2 mb-0" style="position: relative; top: -2px;">Carousel position</label>                              
+                                    <input type="number" id="seq_no" min="0" class="form-control" value="<%= data.seq_no %>">
+                                </div>
+                            </div>
+                            <!-- <div class="col-md-6">
+                                <label for="field-1" class="control-label" style="margin-top: 20px;">Search Status<span
+                                        class="text-danger">*</span></label>
+                                <select tabindex="2" id="search_status" name="status" required="required" class="form-control">
+                                    <option value="true" <%=(data.search_status==true ) ? 'selected' : '' %>>Enable</option>
+                                    <option value="false" <%=(data.search_status==false ) ? 'selected' : '' %>>Disable</option>
+                                </select>
+                            </div> -->
+                            <div class="col-md-6">
+                                <div class="form-group mb-30">
+                                    <label for="field-1" class="text-333 fz-12 me-2 mb-0" style="position: relative; top: -2px;">Display on Find Services Homepage <span class="text-danger">*</span></label>     
+                                    <select tabindex="2" id="display_on_find_pro" name="status" required="required" class="form-control <%=(data.display_on_find_pro==true ) ? 'text-success' : 'text-danger' %>" style="width: 80px;">
+                                        <option value="true" <%=(data.display_on_find_pro==true ) ? 'selected' : '' %>>On</option>
+                                        <option value="false" <%=(data.display_on_find_pro==false ) ? 'selected' : '' %>>Off</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div> 
+                        <div class="row align-items-center">
+                            <div class="col-6">
+ 
+                                <div style="display: flex; flex-direction: column;">
+                                    <label class="text-333 fz-12 me-2 mb-0" style="height: 24px;">&nbsp;</label> 
+                                    <a href="<%= data.image_url %>" class="image-popup1"> <img id="img-preview" style="height: 189px; max-width: 100%; margin: 0px;" src="<%= data.image_url %>" />
+                                 </a> </div>
+                            </div> 
+ 
+                            <div class="col-6">
+                                <div class="form-group mb-0">
+                                    <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+                                        <div style="display: flex;">
+                                            <!-- <label for="image" class="text-333 fz-12 me-2 mb-0">Image</label>    -->
+                                            <div style="position: relative; width: 150px; height: 36px;">
+                                                <input type="file" id="image"  name="picture" onchange="previewImage()" style="opacity: 0; width: 100%; height: 100%;">
+                                                <label for="image" class="btn btn-outline-secondary" style="width:100%; height:100%; position: absolute; top: 0; left: 0; z-index:99; cursor: pointer;line-height: 24px;background-color: #666;color: #fff;">Select Image</label>
+                                            </div>
+                                        </div>                                    
+                                    </div>    
+                                </div>                                                    
+                            </div>                                                       
+                        </div>                                             
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-9 text-end">
+                        <button type="button" id="cancelBtn" class="btn btn-secondary me-3">Cancel</button>               
+                        <button type="button" onclick="submitForm()" class="btn btn-primary">Submit</button>    
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>    
+
+    <!-- /.delete-modal -->
+    <div id="cancelModalBox" class="modal fade notesModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i
+                                class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        Are you sure, you want to discard changes?
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-end">
+                            <button type="button" data-bs-dismiss="modal" class="btn btn-secondary modalBtns me-3">Cancel</button>
+                            <button type="button" data-bs-dismiss="modal" onclick="cancelChanges()" class="btn btn-danger modalBtns" id="cancel">Discard</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <script>
+        // Function to preview the selected image
+        function previewImage() {
+
+            var preview = document.getElementById('img-preview');
+            var fileInput = document.getElementById('image');
+            var file = fileInput.files[0];
+            var reader = new FileReader();
+
+            reader.onload = function () {
+                preview.src = reader.result;
+                preview.style.display = 'block';
+            }
+
+            if (file) {
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        }
+
+        // Function to submit the form
+        function submitForm() {
+            event.preventDefault();
+            var error_status = false;
+            $(".error-class").remove();
+            $("form :input").each(function (index, elm) {
+                // Add validation error message for mandatory fields
+                console.log('elm.name: ', elm.name);
+                console.log('elm.value: ', elm.value);
+                if (elm.value == '' && elm.name != '' && elm.name != 'description' && elm.name != 'image_url' && elm.name != "seq_no") {
+                    $('input[name="' + elm.name + '"],select[name="' + elm.name + '"]').after("<span class='error-class'>This field is required</span>");
+                    error_status = true;
+                }
+            });
+            if (error_status === false) {
+                event.preventDefault();
+                $("#loaderImg").show();
+                var imageFile = document.getElementById('image').files[0];
+                var name = document.getElementById('name').value;
+                var description = document.getElementById('description').value;
+                var seq_no = document.getElementById('seq_no').value;
+                // var status = document.getElementById('status').value;
+                // var search_status = document.getElementById('search_status').value;
+                var display_on_find_pro = document.getElementById('display_on_find_pro').value;
+
+                var formData = new FormData();
+                formData.append('name', name);
+                formData.append('image_url', imageFile);
+                formData.append('description', description);
+                formData.append('seq_no', seq_no);
+                // formData.append('status', status);
+                // formData.append('search_status', search_status);
+                formData.append('display_on_find_pro', display_on_find_pro);
+
+                var submitUrl = '/category/edit/<%= data._id %>';
+
+                fetch(submitUrl, {
+                    method: 'PUT',
+                    body: formData
+                })
+                    .then(response => {
+                        console.log('response: ', response);
+
+                        if (response.ok) {
+
+                            const searchParams = new URLSearchParams(window.location.search);
+                            const queryParams = {
+                                id: searchParams.get('id'),
+                                status: searchParams.get('status')
+                            };
+
+                            window.location.href = `/category?${$.param(queryParams)}`
+                        } else {
+                            $("#errorMsg").text(data.message);
+                            $(".errorMessage").show();
+                            console.error('Error updating category:', response.statusText);
+                            window.scroll(0, 0);
+                        }
+                        $("#loaderImg").hide();
+                    })
+                    .catch(error => {
+                        console.error('Request failed:', error);
+                        $("#loaderImg").hide();
+                    });
+            }
+        }
+
+        //cancel Btn 
+        $('#cancelBtn').on('click', function() {
+            console.log('Cancel button clicked');
+            $('#cancelModalBox').modal('show');
+        });
+        function cancelChanges() {
+            const searchParams = new URLSearchParams(window.location.search);
+            const queryParams = {
+                id: searchParams.get('id'),
+                status: searchParams.get('status')
+            };
+
+            window.location.href = `/category?${$.param(queryParams)}`
+        }
+
+
+        $(document).ready(function(){ 
+        $('a.image-popup1').magnificPopup({delegate: 'img' , type: 'image', gallery:{enabled:false},
+            callbacks: {
+                elementParse: function(item) {
+                item.src = null;
+                item.src = item.el.attr('src');
+                }
+            }
+        });
+    });
+    </script>

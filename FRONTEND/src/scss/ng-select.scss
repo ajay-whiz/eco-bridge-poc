@@ -1,0 +1,910 @@
+@import '../scss/variables';
+
+.ng-select.social-media-dd.ng-select-multiple {
+  .ng-select-container {
+    min-height: auto;
+    .ng-value-container {
+      .ng-value {
+        background-color: $gray-ccc;
+        .ng-value-icon.left {
+          border-right: 1px solid $white;
+        }
+      }
+    }
+  }
+  .ng-dropdown-panel {
+    .ng-dropdown-panel-items {
+      .ng-option.ng-option-selected {
+        background-color: transparent;
+        color: #333;
+      }
+    }
+  }
+}
+
+.ng-select.custom-green {
+  input {
+    height: auto !important;
+    cursor: pointer !important;
+  }
+
+  .ng-select-container {
+    border: 1px solid $primary;
+    box-sizing: border-box;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $primary !important;
+
+      .ng-placeholder, .ng-value-label {
+        color: $white !important;
+      }
+
+      .ng-arrow {
+        border-color: $white transparent transparent !important;
+        border-style: solid !important;
+        border-width: 5px 5px 2.5px !important;
+      }
+    }
+
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/down-green-arrow.svg) no-repeat right;
+      margin-right: 5px;
+
+      .ng-placeholder {
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+        cursor: pointer;
+        line-height: 24px;
+      }
+
+      .ng-input {
+        top: auto;
+      }
+    }
+
+    .ng-value-label {
+      font-family: Roboto;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      cursor: pointer;
+    }
+  }
+
+  .ng-arrow-wrapper {
+    cursor: pointer;
+    width: auto;
+    padding-right: 0;
+    padding-left: 5px;
+    display: none;
+
+    .ng-arrow {
+      position: unset;
+      display: flex;
+      height: auto;
+      width: auto;
+      margin-right: 5px;
+      margin-top: 3px;
+      border-color: $gray-ccc transparent transparent;
+      border-style: solid;
+      border-width: 5px 5px 2.5px;
+    }
+  }
+
+  .ng-dropdown-panel {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    border: 1px solid $gray-ccc;
+    padding-right: 5px;
+    padding-bottom: 5px;
+  }
+}
+
+.ng-select.custom-green.ng-select-opened {
+  .ng-value-container {
+    background-size: 11px auto;
+    background: url(/assets/img/up-green-arrow.svg) no-repeat right;
+    margin-right: 5px;
+  }
+
+  .ng-select-container:hover {
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/up-white-arrow.svg) no-repeat right;
+      margin-right: 5px;
+    }
+  }
+}
+
+.ng-select.custom-green.mb-action {
+  input {
+    height: auto !important;
+    cursor: pointer !important;
+  }
+
+  .ng-select-container {
+    border: 1px solid $primary;
+    box-sizing: border-box;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $primary !important;
+
+      .ng-placeholder, .ng-value-label {
+        color: $white !important;
+      }
+
+      .ng-arrow {
+        border-color: $white transparent transparent !important;
+        border-style: solid !important;
+        border-width: 5px 5px 2.5px !important;
+      }
+
+      .ng-value-container {
+        background: url(/assets/img/down-white-arrow.svg) no-repeat right;
+      }
+    }
+
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/down-green-arrow.svg) no-repeat right;
+      margin-right: 5px;
+
+      .ng-placeholder {
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 14px;
+        color: $primary;
+        cursor: pointer;
+        display: block;
+      }
+    }
+
+    .ng-value-label {
+      font-family: Roboto;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      color: $primary;
+      cursor: pointer;
+    }
+  }
+
+  .ng-arrow-wrapper {
+    cursor: pointer;
+    width: auto;
+    padding-right: 0;
+    display: none;
+
+    .ng-arrow {
+      position: unset;
+      display: flex;
+      height: auto;
+      width: auto;
+      margin-right: 5px;
+      margin-top: 3px;
+      border-color: $primary transparent transparent;
+      border-style: solid;
+      border-width: 5px 5px 2.5px;
+    }
+  }
+
+  .ng-dropdown-panel {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    border: 1px solid $gray-ccc;
+  }
+}
+
+.ng-select.custom-green.mb-action.ng-select-opened {
+  .ng-value-container {
+    background-size: 11px auto;
+    background: url(/assets/img/up-green-arrow.svg) no-repeat right;
+    margin-right: 5px;
+  }
+
+  .ng-select-container:hover {
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/up-white-arrow.svg) no-repeat right;
+      margin-right: 5px;
+    }
+  }
+}
+
+.ng-select.custom-grey {
+  input {
+    height: auto !important;
+    cursor: pointer !important;
+  }
+
+  .ng-select-container {
+    border: 1px solid $gray-ccc;
+    box-sizing: border-box;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $white !important;
+
+      .ng-placeholder, .ng-value-label {
+        color: #333333;
+      }
+
+      .ng-arrow {
+        border-color: $gray-ccc transparent transparent !important;
+        border-style: solid !important;
+        border-width: 5px 5px 2.5px !important;
+      }
+    }
+
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/down-arrow.svg) no-repeat right;
+      margin-right: 5px;
+
+      .ng-placeholder {
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+        cursor: pointer;
+        line-height: 24px;
+      }
+
+      .ng-input {
+        top: auto;
+        padding-right: 20px;
+      }
+
+      .ng-value {
+        .user-option {
+          display: flex;
+          align-items: center;
+          font-family: Roboto;
+          font-style: normal;
+          font-weight: 400;
+          font-size: 14px;
+          color: #333333;
+          cursor: pointer;
+
+          .user-img {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            border-radius: 99%;
+            border: 1px solid #ccc;
+          }
+        }
+      }
+    }
+
+    .ng-value-label {
+      font-family: Roboto;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      cursor: pointer;
+    }
+  }
+
+  .ng-arrow-wrapper {
+    cursor: pointer;
+    width: auto;
+    padding-right: 0;
+    padding-left: 5px;
+    display: none;
+
+    .ng-arrow {
+      position: unset;
+      display: flex;
+      height: auto;
+      width: auto;
+      margin-right: 5px;
+      margin-top: 3px;
+      border-color: $gray-ccc transparent transparent;
+      border-style: solid;
+      border-width: 5px 5px 2.5px;
+    }
+  }
+
+  .ng-dropdown-panel {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    border: 1px solid $gray-ccc;
+
+    .ng-option {
+      .user-option {
+        display: flex;
+        align-items: center;
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+        cursor: pointer;
+
+        .user-img {
+          width: 20px;
+          height: 20px;
+          margin-right: 5px;
+          border-radius: 99%;
+          border: 1px solid #ccc;
+        }
+      }
+    }
+  }
+}
+
+.ng-select.custom-grey.details {
+  input {
+    height: auto !important;
+    cursor: pointer !important;
+  }
+
+  .ng-select-container {
+    border: 1px solid $gray-ccc;
+    box-sizing: border-box;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $white !important;
+
+      .ng-placeholder, .ng-value-label {
+        color: #333333 !important;
+      }
+
+      .ng-arrow {
+        border-color: $gray-ccc transparent transparent !important;
+        border-style: solid !important;
+        border-width: 5px 5px 2.5px !important;
+      }
+    }
+
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/down-arrow.svg) no-repeat right;
+      margin-right: 5px;
+
+      .ng-placeholder {
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+        cursor: pointer;
+      }
+
+      .ng-input {
+        top: auto;
+      }
+
+      .ng-value {
+        .user-option {
+          display: flex;
+          align-items: center;
+          font-family: Roboto;
+          font-style: normal;
+          font-weight: 400;
+          font-size: 14px;
+          color: #333333;
+          cursor: pointer;
+
+          .user-img {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+            border-radius: 99%;
+            border: 1px solid #ccc;
+          }
+        }
+      }
+    }
+
+    .ng-value-label {
+      font-family: Roboto;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      color: #333333;
+      cursor: pointer;
+    }
+  }
+
+  .ng-arrow-wrapper {
+    cursor: pointer;
+    width: auto;
+    padding-right: 0;
+    padding-left: 5px;
+    display: none;
+
+    .ng-arrow {
+      position: unset;
+      display: flex;
+      height: auto;
+      width: auto;
+      margin-right: 5px;
+      margin-top: 3px;
+      border-color: $gray-ccc transparent transparent;
+      border-style: solid;
+      border-width: 5px 5px 2.5px;
+    }
+  }
+
+  .ng-dropdown-panel {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    border: 1px solid $gray-ccc;
+
+    .ng-option {
+      .user-option {
+        display: flex;
+        align-items: center;
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        color: #333333;
+        cursor: pointer;
+
+        .user-img {
+          width: 20px;
+          height: 20px;
+          margin-right: 5px;
+          border-radius: 99%;
+          border: 1px solid #ccc;
+        }
+      }
+    }
+  }
+}
+
+.ng-select.custom-grey{
+  .ng-value-container {
+    padding-left: 12px;
+  }
+  &.ng-select-opened {
+    .ng-dropdown-panel{
+      border-color: #3AA757; 
+    }
+    .ng-value-container {
+      background-size: 11px auto;
+      background: url(/assets/img/up-arrow.svg) no-repeat right;
+      margin-right: 5px;
+      padding-left: 12px;
+    }
+
+    .ng-value-container:hover {
+      background-size: 11px auto;
+      background: url(/assets/img/up-arrow.svg) no-repeat right;
+      margin-right: 5px;
+      padding-left: 12px;
+    }
+  }
+}
+
+.ng-select.mb-menu {
+  input {
+    height: auto !important;
+    cursor: pointer !important;
+  }
+
+  .ng-select-container {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    min-width: 15px !important;
+    left: 5px;
+    top: -4px;
+
+    .ng-value-container {
+      display: none;
+
+      .ng-value {
+        display: none;
+      }
+    }
+
+    .ng-value-label {
+      font-family: Roboto;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      color: $primary;
+      cursor: pointer;
+    }
+  }
+
+  .ng-arrow-wrapper, .ng-clear-wrapper {
+    display: none;
+  }
+
+  .ng-dropdown-panel {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    border: 1px solid $gray-ccc;
+    // z-index: 0;
+    left: -135px;
+    min-width: 150px;
+
+    .ng-dropdown-panel-items {
+      .ng-option {
+        padding: 8px 12px !important;
+
+        .ng-option-label {
+          padding: 4px 12px;
+          display: inline-block;
+          width: 100%;
+
+          &:hover {
+            background: #EFEFEF;
+          }
+        }
+      }
+
+      .ng-option.ng-option-marked {
+        // background-color: $white;
+        // color: #333;
+
+        .ng-option-label {
+          font-weight: normal !important;
+        }
+      }
+
+      .ng-option.ng-option-label {
+        background: #EFEFEF;
+      }
+    }
+  }
+}
+
+.social-share {
+  position: relative;
+
+  .ng-select.social-share-dd {
+    position: absolute;
+    top: 0;
+
+    input {
+      height: auto !important;
+      cursor: pointer !important;
+    }
+
+    .ng-select-container {
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      min-width: 60px !important;
+      box-shadow: none;
+
+      .ng-value-container {
+        display: none;
+
+        .ng-value {
+          display: none;
+        }
+      }
+
+      .ng-value-label {
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        color: $primary;
+        cursor: pointer;
+      }
+    }
+
+    .ng-arrow-wrapper, .ng-clear-wrapper {
+      display: none;
+    }
+
+    .ng-dropdown-panel {
+      font-family: Roboto;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 16px;
+      /*border: 1px solid $gray-ccc;*/
+      z-index: 0;
+      min-width: 180px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+      border-radius: 5px;
+
+      .ng-dropdown-panel-items {
+        padding: 12px 0;       
+        .ng-option {
+          padding: 8px 12px !important;
+
+          .share-option {
+            background-color: $white;
+            padding: 6px 15px;
+            color: $gray-666;
+            display: flex;
+            align-items: center;            
+            height: 40px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+
+            .share-option-icon {
+              height: 18px;
+              width: 18px;
+              background-position: center;
+              background-repeat: no-repeat;
+              background-size: contain;
+              display: inline-block;
+
+              &.twitter + span{
+                font-size: 15px;
+              }
+            }            
+            .facebook-f {
+              background-image: url("../assets/img/facebook-f.svg");
+            }
+            .linkedin-in {
+              background-image: url("../assets/img/linkedin-in.svg");
+            }
+            .twitter {
+              background-image: url("../assets/img/x-twitter.svg");
+            }
+            .copy-url {
+              background-image: url("../assets/img/link-solid.svg");
+            }
+            .email {
+              background-image: url("../assets/img/gallery_email.svg");
+            }
+            .telegram {
+              background-image: url("../assets/img/social-icons/telegram.svg");
+            }
+            .whats-app {
+              background-image: url("../assets/img/social-icons/whatsapp.svg");
+            }
+            .reddit {
+              background-image: url("../assets/img/social-icons/reddit.svg");
+            }
+            .instagram {
+              background-image: url("../assets/img/social-icons/instagram.svg");
+            }
+            .threads {
+              background-image: url("../assets/img/social-icons/threads.svg");
+            }
+            .pinterest {
+              background-image: url("../assets/img/social-icons/pinterest-p.svg");
+            }
+            .tumblr {
+              background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M309.8 480.3c-13.6 14.5-50 31.7-97.4 31.7-120.8 0-147-88.8-147-140.6v-144H17.9c-5.5 0-10-4.5-10-10v-68c0-7.2 4.5-13.6 11.3-16 62-21.8 81.5-76 84.3-117.1 .8-11 6.5-16.3 16.1-16.3h70.9c5.5 0 10 4.5 10 10v115.2h83c5.5 0 10 4.4 10 9.9v81.7c0 5.5-4.5 10-10 10h-83.4V360c0 34.2 23.7 53.6 68 35.8 4.8-1.9 9-3.2 12.7-2.2 3.5 .9 5.8 3.4 7.4 7.9l22 64.3c1.8 5 3.3 10.6-.4 14.5z'/%3E%3C/svg%3E");
+            }
+            .messenger {
+              background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256.6 8C116.5 8 8 110.3 8 248.6c0 72.3 29.7 134.8 78.1 177.9 8.4 7.5 6.6 11.9 8.1 58.2A19.9 19.9 0 0 0 122 502.3c52.9-23.3 53.6-25.1 62.6-22.7C337.9 521.8 504 423.7 504 248.6 504 110.3 396.6 8 256.6 8zm149.2 185.1l-73 115.6a37.4 37.4 0 0 1 -53.9 9.9l-58.1-43.5a15 15 0 0 0 -18 0l-78.4 59.4c-10.5 7.9-24.2-4.6-17.1-15.7l73-115.6a37.4 37.4 0 0 1 53.9-9.9l58.1 43.5a15 15 0 0 0 18 0l78.4-59.4c10.4-8 24.1 4.5 17.1 15.6z'/%3E%3C/svg%3E");
+            }
+            .bluesky {
+              background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z'/%3E%3C/svg%3E");
+            }
+          }
+
+          img {
+            width: 15px;
+            height: 15px;
+          }
+
+          span {
+            margin-left: 15px;
+            font-weight: 500;
+          }
+
+          &:hover{
+            background-color: transparent !important;
+          }
+        }
+
+        .share-option:hover {
+          background-color: $gray-ccc;
+          color: $white;
+          transition: all 0.15s ease-in;
+          @media (max-width:767px){
+            color: $gray-666;
+            background-color: transparent;
+          }
+          .facebook-f {
+            background-image: url("../assets/img/facebook-f.svg") !important;
+            filter: invert(1) brightness(100);
+          }
+          .linkedin-in {
+            background-image: url("../assets/img/linkedin-in.svg") !important;
+            filter: invert(1) brightness(100);
+          }
+          .twitter {
+            background-image: url("../assets/img/x-twitter.svg") !important;
+            filter: invert(1) brightness(100);
+          }
+          .copy-url {
+            background-image: url("../assets/img/link-solid.svg");
+            filter: invert(1) brightness(100);
+          }
+          .email {
+            background-image: url("../assets/img/gallery_email.svg");
+            filter: invert(1) brightness(100);
+          }
+          .telegram {
+            background-image: url("../assets/img/social-icons/telegram.svg");
+            filter: invert(1) brightness(100);
+          }
+          .whats-app {
+            background-image: url("../assets/img/social-icons/whatsapp.svg");
+            filter: invert(1) brightness(100);
+          }
+          .reddit {
+            background-image: url("../assets/img/social-icons/reddit.svg");
+            filter: invert(1) brightness(100);
+          }
+          .instagram {
+            background-image: url("../assets/img/social-icons/instagram.svg");
+            filter: invert(1) brightness(100);
+          }
+          .threads {
+            background-image: url("../assets/img/social-icons/threads.svg");
+            filter: invert(1) brightness(100);
+          }
+          .pinterest {
+            background-image: url("../assets/img/social-icons/pinterest-p.svg");
+            filter: invert(1) brightness(100);
+          }
+          .tumblr {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 512'%3E%3Cpath d='M309.8 480.3c-13.6 14.5-50 31.7-97.4 31.7-120.8 0-147-88.8-147-140.6v-144H17.9c-5.5 0-10-4.5-10-10v-68c0-7.2 4.5-13.6 11.3-16 62-21.8 81.5-76 84.3-117.1 .8-11 6.5-16.3 16.1-16.3h70.9c5.5 0 10 4.5 10 10v115.2h83c5.5 0 10 4.4 10 9.9v81.7c0 5.5-4.5 10-10 10h-83.4V360c0 34.2 23.7 53.6 68 35.8 4.8-1.9 9-3.2 12.7-2.2 3.5 .9 5.8 3.4 7.4 7.9l22 64.3c1.8 5 3.3 10.6-.4 14.5z'/%3E%3C/svg%3E");
+            filter: invert(1) brightness(100);
+          }
+          .messenger {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256.6 8C116.5 8 8 110.3 8 248.6c0 72.3 29.7 134.8 78.1 177.9 8.4 7.5 6.6 11.9 8.1 58.2A19.9 19.9 0 0 0 122 502.3c52.9-23.3 53.6-25.1 62.6-22.7C337.9 521.8 504 423.7 504 248.6 504 110.3 396.6 8 256.6 8zm149.2 185.1l-73 115.6a37.4 37.4 0 0 1 -53.9 9.9l-58.1-43.5a15 15 0 0 0 -18 0l-78.4 59.4c-10.5 7.9-24.2-4.6-17.1-15.7l73-115.6a37.4 37.4 0 0 1 53.9-9.9l58.1 43.5a15 15 0 0 0 18 0l78.4-59.4c10.4-8 24.1 4.5 17.1 15.6z'/%3E%3C/svg%3E");
+            filter: invert(1) brightness(100);
+          }
+          .bluesky {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M111.8 62.2C170.2 105.9 233 194.7 256 242.4c23-47.6 85.8-136.4 144.2-180.2c42.1-31.6 110.3-56 110.3 21.8c0 15.5-8.9 130.5-14.1 149.2C478.2 298 412 314.6 353.1 304.5c102.9 17.5 129.1 75.5 72.5 133.5c-107.4 110.2-154.3-27.6-166.3-62.9l0 0c-1.7-4.9-2.6-7.8-3.3-7.8s-1.6 3-3.3 7.8l0 0c-12 35.3-59 173.1-166.3 62.9c-56.5-58-30.4-116 72.5-133.5C100 314.6 33.8 298 15.7 233.1C10.4 214.4 1.5 99.4 1.5 83.9c0-77.8 68.2-53.4 110.3-21.8z'/%3E%3C/svg%3E");
+            filter: invert(1) brightness(100);
+          }
+        }
+      }
+    }
+  }
+}
+
+.ng-select.action-dd {
+  .ng-select-container {
+    min-width: 150px;
+    height: 30px;
+    min-height: 30px;
+  }
+}
+
+.ng-select.location {
+  .ng-select-container {
+    min-width: 150px;
+
+    @media (max-width:767px){
+      min-height: 35px !important;
+      min-width: 210px;
+      padding: 8px 0;
+      height: auto;
+    }
+  }
+}
+
+.ng-select.action-dd.show {
+  .ng-select-container {
+    min-width: 110px;
+    height: 30px;
+    min-height: 30px;
+    margin-bottom: 0;
+  }
+}
+
+.ng-select.action-dd.share {
+  .ng-select-container {
+    height: 25px;
+    min-height: 25px;
+    width: 50px;
+  }
+}
+
+.ng-select.action-dd.action {
+  .ng-select-container {
+    min-width: 100px;
+    margin-bottom: 3px;
+  }
+}
+
+.ng-select.find-pros {
+  .ng-select-container {
+    min-width: auto;
+  }
+
+  .ng-dropdown-panel {
+    min-width: auto;
+  }
+}
+
+.ng-select.find-pros.ratings {
+  .ng-select-container {
+    min-width: auto;
+  }
+
+  .ng-dropdown-panel {
+    min-width: auto;
+  }
+}
+
+.ng-select.find-pros.disable {
+  .ng-select-container {
+    background: $white !important;
+    color: $gray-999 !important;
+    pointer-events: none !important;
+    opacity: 0.6 !important;
+    border: 1px solid $gray-ccc !important;
+  }
+}
+
+.ng-select.action-dd.save {
+  .ng-select-container {
+    .ng-value-container {
+      .ng-placeholder {
+        color: $primary;
+
+        &:hover {
+          color: $primary;
+        }
+      }
+    }
+  }
+
+  .ng-dropdown-panel-items {
+    .ng-option {
+      .Create.new.mediabook {
+        font-weight: bold;
+      }
+    }
+
+    .ng-option-selected {
+      background: #EFEFEF;
+    }
+  }
+}
+
+.ng-select.action-dd.save.green {
+  .ng-dropdown-panel-items {
+    .ng-option:first-child {
+      color: $primary;
+    }
+
+    .ng-option-selected {
+      background: #EFEFEF;
+    }
+  }
+}
+
+.ng-select.border-none {
+  .ng-select-container {
+    border: none !important;
+  }
+}

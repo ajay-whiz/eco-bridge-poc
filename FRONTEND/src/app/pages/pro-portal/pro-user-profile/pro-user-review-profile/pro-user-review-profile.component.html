@@ -1,0 +1,512 @@
+<div
+  class="container-fluid pro-user-review-profile bg-white h-100"
+  detect-scroll
+  (onScroll)="scrollHandler($event)"
+  >
+  <!-- [bottomOffset]="500" temp comment -->
+  <div class="row border rounded h-100 pb-20">
+    <div class="col-12 h-100 review-summery-card-wrapper" [ngClass]="proUser?._id != currentUser?._id ? 'review-public-summery-card-wrapper' : ''">
+      <div class="row p-0 review-summary-row">
+        <div class="col-xl-10 col-12">
+          <div class="d-flex justify-content-between">
+            <div class="fw-semibold fs-px-20 text-333 pt-1">
+              Reviews
+              <!-- <span class="review-font-wight-wrapper"> ({{reviews?.length}} reviews) </span> -->
+            </div>          
+            <div class="text-end" style="position: relative; top:-1px;" *ngIf="isContentInit">
+              <div class="d-inline-block text-center">
+                <a
+                  href="javascript:void(0);"
+                  class="btn text-white rr-btn"
+                  [ngClass]="[
+                    business.is_published && proUser?._id === currentUser?._id
+                      ? 'btn-primary request-review-btn-wrapper'
+                      : 'bg--grey--gray disabled fs-px-14'
+                  ]"
+                  [routerLink]="['/pro/account/request-reviews']"
+                  [queryParams]="{ locId: locationId }"
+                >
+                  Request reviews
+                </a>
+              </div>
+
+              <div
+                class="publish2enable m-0 text-999 fs-px-12"
+                style="min-height: 18px"
+              >
+                <span
+                  *ngIf="
+                    proUser?._id === currentUser?._id &&
+                    !business.is_published
+                  "
+                  >Publish profile to enable.</span
+                >
+              </div>
+            </div>      
+        </div>
+        <div class="col-12">
+          <div class="d-flex flex-column flex-xl-row review-summer-box-wrapper">
+            <div class="p-0 mb-8 mb-md-3 fs-px-14 rating-summery-wrapper" [ngClass]="proUser?._id != currentUser?._id ? 'review-top-padding-wrapper1' : ''">
+              <div class="d-flex align-items-center pro-user-review-margin-wrapper mb-3">
+                <div class="keywords-heading-ratings">Ratings summary <span class="ratings-list-count">({{reviews?.length}} reviews)</span></div>
+              </div>
+              <div *ngIf="reviewPercentage && reviewPercentage.length">
+                <ng-container *ngFor="let item of reviewPercentage; let j = index">
+                  <div class="d-flex mb-2">
+                    <div class="review-stars text-666">{{ item.name }} star</div>
+                    <div class="progress-bar-outside">
+                      <div class="progress border">
+                        <div
+                          class="progress-bar bg-warning"
+                          role="progressbar"
+                          [style.width]="item.value + '%'"
+                          aria-valuenow="75"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        ></div>
+                      </div>
+                    </div>
+                    <div class="review-percentage text-666">
+                      {{ item.value | number: "1.0-0" }}%
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div class="rating-calculate ms-15" (click)="howRatingCalculateModel()">How ratings are calculated.</div>
+            </div>
+            <div
+              class="mb-3 mt-0 pe-0 personal-experience-wrapper"
+              *ngIf="keywordRatings && keywordRatings.length"
+            >
+            <div class="personal-experience-box-wrapper" [ngClass]="proUser?._id === currentUser?._id ? 'personal-experience-box-private-wrapper' : ''">
+              <div class="keywords-heading" [ngClass]="proUser?._id != currentUser?._id ? 'keywords-heading-public' : ''">Personal experiences</div>
+              <div class="row">
+                <ng-container *ngFor="let item of keywordRatings; let i = index">
+                  <div class="col-lg-6 col-12 d-flex align-items-center justify-content-between personal-experience-list">
+                    <div
+                      class="fs-px-14 text-666 text-start experience-wrapper"
+                      [ngClass]="{ 'ps-0': i % 2 != 0 }"
+                    >
+                      {{ item.name }}
+                    </div>
+                    <div
+                      class="fs-px-14 text-666 text-end experience-wrapper"
+                      [ngClass]="{ '': i % 2 == 0 }"
+                    >
+                      {{ item.value | number: "1.1-1" }}
+                      <span class="" [ngStyle]="{'color': (item.value>0) ? '#ffc200' : '#ccc'}" style=" line-height: 8px"
+                        ><i class="fas fa-star"></i></span
+                      >
+                    </div>
+                  </div>
+                </ng-container>
+                <!-- <span class="ratings-list-count">Total number of ratings: {{reviews?.length}}</span> -->
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabs-review">
+        <ul class="nav nav-pills mb-6" id="pills-tab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" [ngClass]="{'active': !isActive}" (click)="isActive = false" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Customer reviews</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" [ngClass]="{'active': isActive}" (click)="isActive = true" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Q & A</button>
+          </li>
+        </ul>
+        <div class="tab-content" id="pills-tabContent">
+          <div class="tab-pane fade" [ngClass]="{'show active': !isActive}" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+            <div class="row">
+              <div class="col-12 col-xl-10">
+              <div
+              class="
+                col-12
+                padding-top-wrapper
+                d-flex flex-column flex-lg-row
+                justify-content-lg-between
+                align-items-lg-end
+                text-color-a5a5a5
+                fs-px-14
+                pe-0
+              "
+            >
+              <div class="form-group pe-lg-4 mb-4 mb-lg-0 w-200 d-flex-mob">
+                <label for="formGroupSortBy" class="bold text-666">Sort by:</label>
+                <!-- <select
+                  style="height: 30px; padding: 0.175rem 0.5rem"
+                  class="form-control"
+                  id="formGroupSortBy"
+                  [(ngModel)]="reviewParam.s"
+                  (change)="listReviews()"
+                >
+                  <option [value]="stype.value" *ngFor="let stype of sortArr">
+                    {{ stype.name }}
+                  </option>
+                </select> -->
+                <ng-select class="custom-grey review-filters" placeholder="Actions" [closeOnSelect]="true" [(ngModel)]="reviewParam.s" (change)="listReviews()" [items]="sortArr" [clearable]="false" [searchable]="false" [searchable]="false" bindLabel="name" bindValue="value" ></ng-select>
+              </div>
+              <div class="form-group pe-lg-4 mb-4 mb-lg-0 w-200 d-flex-mob">
+                <label for="formGroupSortBy" class="bold text-666">Filter:</label>
+                <!-- <select
+                  style="height: 30px; padding: 0.175rem 0.5rem"
+                  class="form-control"
+                  id="formGroupSortBy"
+                  [(ngModel)]="reviewParam.rw"
+                  (change)="listReviews()"
+                >
+                  <option [value]="item.value" *ngFor="let item of reviewerArr">
+                    {{ item.name }}
+                  </option>
+                </select> -->
+                <ng-select class="custom-grey review-filters" placeholder="Actions" [closeOnSelect]="true" [(ngModel)]="reviewParam.rw" (change)="listReviews()" [items]="reviewerArr"  [clearable]="false" [searchable]="false" [searchable]="false" bindLabel="name" bindValue="value"></ng-select>
+              </div>
+              <div class="form-group pe-lg-4 mb-4 mb-lg-0 w-200 d-flex-mob">
+                <label for="formGroupSortBy" class="bold text-666">Ratings:</label>
+                <!-- <select
+                  style="height: 30px; padding: 0.175rem 0.5rem"
+                  class="form-control"
+                  id="formGroupSortBy"
+                  [(ngModel)]="reviewParam.r"
+                  (change)="listReviews()"
+                >
+                  <option [value]="rating.value" *ngFor="let rating of ratesArr">
+                    {{ rating.name }}
+                  </option>
+                </select> -->
+                <ng-select class="custom-grey review-filters" placeholder="Actions" [closeOnSelect]="true" [(ngModel)]="reviewParam.r" (change)="listReviews()" [items]="ratesArr"  [clearable]="false" [searchable]="false" [searchable]="false" bindLabel="name" bindValue="value"></ng-select>
+              </div>
+              <div class="form-group has-search position-relative mb-4 mb-lg-0 w-40 d-flex-mob">
+                <label for="formGroupSortBy" class="bold text-666">Search: </label>
+                <!-- <span class="fa fa-search form-control-reviews text-color-a5a5a5 font-size-20"></span> -->
+                <input
+                  style="position: relative; text-indent: 0rem; height: 30px; width: 100%;"
+                  type="text"
+                  class="form-control"
+                  placeholder="Search reviews"
+                  [(ngModel)]="searchInput"
+                  (ngModelChange)="searchOutput.next($event)"
+                />
+                <!-- <img class="search-icon" src="assets/img/search-mediabook.svg" /> -->
+                <div class="img-wrapper">
+                  <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g opacity="0.8">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14.8789 15.406L11.476 11.717C12.3888 10.5793 12.9414 9.0949 12.9414 7.47262C12.9414 3.90145 10.2619 1 6.97069 1C3.67645 1 1 3.90473 1 7.47262C1 11.0405 3.67948 13.9452 6.97069 13.9452C8.46717 13.9452 9.8365 13.3462 10.8859 12.3566L14.2888 16.0456C14.3696 16.1331 14.4783 16.1802 14.5839 16.1802C14.6894 16.1802 14.7981 16.1365 14.8789 16.0456C15.0404 15.8706 15.0404 15.581 14.8789 15.406ZM1.83551 7.47252C1.83551 4.40277 4.13929 1.90875 6.96794 1.90875C9.79947 1.90875 12.1002 4.40622 12.1002 7.47252C12.1002 10.5388 9.79947 13.0397 6.96794 13.0397C4.13929 13.0397 1.83551 10.5423 1.83551 7.47252Z" fill="white"/>
+                    <path d="M14.8789 15.406L15.2465 15.067L15.2464 15.0669L14.8789 15.406ZM11.476 11.717L11.086 11.4041L10.8167 11.7397L11.1084 12.056L11.476 11.717ZM10.8859 12.3566L11.2534 12.0176L10.9107 11.646L10.5429 11.9928L10.8859 12.3566ZM14.2888 16.0456L13.9213 16.3847L13.9216 16.385L14.2888 16.0456ZM14.8789 16.0456L14.5113 15.7066L14.5053 15.7134L14.8789 16.0456ZM15.2464 15.0669L11.8435 11.378L11.1084 12.056L14.5114 15.745L15.2464 15.0669ZM11.8659 12.0299C12.8497 10.8038 13.4414 9.20911 13.4414 7.47262H12.4414C12.4414 8.98069 11.9278 10.3548 11.086 11.4041L11.8659 12.0299ZM13.4414 7.47262C13.4414 3.6639 10.5751 0.5 6.97069 0.5V1.5C9.94869 1.5 12.4414 4.13899 12.4414 7.47262H13.4414ZM6.97069 0.5C3.36292 0.5 0.5 3.66752 0.5 7.47262H1.5C1.5 4.14193 3.98998 1.5 6.97069 1.5V0.5ZM0.5 7.47262C0.5 11.2779 3.3661 14.4452 6.97069 14.4452V13.4452C3.99285 13.4452 1.5 10.8031 1.5 7.47262H0.5ZM6.97069 14.4452C8.6049 14.4452 10.0944 13.7902 11.2289 12.7204L10.5429 11.9928C9.57857 12.9021 8.32944 13.4452 6.97069 13.4452V14.4452ZM10.5184 12.6956L13.9213 16.3847L14.6563 15.7066L11.2534 12.0176L10.5184 12.6956ZM13.9216 16.385C14.0918 16.5691 14.3313 16.6802 14.5839 16.6802V15.6802C14.6254 15.6802 14.6475 15.697 14.656 15.7063L13.9216 16.385ZM14.5839 16.6802C14.8277 16.6802 15.0739 16.5788 15.2526 16.3779L14.5053 15.7134C14.5223 15.6942 14.5511 15.6802 14.5839 15.6802V16.6802ZM15.2465 16.3846C15.5845 16.0181 15.5845 15.4335 15.2465 15.067L14.5114 15.7449C14.5049 15.7379 14.502 15.7318 14.5008 15.7288C14.4998 15.726 14.5 15.7252 14.5 15.7258C14.5 15.7264 14.4998 15.7256 14.5008 15.7228C14.502 15.7198 14.5049 15.7137 14.5114 15.7067L15.2465 16.3846ZM2.33551 7.47252C2.33551 4.64036 4.45246 2.40875 6.96794 2.40875V1.40875C3.82611 1.40875 1.33551 4.16517 1.33551 7.47252H2.33551ZM6.96794 2.40875C9.48591 2.40875 11.6002 4.64339 11.6002 7.47252H12.6002C12.6002 4.16904 10.113 1.40875 6.96794 1.40875V2.40875ZM11.6002 7.47252C11.6002 10.3021 9.48552 12.5397 6.96794 12.5397V13.5397C10.1134 13.5397 12.6002 10.7756 12.6002 7.47252H11.6002ZM6.96794 12.5397C4.45285 12.5397 2.33551 10.3051 2.33551 7.47252H1.33551C1.33551 10.7794 3.82572 13.5397 6.96794 13.5397V12.5397Z" fill="white"/>
+                    </g>
+                    </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+            <ng-container *ngFor="let review of reviews; let i = index">
+              <!-- <div class="col pt-4 mt-2 d-flex border-top text-color-a5a5a5"></div> -->
+      
+              <div class="col-12 col-lg-9 col-lg-10 d-flex flex-column text-color-a5a5a5 user-content-wrapper">
+                <div class="user-content d-flex align-items-start">
+                  <div class="d-flex align-items-center">
+                    <div class="user-icon">
+                      <img
+                        [src]="
+                          review && review?.user?.picture_url
+                            ? review?.user?.picture_url
+                            : '/assets/img/user-icon.svg'
+                        "
+                      />
+                    </div>
+                    <div class="ps-3 d-flex flex-column">
+                      <div class="user-name-details d-flex align-items-center">
+                        <a
+                          class="fs-px-14 text-secondary"
+                          [routerLink]="
+                            (proUserRoles.indexOf(review?.user?.role) > -1
+                              ? '/pro'
+                              : '') +
+                            '/user/' +
+                            review?.user?.username
+                          "
+                          >{{ review?.user?.first_name + " " + review?.user?.last_name?.charAt(0)?.toUpperCase() + "."}}
+                          </a
+                        >
+                        <div
+                          *ngIf="review?.user?.city && review?.user?.state"
+                          class="fs-px-14 text-999 ps-3 ms-1 location"
+                        >
+                          {{ review?.user?.city + ", " + review?.user?.state?.substr(0, 2).toUpperCase()+'.' }}
+                        </div>
+                      </div>
+                      <div class="user-content-details pt-1 d-flex">
+                        <div class="fs-px-14 text-666">
+                         <!--Verified Customer &nbsp; | &nbsp;-->
+                          <span *ngIf="review?.created">
+                            {{ review?.created | date: "MMMM d, y" }}</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="user-rating-and-comment d-flex align-items-center">
+                  <div class="user-rating-details">
+                    <app-rating
+                      [rate]="review.ratings"
+                      [readonly]="true"
+                    ></app-rating>
+                  </div>
+                  <div
+                  style="font-weight: 500;line-height: 12px;"
+                    class="title-of-comment px-2 text-666 fs-px-14"
+                  >
+                    {{ review?.title }}
+                  </div>
+                  <a *ngIf="review?.user?._id === currentUser?._id" [routerLink]="[review._id]" class="fs-px-14 ms-auto">Edit</a>
+                  <!-- <div class="form-group pe-4 mb-0" style="width: 20%">
+                    <label for="formGroupSortBy" class="bold">View :</label>
+                    <select
+                      style="height: 30px; width: 60px; padding: 0.175rem 0.5rem"
+                      class="form-control"
+                      id="formGroupSortBy"
+                      [(ngModel)]="reviewParam.rw"
+                      (change)="listReviews()"
+                    >
+                      <option [value]="item.value" *ngFor="let item of revieweArr">
+                        {{ item.name }}
+                      </option>
+                    </select>
+                  </div> -->
+      
+                  <!-- <div
+                  *ngIf="proUser?._id === currentUser?._id && review?.commit === 1"
+                    class="px-2 text-666 text-end fs-px-14 w-100"
+                    style="display: contents"
+                    >
+                    Will return?
+                    <div>
+                      &nbsp;
+                      <input
+                        type="radio"
+                        checked="{{ review.commit === 1 ? 'checked' : '' }}"
+                        readonly="true"
+                      />
+                    </div> -->
+                    <!-- <div *ngIf="proUser?._id === currentUser?._id"> No
+                      <input type="radio" name="commit[]" checked="{{review.commit == 2? 'checked': ''}}" readonly="true" />
+                    </div>
+                    <div *ngIf="proUser?._id === currentUser?._id"> May be
+                      <input type="radio" name="commit[]" checked="{{review.commit == 3? 'checked': ''}}" readonly="true" />
+                    </div> -->
+                  <!-- </div> -->
+                </div>
+                <div class="d-flex justify-content-between">
+                  <div
+                  style="line-height: 23px"
+                  class="user-comment text-justify line-break fs-px-14 text-666"
+                  >{{ review?.details }}</div>
+              </div>
+                <div class="user-comment-button pt-3">
+                    <!-- <div>
+                      <hr>
+                      currentUser.role {{ currentUser.role  }}
+                      <hr>
+                      user.role {{ user.role }}
+                      <hr>
+                    </div> -->
+                    <a
+                    [ngClass]="{'disable': !review.addComment}"
+                    class="comment-buttons comment"
+                    (click)="checkComment(review,i); review.showCommentSection = !review.showCommentSection; flagArr[i]"
+                  >
+                    Comment <span>| {{ review?.comments.length }}</span>
+                  </a>
+                  <!-- <a
+                    *ngIf="review?.comments?.length > 2"
+                    (click)="checkComment(review,i); review.showComment = !review.showComment;"
+                    href="javascript:void(0);"
+                    class="ps-7 comment-buttons"
+                    >{{review.showComment ? 'Show less' : 'Show all'}} 
+                  </a> -->
+                  <!-- <a
+                  [ngClass]="{'disable': !review.addComment}"
+                  (click)="checkComment(review,i); review.showCommentSection = !review.showCommentSection; flagArr[i]"
+                  href="javascript:void(0);"
+                  class="ps-7 comment-buttons"
+                  >Add comment</a
+                >  -->
+                <a class="ps-7 fs-px-14 like" (click)="likeReview(review, review?.like_by?.indexOf(currentUser?._id) === -1, $event)"
+                >{{review?.like_by?.indexOf(currentUser?._id) === -1 ? 'Likes' : 'Unlike'}} <span>| {{review?.total_like}}</span></a
+              > 
+              <a
+              *ngIf="userRoles.includes(currentUser?.role) && currentUser?._id !== review.user._id"
+              (click)="flagReview(review?._id, !(review?.reviewFlagBy?.indexOf(currentUser?._id) === -1))"
+              href="javascript:void(0);"
+              class="ps-7 fs-px-14 comment-buttons ms-auto"
+              >
+              {{ review?.reviewFlagBy?.indexOf(currentUser?._id) === -1 ? 'Flag' : 'UnFlag'}}</a
+            >
+                <!-- <a
+                *ngIf="proUserRoles.includes(currentUser?.role) ? currentUser._id == user._id : currentUser?._id !== review.user._id"
+                (click)="flagReview(review?._id)"
+                href="javascript:void(0);"
+                class="ps-7 comment-buttons"
+                >Flag review</a
+              >  -->
+                  <!-- <a
+                    (click)="flagReview(review?._id)"
+                    *ngIf="currentUser?.username !== user?.username"
+                    href="javascript:void(0);"
+                    class="ps-7 comment-buttons"
+                    >Flag review</a
+                  > -->
+                </div>
+              </div>
+            
+              <!-- review?.showCommentSection &&  -->
+              <ng-container *ngIf="true">
+                <!-- <ng-container *ngIf="currentUser?.username !== user?.username">    -->
+                <div [ngClass]="{'col-12 col-lg-10 col-lg-10 ps-7 pt-10 user-comment-wrapper': (review?.comments.length > 0 || flagCommentArr[i] && review?.showCommentSection) }" class="">
+                  <ng-container *ngIf="flagCommentArr[i] && review?.showCommentSection">
+                    <form
+                    #commentForm="ngForm"
+                    (ngSubmit)="
+                      review.submitted = true;
+                      commentForm.form.valid && onCommentSubmit(review,reviews.indexOf(review))
+                    "
+                    class="comment-form"
+                    >
+                    <!-- <div class="row" [ngClass]="{'disabled-comment':currentUser?.role !== 'user_basic'}"> -->
+                    <div class="row">
+                    <!-- <div class="row" *ngIf="flagArr[i]"> -->
+                      <div class="col-md-12 col-sm-12">
+                        <!-- <div class="d-flex justify-content-between p-1 mb-1">
+                          <span class="fw-bold">Comment {{ review?.comments.length }}</span>
+                        </div> -->
+                        <div class="d-flex justify-content-between">
+                          <div
+                            class="text-danger"
+                            *ngIf="
+                              review.submitted && (comment.invalid || comment.pristine)
+                            "
+                          >
+                            <span *ngIf="comment.hasError('required')"
+                              >Please enter the comment.</span
+                            >
+                          </div>
+                        </div>
+                        <div class="form-group mb-3">
+                          <textarea
+                            class="form-control comment-textbox fs-px-14"
+                            id="comments"
+                            name="comment"
+                            [(ngModel)]="review.comment"
+                            [value] = "editCommentText"
+                            placeholder="Enter comment here"
+                            rows="5"
+                            #comment="ngModel"
+                            required
+                            [ngClass]="{
+                              'is-invalid':
+                                review.submitted && comment.hasError('required')
+                            }"
+                          ></textarea>
+                        </div>
+                      </div>
+                      <div class="col-md-8 col-sm-6 mt-3">
+                          <div class="fs-px-12 mb-1">
+                            Posting publicly as
+                            <a
+                              [routerLink]="
+                                (proUserRoles.indexOf(user?.role) > -1 ? '/pro' : '') +
+                                '/user/' +
+                                user?.username
+                              "
+                              >
+                              <!-- {{ currentUser | json }} -->
+                              {{  currentUser?.role !== 'user_basic' ? business?.name?.name : 
+                              (currentUser?.first_name + " " + currentUser?.last_name?.charAt(0)?.toUpperCase() + ".") }}
+                              </a
+                            >
+                          </div>
+                        </div>
+                      <div class="col-md-4 col-sm-6 d-flex justify-content-end mt-3 comment-btns-row">
+                        <button type="button" (click)="closeCommentBox(reviews.indexOf(review))" class="btn btn-outline-primary me-3">
+                          Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary ms-0">
+                          Submit
+                        </button>
+                      </div>
+                    </div>
+                    </form>
+                  </ng-container>
+                <div
+                  *ngFor="let comment of review?.comments; let j = index"
+                  class="comments"
+                >
+                  <div class="d-flex justify-content-between">
+                    <a
+                      class="fw-500 text-primary fs-px-14 pe-1"
+                      [routerLink]="
+                        (proUserRoles.indexOf(comment?.user?.role) > -1
+                          ? '/pro'
+                          : '') +
+                        '/user/' +
+                        comment?.user?.username
+                      "
+                      >
+                      <!-- {{ comment?.user?.name }}  -->
+                      {{  comment?.user?.role !== 'user_basic' ? comment?.user?.business_name : (comment?.user?.first_name + " " + comment?.user?.last_name?.charAt(0)?.toUpperCase() + ".") }}
+                      <span class="ms-2 px-2 text-666 fw-normal fs-px-14 border-left-side">
+                      {{ comment.created | date: "MMMM d, y" }}</span></a
+                    >
+                    <span
+                      (click)="editComment(review?._id, comment._id, j , review)"
+                      class="text-primary fs-px-14 cursor-pointer ps-2"
+                      *ngIf="comment?.user?._id === currentUser?._id"
+                      >Edit</span
+                    >
+                  </div>
+                  <p class="text-666 line-break pt-2 fs-px-14 mb-0">{{ comment?.comment }}</p>
+                  <span
+                      (click)="flagComment(review?._id, comment._id, !(comment?.commentFlagBy?.indexOf(currentUser?._id) === -1))"
+                      class="text-primary fs-px-14 cursor-pointer mt-3 d-inline-block"
+                      *ngIf="commentedUserIds[i]?.includes(currentUser?._id) ? currentUser?._id !== review.comments[j].user._id : !proUserRoles.includes(currentUser?.role) || (user?._id == currentUser?._id)"
+                      >{{comment?.commentFlagBy?.indexOf(currentUser?._id) === -1 ? 'Flag' : 'UnFlag'}}</span
+                    >
+                  <!-- <div *ngIf="comment.length">
+                    <span class="text-666">See less </span>
+                  </div> -->
+                  <hr class="" *ngIf="j !== review?.comments.length - 1" />
+                </div>
+              </div>
+              </ng-container>
+              <hr class="" *ngIf="i !== reviews?.length - 1" />
+            </ng-container>
+            <!-- not review -->
+            <ng-container *ngIf="reviews && !reviews.length">
+              <div class="no-data-available py-10 mt-0">
+                <div class="row w-100">
+                  <div class="col-xl-9 col-12">
+                    <h3 class="mb-4">{{ reviewParam.r !== -1 || reviewParam.f !== undefined || reviewParam.rw != '1' ? 'No matches found.' : 'No reviews have been posted.' }} </h3>
+                    <div *ngIf="proUser?._id === currentUser?._id">
+                      <!-- <h6 *ngIf="reviewParam.r === -1 && reviewParam.f == undefined && reviewParam.rw == '1'">
+                        Use the Request Reviews button to contact prior customers.
+                      </h6> -->
+                    </div>
+                  </div>
+                </div>                
+              </div>
+            </ng-container>
+          </div>
+          <div>
+          </div>
+          <div class="tab-pane fade" id="pills-profile" [ngClass]="{'show active': isActive}" role="tabpanel" aria-labelledby="pills-profile-tab">
+            <app-question-answer></app-question-answer>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

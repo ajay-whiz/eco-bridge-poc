@@ -1,0 +1,151 @@
+<div class="alert-popup">
+  <div class="popup-header mt-2">
+    <h4 class="popup-title fs-px-18">Services table: enter data</h4>
+  </div>
+  <div class="popup-body text-start">
+    <div class="pro-user-services-wrapper">
+      <div class="services-table-content-wrapper">
+        <div class="checkbox title-row-service-wrapper">
+          <input type="checkbox" [(ngModel)]="showTitle" id="showTitle" class="form-check-input checkbox__input">
+          <label for="showTitle" class=" checkbox__label service-table-header-label">
+            <span class="checkbox__button checkbox__button-wrapper"></span>
+            <span class="title-opt-wrapper"> Show Title row</span>
+          </label>
+        </div>
+        <div class="service-table">
+          <div class="service-table-wrapper">
+            <div class="service-table-content" [ngClass]="columnsToDisplay.length <= 2 ? 'service-table-row-add' : ''">
+              <form [formGroup]="serviceForm">
+                <table mat-table [dataSource]="dataSource" *ngIf="dataSource.data.length">
+                  <ng-container [matColumnDef]="column" *ngFor="let column of columnsToRemoveDisplay; let k = index">
+                    <th mat-header-cell *matHeaderCellDef class="th-column-wrapper">
+                      <button type="button" class="remove-column-wrapper" *ngIf="columnsToDisplay.length > 2 && k>1"
+                        (click)="removeColumn(k)">
+                        Remove </button>
+                    </th>
+                  </ng-container>
+                  <ng-container [matColumnDef]="column" *ngFor="let column of columnsToDisplay; let k = index;">
+                    <th mat-header-cell *matHeaderCellDef [ngClass]="{'duplicate-title-box': checkDuplicateValidation(k)|| checkMaxLengthVal(k)}" (keyup)="isMaxLength = checkMaxLengthVal(k) ">
+                      <ng-container formArrayName="titles">
+                        <ng-container [formGroupName]="k">
+                            <input class="service-table-row-input table-title-padding-wrapper" formControlName="value"
+                            type="text" placeholder="Column title" 
+                            (keyup)="checkValidation($event)"
+                            >
+                        </ng-container>
+                      </ng-container>
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" [ngClass]="{
+                      'is-invalid': k == 0 && value['controls'][i]['controls'].value.errors && value['controls'][i]['controls'].value.errors.maxlength || 
+                      k == 1 && value['controls'][i]['controls'].value1.errors && value['controls'][i]['controls'].value1.errors.maxlength || 
+                      k == 2 && value['controls'][i]['controls'].value2.errors && value['controls'][i]['controls'].value2.errors.maxlength || 
+                      k == 3 && value['controls'][i]['controls'].value3.errors && value['controls'][i]['controls'].value3.errors.maxlength ||
+                      k == 4 && value['controls'][i]['controls'].value4.errors && value['controls'][i]['controls'].value4.errors.maxlength ||
+                      k == 5 && value['controls'][i]['controls'].value5.errors && value['controls'][i]['controls'].value5.errors.maxlength ||
+                      k == 6 && value['controls'][i]['controls'].value6.errors && value['controls'][i]['controls'].value6.errors.maxlength ||
+                      k == 7 && value['controls'][i]['controls'].value7.errors && value['controls'][i]['controls'].value7.errors.maxlength ||
+                      k == 8 && value['controls'][i]['controls'].value8.errors && value['controls'][i]['controls'].value8.errors.maxlength ||
+                      k == 9 && value['controls'][i]['controls'].value9.errors && value['controls'][i]['controls'].value9.errors.maxlength
+                    }">
+                      <ng-container formArrayName="values">
+                        <ng-container [formGroupName]="i" *ngIf="k == 0">
+                          <input formControlName="value" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0 && k == 0 ? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value.errors && value['controls'][i]['controls'].value.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 1">
+                          <input formControlName="value1" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0 && k == 1 ? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value1.errors && value['controls'][i]['controls'].value1.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 2">
+                          <input formControlName="value2" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value2.errors && value['controls'][i]['controls'].value2.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 3">
+                          <input formControlName="value3" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value3.errors && value['controls'][i]['controls'].value3.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 4">
+                          <input formControlName="value4" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value4.errors && value['controls'][i]['controls'].value4.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 5">
+                          <input formControlName="value5" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value5.errors && value['controls'][i]['controls'].value5.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 6">
+                          <input formControlName="value6" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value6.errors && value['controls'][i]['controls'].value6.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 7">
+                          <input formControlName="value7" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value7.errors && value['controls'][i]['controls'].value7.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 8">
+                          <input formControlName="value8" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value8.errors && value['controls'][i]['controls'].value8.errors.maxlength
+                            }">
+                        </ng-container>
+                        <ng-container [formGroupName]="i" *ngIf="k == 9">
+                          <input formControlName="value9" class="service-table-row-input table-border-wrapper" type="text"
+                            placeholder="{{ i == 0 ? '40 chars' : '...' }}" [ngClass]="{
+                              'is-invalid': value['controls'][i]['controls'].value9.errors && value['controls'][i]['controls'].value9.errors.maxlength
+                            }">
+                        </ng-container>
+                      </ng-container>
+                    </td>
+                  </ng-container>
+                  <tr mat-header-row class="header-remove-row" *matHeaderRowDef="columnsToRemoveDisplay"></tr>
+                  <tr mat-header-row class="table-title-row" [ngClass]="showTitle ? 'show' : 'hide'" *matHeaderRowDef="columnsToDisplay"></tr>
+                  <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+                </table>
+              </form>
+            </div>
+          </div>
+    
+          <div class="label-text-error red--dark">
+            <span *ngIf="checkDuplicateValidationGetter && !isTitleMaxLength && !value.invalid">Error: Duplicate column title</span>
+            <span *ngIf="isTitleMaxLength || value.invalid || (checkDuplicateValidationGetter && value.invalid) ">Error: 40 char limit for fields</span>
+            <ng-container *ngIf="(checkDuplicateValidationGetter && isTitleMaxLength) || (checkDuplicateValidationGetter && value.invalid)">
+              <span> & duplicate column title</span>
+            </ng-container>
+          </div>
+          <div class="add-table-row mt-3 ps-1">
+            <button type="button" class="btn text-primary" (click)="addRow()">
+              Add row
+            </button>
+            <button type="button" class="btn text-primary ms-4" (click)="addColumn()">
+              Add column
+            </button>
+          </div>
+          <span class="colum-opt-wrapper mt-1 d-inline-block">Add up to 10 rows and 10 columns</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="popup-footer text-end pb-10 mb-1">
+    <button type="button" class="btn btn-outline-primary" (click)="closeEvent()">
+      Cancel
+    </button>
+    <button type="button" [disabled]="serviceForm.invalid || isMaxLength || checkDuplicateValidationGetter" class="btn btn-primary" (click)="nextEvent()">
+      Done
+    </button>
+  </div>
+</div>
+

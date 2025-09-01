@@ -1,0 +1,527 @@
+<div class="edit-profile-page row mT10 mb-4 mb-md-2">
+	<div class="col-md-8 col-lg-8 col-xl-9 col-sm-12 order-md-2 pB0 pL10">
+		<div class="section border rounded" *ngIf="showMyInfoView">
+			<h1 class="mb-0 heading-title">Account Information</h1>
+			<div class="form-wrapper-box">
+				<form [formGroup]="profileInfoForm" autocomplete="off">
+					<div class="col-lg-9 col-12">
+						<div class="form_title">
+							<h3>My Account Info</h3>
+						</div>
+						<div class="row">
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<!-- [class.actie]="trackFormChanges.first_name" Example -->
+									<input type="text" readonly [class.active]="trackFormChanges.username" (keydown)="resetMyInfoViewBtnName()"
+										value="{{f['username'].value ? f['username'].value : ''}}" />
+									<label class="comman-input-placeholder">Username</label>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<input type="text" readonly [class.active]="trackFormChanges.username" (keydown)="resetMyInfoViewBtnName()"
+										value="{{f['email'].value ? f['email'].value : ''}}" />
+									<label class="comman-input-placeholder">Email</label>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<hr />
+							</div>
+							<div class="col-12 form_title">
+								<h3>My Profile Info</h3>
+							</div>
+							<div class="col-12 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Publicly displayed</p>
+								  </div>   
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.first_name" formControlName="first_name" (keydown)="resetMyInfoViewBtnName()"
+										[ngClass]="{'red-border':submitted && f['first_name'].errors}" />
+									<label class="comman-input-placeholder">First name <span>(required)</span></label>
+									<span class="error-message" *ngIf="submitted && f['first_name'].errors?.['required']">Please enter first name.</span>
+									<span class="error-message" *ngIf="submitted && f['first_name'].errors?.['restrictedWord']">{{ f['first_name'].value }} is a reserved name.</span>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Only first initial displayed</p>
+								  </div>   
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.last_name" formControlName="last_name" (keydown)="resetMyInfoViewBtnName()"
+										[ngClass]="{'red-border':submitted && f['last_name'].errors}" />
+									<label class="comman-input-placeholder">Last name <span>(required)</span></label>
+									<span class="error-message" *ngIf="submitted && f['last_name'].errors?.['required']">Please enter last name.</span>
+									<span class="error-message" *ngIf="submitted && f['last_name'].errors?.['restrictedWord']">{{ f['last_name'].value }} is a reserved name.</span>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<label class="gender-title">Gender</label>
+								<div class="gender-input"
+									[ngClass]="{'gender-red-border':submitted && f['gender'].errors && f['gender'].errors['required']}">
+									<div class="checkbox rememberDiv" tabindex="1">
+										<input type="radio" class="checkbox__input" id="male" name="gender" value=1 (change)="resetMyInfoViewBtnName()"
+											formControlName="gender">
+										<label for="male" class="checkbox__label text">
+											<span class="checkbox__button"></span>Male
+										</label>
+									</div>
+									<div class="checkbox rememberDiv" tabindex="2">
+										<input type="radio" class="checkbox__input" id="female" name="gender" value=2 (change)="resetMyInfoViewBtnName()"
+											formControlName="gender">
+										<label for="female" class="checkbox__label text">
+											<span class="checkbox__button"></span>Female
+										</label>
+									</div>
+									<div class="checkbox rememberDiv" tabindex="3">
+										<input type="radio" class="checkbox__input" id="other" name="gender" value=3 (change)="resetMyInfoViewBtnName()"
+											formControlName="gender">
+										<label for="other" class="checkbox__label text">
+											<span class="checkbox__button"></span>Other
+										</label>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Private</p>
+								  </div>
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.birth_date" formControlName="birth_date"
+										id="birth_date" (keydown)="resetMyInfoViewBtnName()"
+										[ngClass]="{'red-border':submitted && (f['birth_date']?.errors?.['required'] || f['birth_date']?.errors?.['dateValidatorWithDMY'])}"
+										placeholder="DD MM YYYY" matInput mask="00 00 0000" [dropSpecialCharacters]="false" [validation]="true"
+										*ngIf="f?.['isDateEdit']?.value" />
+									<label class="comman-input-placeholder">Birthdate <span>(required)</span></label>
+									<div class="form-control fs-px-14" (focus)="toggleDateView(f?.['isDateEdit']?.value)"
+										contenteditable="true" *ngIf="!f?.['isDateEdit']?.value" [class.text-999]="!f['birth_date']?.value"
+										[class.red-border]="submitted && (f['birth_date'].dirty && (f['birth_date']?.errors?.['required'] || f['birth_date']?.errors?.['dateValidatorWithDMY']))"
+										[class.red-border]="submitted && (f['birth_date'].touched && (f['birth_date']?.errors?.['required'] || f['birth_date']?.errors?.['dateValidatorWithDMY']))"
+										[attr.placeholder]="newPlaceHolder">
+										{{getConvertedDate(f['birth_date']?.value)}}
+									</div>
+									<span class="error-message" *ngIf="submitted && f['birth_date'].errors?.['required']">Please enter birthdate.</span>
+									<span class="error-message" *ngIf="submitted && f['birth_date'].errors?.['dateValidatorWithDMY']">Please enter a valid birthdate.</span>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.country" formControlName="country" readonly (keydown)="resetMyInfoViewBtnName()" />
+									<label class="comman-input-placeholder">Country</label>
+									<span class="error-message" *ngIf="submitted && f['country'].errors && f['country'].errors['required']">Please
+										select country.</span>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.zip" formControlName="zip" id="zipCode" (keydown)="resetMyInfoViewBtnName()"
+										[ngClass]="{'red-border': submitted && f['zip'].errors && [ f['zip'].errors['required'] || f['zip'].errors['pattern']]}"
+										(keyup)="getZipCode($any($event).target.value)" />
+									<label class="comman-input-placeholder">Zip code <span>(required)</span></label>
+									<span class="error-message" *ngIf="submitted && f['zip'].errors && f['zip'].errors['required']">Helps find Pros nearby</span>
+									<span class="error-message" *ngIf="f['zip'].value && isZipAvailable">Please enter valid zip-code.</span>
+									<p class="helper-text">We use this to recommend Pros near your location.</p>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Auto-populated</p>
+								  </div>
+								<div class="comman-input">
+									<input type="text" readonly formControlName="city" [class.active]="trackFormChanges.city" (keydown)="resetMyInfoViewBtnName()"
+										class="input-field disabled-input custom-input-wrapper" name="city"
+										[ngClass]="{'red-border':submitted && f['city'].errors && [ f['city'].errors['required'] || f['city'].errors['pattern']]}" />
+									<label class="comman-input-placeholder">City</label>
+									<span class="error-message" *ngIf="submitted && f['city'].errors &&
+									[f['city'].errors['required'] || f['city'].errors['pattern']]">Please enter city.</span>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Auto-populated</p>
+								  </div>
+								<div class="comman-input">
+									<input type="text" readonly formControlName="state" [class.active]="trackFormChanges.state" (keydown)="resetMyInfoViewBtnName()"
+										class="input-field disabled-input custom-input-wrapper" name="state"
+										[ngClass]="{'red-border':submitted && f['state'].errors && [ f['state'].errors['required'] || f['city'].errors['pattern']]}" />
+									<label class="comman-input-placeholder">State</label>
+									<span class="error-message" *ngIf="submitted && f['city'].errors &&
+									[f['state'].errors['required'] || f['state'].errors['pattern']]">Please enter state.</span>
+								</div>
+							</div>
+							<!-- <select class="input-field input custom-input-wrapper" formControlName="state" name="state"
+										[ngClass]="{'red-border':submitted && f['state'].errors && f['state'].errors['required']}">
+										<option value="">Select state</option>
+										<option *ngFor="let state of statesArr" [value]="state.name">{{state.name}}</option>
+									</select> -->
+							<!--
+									<ng-select formControlName="state"
+										class="ng-select-container-wrapper disabled-input text-secondary fs-px-14 basic-registration-state-dropdown custom-input-wrapper"
+										[items]="statesArr"
+										[ngClass]="{
+											'red-border': submitted && f['state'].errors && f['state'].errors['required']
+										}"
+										[closeOnSelect]="true"
+										[searchable]="false"
+										bindLabel="name"
+										placeholder="Choose state"
+										(change)="setState($event)"
+									> </ng-select>
+									<div class="text-danger text-align-wrapper" *ngIf="submitted && f['state'].errors && f['state'].errors['required']">
+										Please select state.
+									</div>
+									-->
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.address" formControlName="address" (keydown)="resetMyInfoViewBtnName()"
+										placeholder="Address line 1" />
+									<label class="comman-input-placeholder">Street address <span>(required)</span></label>
+									<span class="error-message" *ngIf="submitted && f['address']?.errors?.['required']">Please enter street address.</span>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.address2" formControlName="address2" (keydown)="resetMyInfoViewBtnName()"
+										placeholder="Address line 2" />
+									<label class="comman-input-placeholder">Unit, Apt#, etc. <span>(optional)</span></label>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="comman-input">
+									<input type="text" [class.active]="true" readonly value="{{countryWithCode}}" (keydown)="resetMyInfoViewBtnName()"/>
+									<label class="comman-input-placeholder">Country code </label>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="comman-input">
+									<input type="text" [class.active]="trackFormChanges.mobile" formControlName="mobile" (keydown)="resetMyInfoViewBtnName()"
+										placeholder="(000) 000 0000" mask="(000) 000 0000" matInput />
+									<label class="comman-input-placeholder">Mobile# <span>(optional)</span></label>
+								</div>
+							</div>
+							<!--
+							<div class="c-col-12">
+								<div class="checkbox remember-checkbox-wrapper" tabindex="3">
+									<input type="checkbox" id="loc_share" formControlName="loc_share" class="form-check-input checkbox__input">
+									<label for="loc_share" class="location-opt-checkbox-label-wrapper checkbox__label">
+										<span class="checkbox__button checkbox__button-wrapper"></span> <span class="location-opt-wrapper"> Opt in for location sharing and get better search results in your local area. </span>
+									</label>
+								</div>
+							</div>
+							-->
+						</div>
+					</div>
+					<div class="col-12 px-0 text-end">
+						<button type="button" class="btn btn-outline-primary"  [routerLink]="'/user/'+currentUser?.username" [disabled]="showMyInfoViewSave">
+							Cancel
+						</button>
+						<!-- <button type="submit" class="btn btn-primary" [disabled]="isZipAvailable" >Next</button> -->
+						<button type="button" class="btn btn-primary"
+							(click)="nextEvent()">Next</button>
+					</div>
+				</form>
+			</div>
+		</div>
+		<div class="section border rounded" *ngIf="ShowProfile">
+			<h1 class="mb-0 heading-title">Public Profile</h1>
+			<form [formGroup]="profileInfoForm" (ngSubmit)="onSubmit()" autocomplete="off">
+				<div class="form-wrapper-box">
+					<div class="col-lg-9 col-12">
+						<div class="row">
+							<div class="col-12 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Publicly displayed</p>
+								  </div>
+								<div class="comman-input">									
+									<!-- <textarea #aboutMe id="aboutMe" formControlName="about_me" rows="6" cols="50" maxlength="2000"
+										name="about_me" [class.active]="trackFormChanges.about_me"
+										[class.red-border]="submitted2 && f['about_me'].errors && [ f['about_me'].errors['required'] || f['about_me'].errors['pattern']]"></textarea> -->
+										<quill-editor
+										(keyup)="resetShowProfileBtnName()"
+										(onContentChanged)="textChanged($event)"
+										class="quill-editor desc-textarea" id="aboutMe" [ngClass]="{'focus': isFocussed }"
+										placeholder="This is what visitors to your profile will see. What are your interests? What aspects of wellness are you most interested in?"
+										formControlName="about_me" [class.active]="trackFormChanges.about_me" (focusout)="addRemoveFocus(false)"
+										(focusin)="addRemoveFocus(true)" [modules]="quillConfig"></quill-editor>
+
+									<label class="comman-input-placeholder">Introduction <span>(required)</span></label>
+									<span class="aboutCharacters"><span>{{ 2000 - textLength }}
+										remaining</span></span>
+									<span class="error-message"
+										*ngIf="submitted2 && f['about_me'].errors?.['required']">This is a required field</span>
+									<span class="error-message"
+										*ngIf="submitted2 && f['about_me'].errors?.['cannotContainSpace'] && !f['about_me'].errors['required']">Please
+										enter valid content.</span>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Publicly displayed</p>
+								  </div>
+								<div class="comman-input">
+									<input type="text" (keyup)="textChanged1($event)" [class.active]="trackFormChanges.occupation" formControlName="occupation" (keydown)="resetShowProfileBtnName()"
+										[ngClass]="{'red-border': submitted2 && f['occupation'].errors}" />
+									<label class="comman-input-placeholder">Occupation <span>(required)</span></label>
+									<span class="error-message" *ngIf="submitted2 && f['occupation'].errors?.['required']">Please enter occupation.</span>
+								</div>
+							</div>
+							<div class="col-md-6 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Publicly displayed</p>
+								  </div>
+								<div class="comman-select">
+									<!-- <select class="input-field input custom-input-wrapper text-truncate" formControlName="education" name="education">
+										<option class="text-truncate" *ngFor="let education of educationList" [value]="education.name">{{education.name}}</option>
+									</select> -->
+									<ng-select formControlName="education" [class.active]="trackFormChanges.education"
+										(change)="resetShowProfileBtnName()"
+										(close)="educationSelect()"
+										class="ng-select-container-wrapper text-secondary fs-px-14 basic-registration-state-dropdown custom-input-wrapper"
+										[items]="educationList" [closeOnSelect]="true" [searchable]="false" bindLabel="name"
+										placeholder="Choose education"> </ng-select>
+									<label class="comman-input-placeholder">
+										<span>Education <span>(required)</span></span>
+									</label>
+									<span class="error-message" *ngIf="submitted2 && f['education'].errors?.['required']">Please select education.</span>
+								</div>
+							</div>
+							<div class="col-md-12 form-group">
+								<div class="d-flex justify-content-end">
+									<p class="info-text fs-px-12 text-999 mb-1">Publicly displayed</p>
+								  </div>
+								<div class="comman-input">
+									<input #interestHobbies [class.active]="trackFormChanges.hobbies" id="interestHobbies" type="text"
+									(keydown)="resetShowProfileBtnName()"
+									(keyup)="textChanged2($event)"
+										maxlength="500" formControlName="hobbies" placeholder="Helps community members find you">
+									<label class="comman-input-placeholder">Hobbies <span>(required, comma separated)</span></label>
+									<span class="interestCharacters"><span>{{ 500 - interestHobbies.value.length }} remaining</span></span>
+									<span class="error-message" *ngIf="submitted2 && f['hobbies'].errors?.['required']">Please enter hobbies.</span>
+ 
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<label class="content-label mb-4">How tech savvy are you? <span
+										class="edit-profile-comma-seperated-wrappper fs-px-12 text-999">Private</span></label>
+								<div class="input">
+									<div class="checkbox rememberDiv">
+										<label class="custom-checkbox p-0"
+											*ngFor="let techKnowledgeAndComfortData of techKnowledgeAndComfortList"
+											(click)="selectTechKnowledgeAndComfortOptions(techKnowledgeAndComfortData.value)"
+											for="{{techKnowledgeAndComfortData.value}}">
+											<input type="radio" class="checkbox__input " formControlName="tech_knowledge"
+												(change)="resetShowProfileBtnName()"
+												[ngClass]="{ active: selectedTechKnowledgeId == techKnowledgeAndComfortData.value }"
+												id="{{techKnowledgeAndComfortData.value}}" value="{{techKnowledgeAndComfortData.value}}" />
+											<label class="checkbox__label" for="{{techKnowledgeAndComfortData.value}}">
+												<span class="checkbox__button"></span>{{ techKnowledgeAndComfortData.name }}
+											</label>
+										</label>
+									</div>
+								</div>
+							</div>
+							<!-- <div class="col-12 form-group">
+								<label class="content-label mb-4"> Select categories of interest <span
+										class="edit-profile-comma-seperated-wrappper"></span></label>
+								<div class="input">
+									<div class="checkbox rememberDiv columnTwo">
+										<label class="custom-checkbox p-0" *ngFor="let stayAtHomeData of stayAtHomeList"
+											(click)="selectAtHomeOptions(stayAtHomeData.name)" for="{{stayAtHomeData.name}}">
+											<input type="checkbox" class="checkbox__input" formControlName="stay_home"
+												(change)="resetShowProfileBtnName()"
+												[ngClass]="{ active: selectedAtHomeOption == stayAtHomeData.name }" id="{{stayAtHomeData.name}}"
+												value="{{stayAtHomeData.name}}" />
+											<label class="checkbox__label" for="{{stayAtHomeData.name}}">
+												<span class="checkbox__button"></span>{{ stayAtHomeData.name }}
+											</label>
+										</label>
+									</div>
+								</div>
+							</div> -->
+
+
+							<div class="col-12 form-group">
+								<label class="content-label mb-4"> Select categories of interest <span
+										class="edit-profile-comma-seperated-wrappper"></span></label>
+								<div class="input">
+									<div class="checkbox rememberDiv columnTwo">
+										<label class="custom-checkbox p-0" *ngFor="let stayAtHomeData of stayAtHomeList">
+											<input type="checkbox" class="checkbox__input"
+												[checked]="(profileInfoForm.get('stay_home').value || []).includes(stayAtHomeData.name)"
+												(change)="selectAtHomeOptions(stayAtHomeData.name)" />
+											<label class="checkbox__label" for="{{stayAtHomeData.name}}">
+												<span class="checkbox__button"></span>{{ stayAtHomeData.name }}
+											</label>
+										</label>
+									</div>
+								</div>
+							</div>
+
+
+						</div>
+					</div>
+					<div class="col-12 form-group text-end">
+						<button type="button" class="btn btn-outline-primary" [disabled]="profileInfoForm?.value['btnName'] != 'Save'" [routerLink]="'/user/'+currentUser?.username">
+							Cancel
+						</button>
+						<button type="button" class="btn btn-outline-primary" [disabled]="profileInfoForm?.value['btnName'] != 'Save'"  (click)="preEvent()">
+							Previous
+						</button>
+						<button type="submit" class="btn btn-primary" [disabled]="isZipAvailable || profileInfoForm?.value['btnName'] != 'Save'">{{profileInfoForm?.value['btnName']}}</button>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="section border rounded" *ngIf="ShowPassword">
+			<h1 class="mb-0 heading-title">Change Password</h1>
+			<form [formGroup]="changePasswordForm" (ngSubmit)="onChangePasswordSubmit()" autocomplete="off">
+				<div class="form-wrapper-box">
+					<div class="col-xl-5 col-md-6 col-12">
+						<div class="row">
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<div class="password-container">
+										<input 
+											[class.active]="trackFormChanges.oldPassword"
+											[ngClass]="{'red-border':changePasswordSubmitted && f1['oldPassword'].errors && f1['oldPassword'].errors?.['required']}"											
+											formControlName="oldPassword" 
+											placeholder="Old Password"
+											[type]="passwordOldFieldType"
+                      						[(ngModel)]="passwordOld" 
+										>										
+										<label class="comman-input-placeholder">Old Password <span>(required)</span></label>
+										<span class="error-message"
+											*ngIf="changePasswordSubmitted && f1?.['oldPassword']?.errors && f1?.['oldPassword']?.errors?.['required']">Enter a
+											old password.
+										</span>
+										<button type="button" (click)="togglePasswordOldVisibility()">
+											<i [ngClass]="passwordOldFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+										</button>
+									</div>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<div class="password-container">
+										<input 
+											[class.active]="trackFormChanges.newPassword"
+											[ngClass]="{'red-border':changePasswordSubmitted && f1?.['newPassword']?.errors && (f1?.['newPassword']?.errors?.['required'] || f1?.['newPassword']?.errors?.['pattern'])}"											
+											formControlName="newPassword" 
+											placeholder="New Password"
+											[type]="passwordNewFieldType"
+                      						[(ngModel)]="passwordNew"
+										>
+										<label class="comman-input-placeholder">New Password <span>(required)</span></label>
+										<span class="error-message"
+											*ngIf="changePasswordSubmitted && f1?.['newPassword']?.dirty && f1?.['newPassword']?.errors && f1?.['newPassword']?.errors?.['required']">Enter
+											a new password.</span>
+										<span class="error-message"
+											*ngIf="f1?.['newPassword']?.dirty && f1?.['newPassword']?.errors && f1?.['newPassword']?.errors?.['pattern']">Entered new
+											password must be valid as per guidelines.</span>
+										<span class="error-message"
+											*ngIf="f1?.['newPassword']?.dirty && f1?.['newPassword']?.errors && f1?.['newPassword']?.errors?.['mustNotMatch']">Your new
+											password cannot be the same as your old password.
+										</span>
+										<button type="button" (click)="togglePasswordNewVisibility()">
+											<i [ngClass]="passwordNewFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+										</button>
+									</div>
+								</div>
+								<div class="tooltips-container px-3">
+									<div class="tooltips-head">Password Guidelines</div>
+									<div class="tooltips-text">Select a password with six or more characters. Include at
+										least one
+										uppercase and one lowercase character, one integer and one special character.
+									</div>
+								</div>
+							</div>
+							<div class="col-12 form-group">
+								<div class="comman-input">
+									<div class="password-container">
+										<input 
+											[class.active]="trackFormChanges.confirmPassword"
+											[ngClass]="{'red-border':changePasswordSubmitted && f1?.['confirmPassword']?.errors && [f1?.['confirmPassword']?.errors?.['required'] || f1?.['confirmPassword']?.errors?.['mustMatch']]}"											
+											formControlName="confirmPassword" 
+											placeholder="Confirm Password"
+											[type]="passwordConfirmFieldType"
+                      						[(ngModel)]="passwordConfirm"
+										>
+										<label class="comman-input-placeholder">New Password <span>(required)</span></label>
+										<span class="error-message"
+											*ngIf="changePasswordSubmitted && f1?.['confirmPassword']?.errors && f1?.['confirmPassword']?.errors?.['required']">Enter
+											a confirm password.</span>
+										<span class="error-message"
+											*ngIf="changePasswordSubmitted && f1?.['confirmPassword']?.errors && f1?.['confirmPassword']?.errors?.['mustMatch']">Passwords
+											must match.
+										</span>
+										<button type="button" (click)="togglePasswordConfirmVisibility()">
+											<i [ngClass]="passwordConfirmFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl-7 col-md-6 col-12 form-group text-end mt-4">
+						<button type="button" class="btn btn-outline-primary" [disabled]="showPasswordSave" [routerLink]="'/user/'+currentUser?.username">
+							Cancel
+						</button>
+						<button type="submit" class="btn btn-primary ms-2" [disabled]="showPasswordSave || (changePasswordSubmitted && changePasswordForm?.invalid)" *ngIf="!isZipAvailable">{{passwordFormSaveButtonText}}</button>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="section border rounded" *ngIf="showConversation">
+			<h1 class="mb-0 heading-title">Conversations</h1>
+			<app-conversation-settings></app-conversation-settings>
+		</div>
+		<div class="section border rounded h-100" *ngIf="ShowMessagingSettings">
+			<h1 class="mb-0 heading-title">Messaging</h1>
+			<form [formGroup]="messageSettingsForm" (ngSubmit)="submit()">
+				<div class="form-wrapper-box">
+					<div class="col-lg-8 col-12">
+						<div class="row">
+							<div class="col-12 form_title">
+								<h3>Privacy</h3>
+							</div>
+							<div class="col-12 form-group">
+								<label class="privacy-checkbox">
+									<input type="checkbox" formControlName="isMessageValidationEnabled" data-property="restrictChat" (change)="resetMessagingSettingsBtnName()"
+										checked="">
+									<span>Only allow chat messages from users I follow</span>
+								</label>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 text-end">
+						<button type="submit" class="btn btn-primary" [disabled]="messageSettingsForm.pristine || showMessagingSettingsSave || messageSettingsForm?.value?.['btnName'] != 'Save'">{{messageSettingsForm?.value?.['btnName']}}</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+	<div class="col-md-4 col-lg-4 col-xl-3 col-sm-12 order-md-1 pB0 pe-md-0">
+		<div class="section border rounded mt-3 mb-3 mt-md-0 h-100">
+			<h2 class="side-nav-title">Edit settings</h2>
+			<div class="side-nav">
+				<ul>
+					<li (click)="broadcaster.showMyInfoView(true);goToTab('/edit-profile')">
+						<a [attr.class]="showMyInfoView && 'active'" href="javascript:void(0);">Account Information</a>
+					</li>
+					<li (click)="broadcaster.showMyProfile(true); goToTab('/profile-info'); ">
+						<a [attr.class]="ShowProfile && 'active'" href="javascript:void(0);">Public Profile</a>
+					</li>
+					<li (click)="broadcaster.showPassword(true);goToTab('/security')">
+						<a [attr.class]="ShowPassword && 'active'" href="javascript:void(0);">Change Password</a>
+					</li>
+					<li (click)="broadcaster.showMyConversation(true);goToTab('/settings')">
+						<a [attr.class]="showConversation && 'active'" href="javascript:void(0);">Conversations</a>
+					</li>
+					<li (click)="broadcaster.showMessagingSettings(true); doGetMessagingSettings();goToTab('/messaging')">
+						<a [attr.class]="ShowMessagingSettings && 'active'" href="javascript:void(0);">Messaging
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>

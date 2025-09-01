@@ -1,0 +1,345 @@
+<% layout('layouts/list1') %>
+    <script>
+
+
+        $(document).ready(function () {
+            const items = Array.from(document.querySelectorAll('.custom-tooltip label'));
+            items.forEach(item =>{  
+                if(checkEllipsis(item)) {
+                    item.classList.remove("tooltip-none")
+                }
+                else {
+                    item.classList.add("tooltip-none")
+                }     
+            })
+
+            function checkEllipsis(el){ 
+            const styles = getComputedStyle(el);
+            const widthEl = parseFloat(styles.width);
+            const ctx = document.createElement('canvas').getContext('2d');
+            ctx.font = `${styles.fontSize} ${styles.fontFamily}`;
+            const text = ctx.measureText(el.innerText);
+
+            let extra = 0;
+            return text.width > (widthEl - extra);
+            }
+            
+            window.addEventListener("resize", (event) => {
+
+            items.forEach(item =>{
+                if(checkEllipsis(item)) {
+                    item.classList.remove("tooltip-none")
+                }
+                else {
+                    item.classList.add("tooltip-none")
+                }     
+            })
+            });
+
+            $('#EventTable').DataTable({
+                pagingType: 'simple_numbers',
+            });
+
+            $('[data-bs-toggle="tooltip"]').click(function(){
+                if ($('.custom-tooltip')[0].scrollWidth >  $('.custom-tooptip').innerWidth()) {
+                    $(this).closest('.custom-tooltip').addClass('show');
+                }
+            })
+
+            $('[data-bs-dismiss="tooltip"]').click(function(){
+                $(this).closest('.custom-tooltip').removeClass('show');
+            })
+        });
+        $(document).mouseup(function (e){
+            var container = $('.custom-tooltip');
+            $.each(container, function(key, value) {	
+                if (!$(value).is(e.target) && $(value).has(e.target).length === 0) 
+                { 
+                    $(value).removeClass('show'); 
+                }
+            });
+        });
+    </script>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title  text-uppercase">Messaging support</h4>
+            <ol class="breadcrumb">
+                <li><a href="/">ePam Home</a></li>
+                <li class="active">Support requests</li>
+            </ol>
+        </div>
+    </div>
+    <div class="row mT30">
+        <div class="col-sm-12 ">
+            <div id="scroll-div2">
+                <table id="EventTable" class="table table-striped table-bordered dataTable" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">Sr. </th>
+                            <th class="text-left">Complaint date/time</th>
+                            <th class="text-left">Recipient (Business)</th>
+                            <th class="text-left">Recipient (individual)</th>
+                            <th class="text-left">Event-type</th>
+                            <th class="text-left">Status</th>
+                            <th class="text-left">Sender (Business)</th>
+                            <th class="text-left">Sender (individual)</th>
+                            <th class="text-left">Complaint Text</th>
+                            <th style="width: 270px;" class="text-left">Message</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% for(var i=0; i < data.length; i++) {%>
+                            <tr>
+                                <td style="width: 50px;">
+                                    <%= i + 1 %>
+                                </td>
+                                <td class="text-left">
+                                    <%= `${new Date(data[i]?.createdAt).toLocaleString("en-US", { timeZone: "America/Los_Angeles",year: "numeric",month: "short",day: "numeric"})}` %>  <br>   
+                                    <%= `${new Date(data[i]?.createdAt).toLocaleString("en-US", { timeZone: "America/Los_Angeles",hour: "numeric", timeZoneName:"short"})}` %>     
+                                </td>
+                                <td class="text-left">
+                                    <%= data[i]?.receiverBusinessName %>
+                                </td>
+                                <td class="text-left">
+                                    <%= data[i]?.receiverName %> 
+                                </td>
+                                <td class="text-left">
+                                    <%= data[i]?.issueType?.charAt(0).toUpperCase() + data[i]?.issueType?.slice(1) %>
+                                </td>
+                                <td class="text-left">
+                                    <%= ['block','unblock'].includes(data[i]?.issueType) ? "" : data[i]?.status == 1 ? "Flagged" : "Unflagged"  %>
+                                </td>
+                                <td class="text-left">
+                                    <%= data[i]?.senderBusinessName %>
+                                </td>
+                                <td class="text-left">
+                                    <%= data[i]?.senderName %>
+                                </td>
+                                <td class="text-left">   
+                                    <div id="complain-text-<%=i%>" class="custom-tooltip">
+                                        <label style="text-overflow: ellipsis;display: -webkit-box;overflow: hidden;
+                                            -webkit-line-clamp: 2;-webkit-box-orient: vertical;" data-toggle='tooltip'>
+                                            <%= data[i]?.complainText %>
+                                        </label>
+                                        <div class="custom-tooltip-container">
+                                            <button class="close-button" data-dismiss="tooltip" style="display: none;">
+                                                <i class="ti-close"></i>
+                                            </button>
+                                            <div class="ms-tooltip-container">
+                                                <span><%= data[i]?.complainText %></span>
+                                            </div>
+                                        </div>
+                                    </div> 
+                                </td>
+                                <td class="text-left" style="word-wrap: break-word">
+                                    <div class="custom-tooltip">
+                                        <label style="text-overflow: ellipsis;display: -webkit-box;overflow: hidden;
+                                            -webkit-line-clamp: 2;-webkit-box-orient: vertical;" id="#exampleModalCenter<%= i %>" data-toggle='tooltip'>
+                                             <%if( data[i]?.message?.includes("<a href")){ %>Mediabook: <a href="<%=`${process.env.ANGULAR_URL}${data[i]?.message?.replace('<a href="','">').split('">')[1]}` %>"><%= data[i]?.message?.replace("<p>","</p>").split("</p>")[1] %></a> 
+                                             <% } else if( data[i]?.message?.includes("<img src")){ %><img
+                                                     src=<%=data[i]?.message?.replace('">', 'img src="')
+                                                 ?.split('img src="')[1] %> style="width: 100px; height: 100px;" /><% } else { %>
+                                                     <%= data[i]?.message %>
+                                                         <% } %>
+                                        </label>
+                                        <div class="custom-tooltip-container">
+                                            <button class="close-button" data-dismiss="tooltip" style="display: none;">
+                                                <i class="ti-close"></i>
+                                            </button>
+                                            <div class="ms-tooltip-container">
+                                                <span> 
+                                                    <%if( data[i]?.message?.includes("<a href")){ %>Mediabook: <a href="<%=`${process.env.ANGULAR_URL}${data[i]?.message?.replace('<a href="','">').split('">')[1]}` %>"><%= data[i]?.message?.replace("<p>","</p>").split("</p>")[1] %></a> 
+                                                    <% } else if( data[i]?.message?.includes("<img src")){ %><img
+                                                            src=<%=data[i]?.message?.replace('">', 'img src="')
+                                                        ?.split('img src="')[1] %> style="width: 100%; height: 100%;" /><% } else { %>
+                                                            <%= data[i]?.message %>
+                                                            <% } %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                        
+                            </tr>
+                        <% } %>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<style>
+    .d-flex {
+        display: flex;
+    }
+
+    .justify-content-end {
+        justify-content: end;
+    }
+
+    #EventTable_wrapper > .row{
+        display: flex;
+    } 
+
+     #EventTable_wrapper > .row .col-sm-6:first-child{
+        width: 250px;
+    }
+    /* #EventTable_wrapper > .row .col-sm-6:first-child{
+        order: 2;
+    } */
+    #EventTable_wrapper > .row .col-sm-6 .dataTables_filter{
+        float: none;
+    }
+    #EventTable_wrapper > .row .col-sm-6 .dataTables_filter input{
+        width: 300px;
+    }
+    /* #EventTable_wrapper > .row .col-sm-6 .dataTables_length{
+        float: right;
+        margin-right: 0;
+    } */
+
+    /* #EventTable_wrapper tr td {
+        word-break: break-all;
+    } */
+
+    .alert-popup{
+
+    }
+
+    .modal-title{
+        padding: 13px 0;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 28px;
+        color: #3aa757;
+        margin-bottom: 0;
+        width: 100%;
+        display: block;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .modal .modal-dialog .modal-content .modal-header{
+        border-bottom: 2px solid #3aa757;
+        padding: 0;
+    }
+
+    .modal .modal-dialog .modal-content{
+        padding: 0;
+        border: 0;
+        border-radius: 7px;
+    }
+
+    .modal .modal-dialog .modal-content .modal-body{
+        padding: 30px;
+        text-align: left;
+    }
+
+    .modal .modal-dialog .modal-content .modal-footer{
+        padding: 0 30px 30px;
+        text-align: center;
+        border: 0;
+    }
+
+    .modal-body p{
+        font-size: 15px;
+        color: #666;
+        line-height: 26px;
+        margin-bottom: 0;
+        white-space: normal;
+        word-break: break-word;
+    }
+    
+    .btn{
+        min-width: 100px;
+        padding: 6px 12px;
+        font-size: 16px;
+        border-radius: 4px;
+    }
+
+    .btn-primary,.btn-primary:hover{
+        color: #fff;
+        background-color: #3aa757 !important;
+        border-color: #3aa757 !important;
+    }
+
+    .custom-tooltip{
+        position: relative;
+    }
+
+    .custom-tooltip .close-button{
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        background: transparent;
+        border: 0;
+        padding: 0;
+    }
+
+    .custom-tooltip .custom-tooltip-container{
+        position: absolute;
+        background: #fff;
+        display: none;
+        padding: 35px 15px 25px;
+        border: 2px solid #898989;
+        max-width: 570px;
+        min-width: 570px;
+        right: 0;
+        z-index: 1;
+        margin-top: 15px;
+    }
+
+    .show.custom-tooltip .custom-tooltip-container{
+        display: block;
+    }
+
+    .custom-tooltip label::before{
+        position: absolute;
+        content: '';
+        top: -10px;
+        bottom: -20px;
+        left: 0;
+        margin-left: 20px;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid #898989;
+        display: none;
+    } 
+    
+    .show.custom-tooltip label::before{
+        display: block;
+    }
+    .custom-tooltip label.tooltip-none::before{
+        content: normal;
+    }
+    
+    /* width */
+    .ms-tooltip-container::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    /* Track */
+    .ms-tooltip-container::-webkit-scrollbar-track {
+        background: #F3F3F3; 
+    }
+    
+    /* Handle */
+    .ms-tooltip-container::-webkit-scrollbar-thumb {
+        background: #D9D9D9; 
+    }
+
+    /* Handle on hover */
+    .ms-tooltip-container::-webkit-scrollbar-thumb:hover {
+        background: #D9D9D9; 
+    }
+
+    .custom-tooltip .ms-tooltip-container{
+        max-height: 120px;
+        overflow-y: auto;
+        padding-right: 14px;
+    }
+
+    .tooltip-none + .custom-tooltip-container {
+        display: none !important;
+    }
+
+</style>

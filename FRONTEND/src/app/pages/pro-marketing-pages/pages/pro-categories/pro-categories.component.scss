@@ -1,0 +1,16 @@
+.pro-categories {
+  width: 100%;
+  background: white;
+}
+
+@media screen and (max-width:768px) {
+  .pro-categories {
+    margin-top: 3rem !important;
+  }
+}
+
+@media screen and (max-width:767px) {
+  .pro-categories {
+    margin-top: 0 !important;
+  }
+}

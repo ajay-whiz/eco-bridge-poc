@@ -1,0 +1,16 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">
+      Confirm Pause Registration
+    </h4>
+  </div>
+  <div class="popup-body text-start">
+    <p>
+      The 'Save & Exit' button will save your data and log you out. To resume, please login from the Pro portal and select <span class="fw-bold">Continue Registration</span>.
+    </p>
+  </div>
+  <div class="popup-footer text-end">
+    <button type="button" class="btn btn-outline-primary" (click)="closeModal(false)">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="closeModal(true)">Confirm</button>
+  </div>
+</div>

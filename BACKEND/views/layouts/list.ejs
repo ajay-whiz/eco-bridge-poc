@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="shortcut icon" type="image/x-icon" href="<%= admin_url %>favicon.ico">
+    <title><%= process.env.SITE_TITLE %> - Eyes Wide Open</title>
+    <!--Morris Chart CSS -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+    <link href="<%= admin_url %>plugins/bootstrap-table/css/bootstrap-table.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>plugins/bootstrap-tagsinput/css/bootstrap-tagsinput.css" rel="stylesheet" />
+    <link href="<%= admin_url %>plugins/switchery/css/switchery.min.css" rel="stylesheet" />
+    <link href="<%= admin_url %>plugins/multiselect/css/multi-select.css"  rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="<%= admin_url %>plugins/bootstrap-touchspin/css/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+
+    <link href="<%= admin_url %>stylesheets/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/core.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/components.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/icons.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/pages.css" rel="stylesheet" type="text/css" />
+    <link href="<%= admin_url %>stylesheets/style.css" rel="stylesheet" type="text/css"/>
+    <link href="<%= admin_url %>stylesheets/dev.css" rel="stylesheet" type="text/css"/>
+    <link href="<%= admin_url %>stylesheets/responsive.css" rel="stylesheet" type="text/css" />
+    <link href="/plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet">
+    <link rel="stylesheet" href="<%= admin_url %>plugins/magnific-popup/css/magnific-popup.css"/>
+    <link href="<%= admin_url %>stylesheets/bootstrap-multiselect.css" rel="stylesheet" type="text/css" />
+
+    <script src="<%= admin_url %>javascripts/jquery.min.js"></script>
+    <!-- HTML5 Shiv and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.javascripts/1.3.0/respond.min.js"></script>
+        <![endif]-->
+    <script src="<%= admin_url %>javascripts/modernizr.min.js"></script>
+</head>
+
+<body class="widescreen fixed-left-void">
+    <!-- Begin page -->
+    <div id="wrapper" class="enlarged forced">
+        <!-- Top Bar Start -->
+        <div class="topbar">
+            <!-- LOGO -->
+            <div class="topbar-left">
+                <div class="text-center">
+                    
+                    <a href="/" class="logo">
+                        <i class="icon-c-logo">
+                        <img src="/images/logo.svg" height="30" /> 
+                    </i>
+                        <span>
+                            <img src="/images/logo.svg" title="<%= site_title %>" height="40">
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Button mobile view to collapse sidebar menu -->
+            <div class="navbar navbar-default" role="navigation">
+                <div class="container">
+                    <div>
+                        <div class="pull-left">
+                            <button class="button-menu-mobile open-left waves-effect waves-light">
+                                <i class="md md-menu"></i>
+                            </button>
+                            <span class="clearfix"></span>
+                        </div>
+                        <!-- <form role="search" class="navbar-left app-search pull-left hidden-xs">
+                            <input type="text" placeholder="Search..." class="form-control">
+                            <a href=""><i class="fa fa-search"></i></a>
+                        </form> -->
+                        <% include ../elements/popup_list.ejs %>
+                    </div>                    
+                    <!--/.nav-collapse -->
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+        <!-- Navigation Bar -->
+        <% include ../elements/navigation.ejs %>
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="content-page">
+            <!-- Start content -->
+            <div class="content mt-80">
+                <div class="container">
+                    <% if (error_flash){ %>
+                        <div class="alert alert-danger alert-dismissable">
+                            <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                            <%= error_flash%>
+                        </div>
+                    <% } if (success_flash){ %>
+                        <div class="alert alert-success alert-dismissable">
+                            <button aria-hidden="true" data-dismiss="alert" class="close" type="button">×</button>
+                            <%= success_flash %>
+                        </div>
+                    <% } %>
+                    <%- body -%>
+                </div>
+                <!-- container -->
+            </div>
+            <!-- content -->
+            <div class="edit_user"></div>
+        </div>
+        <footer class="footer text-right">
+            Warning: This system is only for access by EWO authorized operations team members.
+        </footer>
+        <div id="loaderImg" style="display: none;"> 
+            <% include ../elements/loader.ejs %>
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Right content here -->
+        <!-- ============================================================== -->
+    </div>
+    <div id="myModal" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Notes</h4>
+                    </div>
+                    <div class="modal-body slimscrollleft contentArea">
+                        <h4 class="authorName"> <span> Author Name</span> • 5:15pm • 5/3/2019</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+                        <h4 class="authorName"> <span> Author Name</span> • 5:15pm • 5/3/2019</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+                        <p>Aenean lacinia bibendum nulla sed consectetur. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Donec sed odio dui. Donec ullamcorper nulla non metus auctor fringilla.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Type a note here... "></textarea>
+
+                        </div>
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light">Save changes</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+            <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    
+
+
+    <div id="alertPop" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Okay</button>
+                            <!-- <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNow">Delete</button> -->
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="alertPopTags" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        One or more of the selected images is already tagged. Cancel or Continue?”
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect savetagsCancel" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light continueTag">Continue</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    
+    <div id="alertPopDelExp" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        One or more of the selected images is already tagged. Cancel or Continue?”
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect savetagsCancel" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light continueDelExp">Continue</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="alertPopExtTags" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        One or more of the selected images is already tagged. Cancel or Continue?”
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect savetagsCancel" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light continueExtTag">Continue</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="alertExpTags" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        One or more of the selected images is already tagged. Cancel or Continue?”
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect savetagsCancel" data-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="alertPoplabels" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        One or more of the selected images is already labelled. Cancel or Continue?”
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect savelabelsCancel" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light continueLabel">Continue</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+    <div id="comingSoonPop" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Comming Soon </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        <h4>This Feature will be coming soon.</h4>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Okay</button>
+                            <!-- <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNow">Delete</button> -->
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+    <div id="evtsModalPopup" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog"> 
+            <div class="modal-content"> 
+                <div class="modal-header"> 
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button> 
+                    <h4 class="modal-title" id="evtsModalTitle">EWO Title</h4> 
+                </div> 
+                <div id="evtsModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="graphPop" class="modal fade "  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel"> </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        <div id="graphinfo" class="graphinfo"></div>
+                    </div>
+                    <!-- <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect" data-dismiss="modal">Close</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNow">Delete</button>
+                        </div>
+                    </div> -->
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <div id="notesListModal" class="modal fade notesModal"  tabindex="-1" role="dialog"  aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" >Notes </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="notesOuter">
+                            <div class="notes_all">
+                            </div>
+                            <div class="text_div">
+                                <textarea name="new_note" id="new_note" class="form-control" placeholder="Type a note here..."></textarea>
+                                <span class="error_span" style="">Please add some notes!</span>
+                                <input type="hidden" name="image_id" id="image_id" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" class="btn modalBtns btn-default waves-effect savenotesCancel" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn modalBtns btn-primary waves-effect waves-light savenotesSubmit" >Save</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+   
+
+    <!-- Delete dialogue box --> 
+
+    
+    <div id="deleteModalBox" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        Please confirm deletion.
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-center">
+                            <button type="button" data-dismiss="modal" class="btn modalBtns">Cancel</button>
+                            <button type="button" data-dismiss="modal" class="btn btn-primary modalBtns" id="delete">Delete</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+    <!-- END wrapper -->
+    <script>
+        var resizefunc = [];
+    </script>
+    <!-- jQuery  -->
+    
+    <script src="/javascripts/jquery-ui.js"></script>
+    <script src="/javascripts/bootstrap.min.js"></script>
+    <script src="/javascripts/detect.js"></script>
+    <script src="/javascripts/fastclick.js"></script>
+    <script src="/javascripts/jquery.slimscroll.js"></script>
+    <script src="/javascripts/jquery.blockUI.js"></script>
+    <script src="/javascripts/waves.js"></script>
+    <script src="/javascripts/wow.min.js"></script>
+    <script src="/javascripts/jquery.nicescroll.js"></script>
+    <script src="/javascripts/jquery.scrollTo.min.js"></script>
+    <script src="/javascripts/bootstrap-switch.js"></script>
+    <script src="/plugins/notifyjs/js/notify.js"></script>
+    <script src="/plugins/notifications/notify-metro.js"></script>
+    <script src="/javascripts/jquery.dataTables.min.js"></script>
+    <script src="/javascripts/dataTables.bootstrap.min.js  "></script>
+    <script src="/plugins/bootstrap-table/js/bootstrap-table.min.js"></script>
+    <script src="/javascripts/dataTables.fixedColumns.min.js"></script>
+    <script src="/pages/jquery.bs-table.js"></script>
+    <script src="/javascripts/bootstrap-multiselect.js"></script> 
+    <script src="/plugins/moment/moment.min.js"></script>
+    <script src="/plugins/timepicker/bootstrap-timepicker.js"></script>
+    <script src="/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js"></script>
+    <script src="/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+    <script src="/plugins/clockpicker/js/bootstrap-clockpicker.min.js"></script>
+    <script src="/plugins/bootstrap-select/js/bootstrap-select.min.js" type="text/javascript"></script>
+    <script src="/plugins/bootstrap-daterangepicker/daterangepicker.js"></script>
+    
+    <script src="/plugins/bootstrap-tagsinput/js/bootstrap-tagsinput.min.js"></script>
+    
+    <script src="/plugins/select2/js/select2.min.js" type="text/javascript"></script>
+    <script src="/plugins/bootstrap-filestyle/js/bootstrap-filestyle.min.js" type="text/javascript"></script>
+    <script src="/plugins/bootstrap-touchspin/js/jquery.bootstrap-touchspin.min.js" type="text/javascript"></script>
+    <script src="/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js" type="text/javascript"></script>
+    
+    
+    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+    <script type="text/javascript" src="/plugins/magnific-popup/js/jquery.magnific-popup.min.js"></script>
+
+    <script src="/javascripts/jquery.loading.js"></script>
+    <script src="/javascripts/jquery.core.js"></script>
+    <script src="/javascripts/jquery.app.js"></script>
+    <script src="/pages/jquery.form-pickers.init.js"></script>
+    <script type="text/javascript" src="/plugins/parsleyjs/parsley.min.js"></script>
+    <script src="/plugins/notifyjs/js/notify.js"></script>
+    <script src="/plugins/notifications/notify-metro.js"></script>
+    <script src="/plugins/rating/js/star-rating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/TableDnD/0.9.1/jquery.tablednd.js" integrity="sha256-d3rtug+Hg1GZPB7Y/yTcRixO/wlI78+2m08tosoRn7A=" crossorigin="anonymous"></script>
+    <script src="/javascripts/data-table.js"></script>
+    <script type="text/javascript" src="/javascripts/common.js"></script>
+    
+    <!-- Modal-Effect -->
+ <script src="/plugins/custombox/js/custombox.min.js"></script>
+ <script src="/plugins/custombox/js/legacy.min.js"></script>
+
+    
+    <script type="text/javascript">
+        $(document).on("click", ".delete_any_item", function (e) {
+            var url = $(this).attr('attr-url');
+            e.preventDefault(); 
+            $("#deleteModalBox").find("#delete").attr('onclick', 'window.location.href ="'+url+'"'); 
+            $('#deleteModalBox').modal('show');
+        });
+
+        jQuery(document).ready(function($) {
+            /*$('.datepicker').datepicker({
+                endDate : "+0d",
+                autoclose: true,
+                format: 'yyyy-mm-dd'
+            });*/
+            
+            // images in modal box
+           /* $('.image-popup').magnificPopup({
+                type: 'image',
+                closeOnContentClick: true,
+                mainClass: 'mfp-fade',
+                gallery: {
+                    enabled: true,
+                    navigateByImgClick: true,
+                    preload: [0,1] // Will preload 0 - before current, and 1 after the current image
+                }
+            });*/
+            $(".order_rating").rating({
+                size:'xs',
+                min:0, 
+                showCaption:false,
+                showClear:false,
+                disabled:true
+            });
+        });
+        $(document).ajaxStart(function() {
+            if(window.location.href.indexOf("/assignment") == -1){
+                $("body").loading();
+            }
+        });
+        $(document).on("change", ".check-status", function () {    
+            var id=$(this).data('id');
+            var status=$(this).is(':checked');
+            var obj={id:id};
+            obj.status=status;
+            if(id){
+                var url = "/"+$(this).data('model_id')+'/status';
+                $.post(url,obj,function(data){
+                    if(data){
+                        if(data.error != undefined && data.error){
+                            $.Notification.notify('error','top right', 'Error', data.message, {clickToHide:true})
+                        }
+                    }
+                });
+            }
+        });
+        $(document).on("change", ".check-broken", function () {    
+            var id=$(this).data('id');
+            var broken=$(this).is(':checked');
+            var obj={id:id};
+            obj.broken=broken;
+            if(id){
+                var url = "/"+$(this).data('model_id')+'/broken';
+                $.post(url,obj,function(data){
+                    if(data){
+                        if(data.error != undefined && data.error){
+                            $.Notification.notify('error','top right', 'Error', data.message, {clickToHide:true})
+                        }
+                    }
+                });
+            }
+        });
+        $(document).on("change", ".check-decommissioned", function () {    
+            var id=$(this).data('id');
+            var decommissioned=$(this).is(':checked');
+            var obj={id:id};
+            obj.decommissioned=decommissioned;
+            if(id){
+                var url = "/"+$(this).data('model_id')+'/decommissioned';
+                $.post(url,obj,function(data){
+                    if(data){
+                        if(data.error != undefined && data.error){
+                            $.Notification.notify('error','top right', 'Error', data.message, {clickToHide:true})
+                        }
+                    }
+                });
+            }
+        });
+        
+        $(document).on("click", ".open-form-popup", function () {
+             var driverId = $(this).data('id');
+             $(".modal-body #driver_id").val( driverId );
+        });
+        
+          
+        $(document).ajaxStop(function() {
+            $("body").loading('stop')
+        });
+        
+        $(".date_string").text(function() {
+            var dateFormat = $(this).data('format');
+            if(dateFormat != undefined){
+                return moment.unix($(this).text()).format(dateFormat);
+            } else{
+                return moment.unix($(this).text()).format("MMM Do YYYY, hh:mm A");
+            }
+        });
+
+        $(".date_string2").text(function() {
+            
+            var dateFormat = $(this).data('format');
+            if(dateFormat != undefined){
+                return moment($(this).text()).format(dateFormat);
+            } else{
+                return moment($(this).text()).format("MMM Do YYYY, hh:mm A");
+            }
+        });
+
+        $("body").loading('stop');
+        
+        // driver tracking table clone to fix drivers colummn
+        $(".main-table").clone(true).appendTo('#table-scroll').addClass('clone').removeClass('mainTable');
+
+        
+        // change dispute stauts
+        function dispStatus(status, id) {
+            var r = confirm('Are you sure you want to change dispute staus?');
+            if(r){
+                var obj = {
+                    id:id,
+                    status:status
+                }
+                $.post("/disputes/order_status",obj,function(data){
+                    alert(data.message);
+                });
+            }
+        }
+
+
+
+    </script>
+</body>
+
+</html>

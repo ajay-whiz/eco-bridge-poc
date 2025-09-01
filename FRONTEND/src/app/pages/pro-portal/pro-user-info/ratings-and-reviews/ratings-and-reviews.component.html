@@ -1,0 +1,113 @@
+<form
+  class="bg-white request-reviews"
+  [formGroup]="requestReviewsForm"
+  (ngSubmit)="saveRR()"
+>
+  <h1 class="pro-heading-title">Request Reviews</h1>
+  <div class="row m-0">
+    <div class="col p-10">
+      <div class="row">
+        <div class="col-md-7 col-sm-12">
+          <div class="form-group">
+            <h5 class="text-secondary fs-px-16 mb-2">
+              Reach out to past customers to request reviews
+              <span class="text-999 fw-normal fs-px-14"
+                >(optional)</span
+              >
+            </h5>
+          </div>
+        </div>
+        <div class="col-md-5 col-sm-12"></div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 col-md-7">
+          <div class="form-group mb-8">
+            <label class="form-label text-666" for="enterEmailAddressesToSendRequests"
+              >Enter email addresses <span>(comma separated)</span></label
+            >
+            <textarea
+              class="form-control fs-px-14 resize-none"
+              id="enterEmailAddressesToSendRequests"
+              formControlName="emails"
+              rows="5"
+              (focus)="submitted = false"
+              (blur)="submitted = true"
+              (keyup)="trimWhiteSpace(f?.['emails']?.value); resetBtnName()"
+              [ngClass]="{
+                'is-invalid':
+                  submitted &&
+                  f?.['emails']?.errors &&
+                  f?.['emails']?.errors?.['emailsValidator']
+              }"
+              placeholder="Enter email addresses separated by commas. You can also import from your gmail contacts using the link alongside."
+            ></textarea>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-5">
+          <div style="pointer-events: none" class="text-666 fs-px-14 mt-7">
+            <a
+              href="javascript:void(0);"
+              class="text-666"
+              (click)="getMails()"
+              >Click</a
+            >
+            to import Gmail contacts (coming)
+          </div>
+          <div
+            class="text-danger fs-px-14 pt-10"
+            *ngIf="
+              submitted &&
+              f?.['emails']?.errors &&
+              f?.['emails']?.errors['emailsValidator']
+            "
+          >
+            Invalid format: Email addresses must be <br />
+            correctly formatted and separated by commas
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 col-md-7">
+          <div class="form-group">
+            <label class="text-666" for="message">Message</label>
+            <textarea
+              class="form-control fs-px-14 resize-none outgoing-msg"
+              id="message"
+              formControlName="message"
+              rows="5"
+              (keyup)="resetBtnName()"
+            ></textarea>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-1">
+          <div class="custom-tooltip noHover mt-7" data-placement="right">
+            <label class="tooltip-handle">
+              <img src="/assets/img/info.png" (click)="showTooltip()" height="16" width="16" class="cursor-pointer" alt="">
+            </label>
+            <div class="tooltip-container" *ngIf="showtooltip">
+              <p class="fs-px-14">The text in the box is editable. Your <br /> 
+                business name and the signature line <br /> 
+                are automatically added.<br /><br />
+                If you would like to see a sample email,<br />
+                click on the link below.</p>
+                <a class="fw-bold text-primary text-end fs-px-14 d-inline-block cursor-pointer mt-2" (click)="getMails()">Sample email</a>
+            </div>
+          </div>
+          <!-- <div class="text-666 fs-px-14 mt-7">
+            The text in the box is editable. Your business name and the signature line are automatically added.<br><br>If you would like to see a sample email, click on the link below.<br>
+            <a href="javascript:void(0);" class="fw-bold text-primary text-end" (click)="getMails()">Sample email</a>
+          </div> -->
+        </div>
+      </div>
+      <div class="text-end">
+        <button type="button" class="btn btn-outline-primary" [disabled]="requestReviewsForm.pristine"
+          (click)="updateForm()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="f?.['btnName']?.value !== 'Send' || !f?.['emails']?.value || !formSaved">
+          {{ f?.['btnName']?.value }}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

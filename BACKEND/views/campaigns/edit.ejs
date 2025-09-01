@@ -1,0 +1,179 @@
+<% layout('layouts/admin') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Edit Campaign</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/campaign">Campaigns</a></li>
+            <li class="active">Edit Campaign</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+        <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+        <span id="errorMsg"></span>
+    </div>
+    <form method="post" role="form" enctype="multipart/form-data" id="addCampaignForm" autocomplete="off">
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Campaign Name<span class="text-danger">*</span></label>
+                <input type="text" tabindex="1" class="form-control" required name="name" placeholder="Campaign Name" value="<%= data.name %>" maxlength="30">
+            </div>
+            <div class="col-md-6">
+                <label for="business" class="control-label">Provider<span class="text-danger">*</span></label>
+                <input type="hidden" id="pro_selected" class="form-control" value="<%= data.business %>">
+                <select tabindex="2" name="business" id="campaign-pros" required class="form-control" disabled="disabled">
+                    <option value="">Select Provider</option>
+                </select>
+            </div>
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <label for="field-2" class="control-label">Target Clicks<span class="text-danger">*</span></label>
+                <input type="number" tabindex="3" class="form-control" required name="clks" placeholder="Target Clicks" value="<%= data.clks %>">
+            </div> 
+            <div class="col-md-6">
+                <label for="field-2" class="control-label">Target Views<span class="text-danger">*</span></label>
+                <input type="number" tabindex="4" class="form-control" required name="views" placeholder="Target Views" value="<%= data.views %>">
+            </div> 
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label">Start Date<span class="text-danger">*</span></label> 
+                    <input class="form-control datepicker_long_format" placeholder="Start Date" value="<%= moment(data.st_dt).format('DD-MM-YYYY') %>" type="text" tabindex="5" required title="Date in DD-MM-YYYY format" name="st_dt" autocomplete="off"> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label">End Date<span class="text-danger">*</span></label> 
+                    <input class="form-control datepicker_long_format" placeholder="End Date" value="<%= moment(data.end_dt).format('DD-MM-YYYY') %>" type="text" tabindex="6"  required title="Date in DD-MM-YYYY format" name="end_dt" autocomplete="off"> 
+                </div>
+            </div> 
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Age<span class="text-danger"></span></label>
+                <select tabindex="7" name="age" class="form-control">
+                    <option value="">Select Age Range</option>
+                    <option value="18-24" <%= (data.targets.age=='18-24') ? 'selected' : '' %>>18-24 Yrs</option>
+                    <option value="25-34" <%= (data.targets.age=='25-34') ? 'selected' : '' %>>25-34 Yrs</option>
+                    <option value="35-44" <%= (data.targets.age=='35-44') ? 'selected' : '' %>>35-44 Yrs</option>
+                    <option value="45-50" <%= (data.targets.age=='45-54') ? 'selected' : '' %>>45-54 Yrs</option>
+                    <option value="55-64" <%= (data.targets.age=='55-64') ? 'selected' : '' %>>55-64 Yrs</option>
+                    <option value="65-74" <%= (data.targets.age=='65-74') ? 'selected' : '' %>>65-74 Yrs</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Gender<span class="text-danger">*</span></label><br>
+                <label class="radio-inline"><input tabindex="8" type="radio" value=1 name="gender" <%= (data.targets.gender==1) ? 'checked="checked"' : '' %>>Male</label>
+                <label class="radio-inline"><input tabindex="9" type="radio" value=2 name="gender" <%= (data.targets.gender==2) ? 'checked="checked"' : '' %>>Female</label>
+                <label class="radio-inline"><input tabindex="10" type="radio" value=0 name="gender" <%= (data.targets.gender==0) ? 'checked="checked"' : '' %>>All</label>
+            </div>
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="zips" class="control-label">Zip codes(comma separated)</label> 
+                    <input class="form-control" placeholder="Zip codes" type="text" tabindex="11" title="Zip codes" name="zips" value="<%= data.targets.zips.toString() %>"autocomplete="off"> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="picture" class="control-label">Ad Slot Category<span class="text-danger">*</span></label>
+                <select tabindex="12" name="ctgry" required class="form-control">
+                    <option value="1" <%= (data.ctgry==1) ? 'selected' : '' %>>C1</option>
+                    <option value="2" <%= (data.ctgry==2) ? 'selected' : '' %>>C2</option>
+                    <option value="3" <%= (data.ctgry==3) ? 'selected' : '' %>>C3</option>
+                    <option value="4" <%= (data.ctgry==4) ? 'selected' : '' %>>C4</option>
+                </select>
+            </div> 
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">  
+                <label for="picture" class="control-label">Select Image<span class="text-danger">*</span></label>
+                <input type="hidden" id="image_selected" class="form-control" value="<%= data.contents[0].content %>">
+                <select tabindex="13" name="images" id="campaign-images" required class="form-control">
+                    <option value="">Select Image</option>
+                </select>
+            </div>
+            <div class="col-md-6">  
+                <label class="control-label">Image Preview</label>
+                <div class="card-box">
+                    <img id="img-preview" style="height: 150px; width: auto;" src="">
+                </div>
+            </div>
+        </div>
+        
+        <div class="row form-group add_user_form">
+            <button tabindex="13" type="button" id="buttonSubmitCampaign" class="btn btn-info pull-right waves-effect waves-light ladda-button">Submit</button>
+        </div>
+    </form>
+</div>
+<script>
+
+var images = {}, pros = {}; //list of all images
+ $(document).ready(function(){
+    var image_selected = $('#image_selected').val();
+    getImagesForCampign(images, image_selected);
+    setTimeout(function(){
+        $("#img-preview").attr('src', images[image_selected]);
+        console.log("setting up src", images[image_selected]);
+    }, 500);
+    var pro_selected = $('#pro_selected').val();
+    getListOfPros(pros, pro_selected);
+ });
+
+$("#campaign-images").on("change", function () {
+    console.log(images[this.value]);
+    $("#img-preview").attr('src', images[this.value]);
+}) 
+
+$('#buttonSubmitCampaign').on('click', function (event) {
+    event.preventDefault();
+    console.log("clicked");
+    var error_status = false;
+    $(".error-class").remove();
+    $("form :input").each(function(index, elm){
+        if(elm.value == '' && elm.name != '' && elm.name != 'zips' && elm.name != 'age') {
+            $('input[name="'+elm.name+'"]').after("<span class='error-class'>This field is required</span>");
+            error_status = true;
+        }
+    });
+    
+    if(error_status === false) {
+        event.preventDefault();
+        $("#loaderImg").show(); 
+        var submitUrl = '/campaign/edit/'+"<%= data._id %>";
+        var formData = new FormData($("form#addCampaignForm")[0]);
+        $.ajax({
+            url: submitUrl,
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
+            type: 'PUT',
+            success: function ( data ) {
+                if (data.status == "success") {
+                    window.location.href    =   "/campaign"
+                } else {
+                    if (data.status == "error" && data.messages.length > 0) {
+                        data.messages.forEach(element => {
+                            $('input[name="'+element.name+'"]').after("<span class='error-class'>"+element.message+"</span>");
+                        });
+                    }else{
+                        $("#errorMsg").text(data.message);
+                        $(".errorMessage").show();
+                    }
+                    window.scroll(0,0);
+                }
+                $("#loaderImg").hide(); 
+            },
+            error: function (err) {
+                console.log(err);
+                $("#loaderImg").hide(); 
+            }
+        }) 
+    }
+});
+</script>

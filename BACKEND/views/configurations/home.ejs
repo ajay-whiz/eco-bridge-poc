@@ -1,0 +1,94 @@
+<% layout('layouts/admin1') %>
+    <!-- Page-Title -->
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">Site Home</h4>
+            <ol class="breadcrumb">
+                <li><a href="<%=admin_url%>">ePAM Home</a></li>
+                <li class="active">Site home page</li>
+            </ol>
+        </div>
+    </div>
+    <div class="row card-box ">
+        <form method="post" role="form">  
+            <div class="col-md-12">                      
+                <div class="row form-group"> 
+                    <div class="col-md-4"> 
+                        <label for="title" class="control-label">Banner Text Line 1</label> 
+                        <input type="hidden" name="_id" value="<%= (data && data._id)?data._id:'' %>"> 
+                        <input type="text" class="form-control" name="banner_text_line_1"  value="<%= (data && data.banner_text_line_1)?data.banner_text_line_1:'' %>" placeholder="Enter Banner Text Line 1"> 
+                    </div> 
+                    <div class="col-md-4"> 
+                        <label for="title" class="control-label">Banner Text Line 2</label>                     
+                        <input type="text" class="form-control" name="banner_text_line_2"  value="<%= (data && data.banner_text_line_2)?data.banner_text_line_2:'' %>" placeholder="Enter Banner Text Line 2"> 
+                    </div>  
+                    <div class="col-md-4"> 
+                        <label for="title" class="control-label">Banner Text Line 3</label>                     
+                        <input type="text" class="form-control" name="banner_text_line_3"  value="<%= (data && data.banner_text_line_3)?data.banner_text_line_3:'' %>" placeholder="Enter Banner Text Line 3"> 
+                    </div>                  
+                </div>
+                <div class="row form-group">                     
+                    <div class="col-md-12"> 
+                        <label for="title" class="control-label">After Login Welcome Message Heading</label> 
+                        <textarea class="form-control" name="post_login_welcome_msg_heading" placeholder="Enter message heading here"><%= (data && data.post_login_welcome_msg_heading)?data.post_login_welcome_msg_heading:'' %></textarea>
+                    </div>
+                </div>
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Welcome Message Line 1</label> 
+                        <textarea class="form-control" name="post_login_welcome_msg_1" placeholder="Enter message here"><%= (data && data.post_login_welcome_msg_1)?data.post_login_welcome_msg_1:'' %></textarea>
+                    </div> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Welcome Message Line 2</label> 
+                        <textarea class="form-control" name="post_login_welcome_msg_2" placeholder="Enter message here"><%= (data && data.post_login_welcome_msg_2)?data.post_login_welcome_msg_2:'' %></textarea>
+                    </div>
+                </div>
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Welcome Paragraph One</label> 
+                        <textarea class="form-control" name="welcome_p1" placeholder="Welcome Paragraph One"><%= (data && data.welcome_p1)?data.welcome_p1:'' %></textarea>
+                    </div> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Welcome Paragraph Two</label> 
+                        <textarea class="form-control" name="welcome_p2" placeholder="Welcome Paragraph Two"><%= (data && data.welcome_p2)?data.welcome_p2:'' %></textarea>
+                    </div>
+                </div>
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Service Heading One</label> 
+                        <input type="text" class="form-control" name="service_h1"  value="<%= (data && data.service_h1)?data.service_h1:'' %>" placeholder="Service Heading One"> 
+                    </div> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Service Paragraph One</label> 
+                        <textarea class="form-control" name="service_p1" placeholder="Service Paragraph One"><%= (data && data.service_p1)?data.service_p1:'' %></textarea>
+                    </div>
+                </div>
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Service Heading Two</label> 
+                        <input type="text" class="form-control" name="service_h2"  value="<%= (data && data.service_h2)?data.service_h2:'' %>" placeholder="Service Heading Two"> 
+                    </div> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Service Paragraph Two</label> 
+                        <textarea class="form-control" name="service_p2" placeholder="Service Paragraph Two"><%= (data && data.service_p2)?data.service_p2:'' %></textarea>
+                    </div>
+                </div>
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Service Heading Three</label> 
+                        <input type="text" class="form-control" name="service_h3"  value="<%= (data && data.service_h1)?data.service_h3:'' %>" placeholder="Service Heading Three"> 
+                    </div> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label">Service Paragraph Three</label> 
+                        <textarea class="form-control" name="service_p3" placeholder="Service Paragraph Three"><%= (data && data.service_p3)?data.service_p3:'' %></textarea>
+                    </div>
+                </div>                           
+            </div>
+            <div class="row"> 
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary pull-right waves-effect waves-light ladda-button" data-style="slide-left">Submit</button>
+                </div>
+            </div> 
+        </form>
+    </div>
+     

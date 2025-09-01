@@ -1,0 +1,93 @@
+<div class="basic-account-setup-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Basic Account Setup</h4>
+  </div>
+  <div class="popup-body">
+    <div style="padding-top: 30px" class="section m0">
+      <form [formGroup]="basicAccountSetupForm" (ngSubmit)="onSubmit()" autocomplete="off">
+        <div class="grid">
+          <div class="col8_sm-8_xs-12 pb-0">
+            <div class="comman-input">
+              <input type="text" [class.active]="trackFormChanges.first_name" formControlName="first_name" [ngClass]="{'red-border':f['first_name'].dirty && f['first_name'].errors}" />
+              <label class="comman-input-placeholder">First Name</label>
+              <span class="error-message" *ngIf="f['first_name'].dirty && f['first_name'].errors?.['required']">Please enter first name.</span>
+              <span class="error-message" *ngIf="f['first_name'].dirty && f['first_name'].errors?.['restrictedWord']">{{ f['first_name'].value }} is a reserved name.</span>
+            </div>
+          </div>
+          <div class="col8_sm-8_xs-12 pb-0">
+            <div class="comman-input">
+              <input [class.active]="trackFormChanges.last_name" [ngClass]="{'red-border':f['last_name'].dirty && f['last_name'].errors}" type="text" formControlName="last_name" placeholder="Last name" required=""/>
+              <label class="comman-input-placeholder">Last name</label>
+              <span class="error-message" *ngIf="f['last_name'].dirty && f['last_name'].errors?.['required']">Please enter last name.</span>
+              <span class="error-message" *ngIf="f['last_name'].dirty && f['last_name'].errors?.['restrictedWord']">{{ f['last_name'].value }} is a reserved name.</span>
+            </div>
+          </div>
+          <div class="col8_sm-8_xs-12 pb-0">
+            <div class="comman-input">
+              <input [class.active]="trackFormChanges.email" [ngClass]="{'red-border':f['email'].dirty && f['email'].errors && [f['email'].errors['required'] || f['email'].errors['email']]}"
+              type="email" formControlName="email" placeholder="emilyhunt12@gmail.com" required=""/>
+              <label class="comman-input-placeholder">Email</label>
+              <span class="error-message" *ngIf="f['email'].dirty && f['email'].errors && f['email'].errors['required']">Please enter email.</span>
+              <span class="error-message" *ngIf="f['email'].dirty && f['email'].errors && f['email'].errors['email']">Please enter valid email address.</span>
+            </div>
+          </div>
+          <div class="col8_sm-8_xs-12 pb-0">
+            <div class="comman-input password-container">
+              <input 
+                [class.active]="trackFormChanges.password" 
+                [ngClass]="{'red-border':f['password'].dirty && f['password'].errors && [f['password'].errors['required'] || f['password'].errors['pattern']]}" 
+                formControlName="password" 
+                placeholder="Password" 
+                required="" 
+                autocomplete="new-password"
+                [type]="passwordFieldType"
+                [(ngModel)]="password"
+              />
+              <button type="button" (click)="togglePasswordVisibility()">
+                <i [ngClass]="passwordFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </button>
+              <label class="comman-input-placeholder">Password (required)</label>
+              <span class="error-message" *ngIf="f['password'].dirty && f['password'].errors && f['password'].errors['pattern']">Please enter valid password.</span>
+              <span class="error-message" *ngIf="f['password'].dirty && f['password'].errors && f['password'].errors['required']">Please enter password.</span>
+              <div class="tooltips-container">
+                <div class="tooltips-head">Password Guidelines</div>
+                <div class="tooltips-text">Select a password with six or more characters. Include at least one uppercase
+                  and one lowercase character, one integer and one special character.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col8_sm-8_xs-12 pb-0">
+            <div class="comman-input password-container">
+              <input 
+                [class.active]="trackFormChanges.confirm_password" 
+                [ngClass]="{'red-border':f['confirm_password'].dirty && f['confirm_password'].errors && [f['confirm_password'].errors['required'] || f['confirm_password'].errors['pattern']]}" 
+                formControlName="confirm_password" 
+                placeholder="Confirm Password" 
+                required="" 
+                autocomplete="new-password"
+                [type]="confirmPasswordFieldType"
+                [(ngModel)]="confirmPassword"
+              />
+              <button type="button" (click)="togglePasswordVisibilityConfirm()">
+                <i [ngClass]="confirmPasswordFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </button>
+              <label class="comman-input-placeholder">Confirm Password (required)</label>
+              <span class="error-message" *ngIf="f['confirm_password'].dirty && f['confirm_password'].errors && f['confirm_password'].errors['mustMatch']">Passwords entered do not match.</span>
+              <span class="error-message" *ngIf="f['confirm_password'].dirty && f['confirm_password'].errors && f['confirm_password'].errors['required']">Please re-enter password.</span>
+            </div>
+          </div>
+          
+          <div *ngIf="message"  class="msg">
+            <small>{{message}}</small>
+          </div>
+          <div class="col8_sm-8_xs-12 text-end" style="padding-top: 20px;padding-bottom: 40px;">
+            <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog(null)">Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" value="Submit">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

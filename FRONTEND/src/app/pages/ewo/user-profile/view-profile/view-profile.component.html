@@ -1,0 +1,157 @@
+<div class="view-profile-page row mT10 mB10">
+  <div class="col-md-8 col-lg-8 col-xl-9 order-md-2 mb-3 mb-md-0 ps-lg-0">
+    <div class="section bg-white about-me border rounded">
+      <h1>About me</h1>
+      <div class="container">
+        <div #aboutMe class="list-type-true" [ngClass]="!showMoreText ? 'about-me-section-show-less-wrapper' : 'about-me-section-show-more-wrapper'">
+          <ng-container *ngFor="let data of userAboutMe">
+            <!-- <p class="para" *ngIf="data" [class.show]="showMoreText"> -->
+            <p class="para fs-px-14 text-333" *ngIf="data" [innerHtml]="data">
+            </ng-container>
+        </div>
+        <!-- <a class="about-me-show-more-less-wrapper"
+          href="javascript:void(0);"
+          (click)="changeSeeMore()"
+          *ngIf="user?.about_me?.length && displayShowMoreButton"
+        >
+          {{ !showMoreText ? "See more" : "See less" }}
+        </a> -->
+      </div>
+    </div>
+    <!-- <div class="section bg-white mediabook border rounded overflow-hidden">
+      <h1 class="m-0">
+        <span>Mediabooks</span>
+        <a
+          class="view-all-mb"
+          [routerLink]="['/user/' + user?.username + '/mediabooks']"
+          >View all</a
+        >
+      </h1>
+      <div class="container grid">
+        <ng-container
+          *ngFor="let mbl of mediaBookList | slice: 0:3; let i = index"
+        >
+          <div
+            class="position-relative image-container col4 col4_sm-6_xs-12 p-2"
+          >
+            <a
+              href="javascript:void(0);"
+              (click)="openMediaBookList(user, mbl)"
+            >
+              <div
+                class="image"
+                [style.background-image]="
+                  mbl.image_url
+                    ? 'url(' + mbl.image_url + ')'
+                    : getImgForEmptyMB(mbl?.name)
+                "
+              ></div>
+              <div class="mediabook-info">
+                <div class="header" [title]="mbl.name">
+                  {{ mbl.default ? mbl.name + " (Default)" : mbl.name }}
+                </div>
+                <div class="sub-info">
+                  <div>{{ mbl.saved_items ? mbl.saved_items : 0 }} item(s)</div>
+                  <div>
+                    {{
+                      mbl.shared
+                        ? mbl?.created_by?.first_name +
+                          " " +
+                          mbl?.created_by?.last_name
+                        : mbl.private
+                        ? "Private"
+                        : "Public"
+                    }}
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </ng-container>
+        <div class="w-50 mx-auto" *ngIf="mediaBookList && !mediaBookList.length">
+          <div class="no-data-available">
+             Pro has not published any Mediabook yet.
+          </div>
+        </div>
+      </div>
+    </div> -->
+  </div>
+  <div class="col-md-4 col-lg-4 col-xl-3 col-sm-12 order-md-1 pR10">
+    <div class="section">
+      <div *ngIf="user._id != '635b58519519a85b07b31e59'" class="followers bg--white border rounded py-6 px-3">
+        <p class="mb-0">
+          <a [routerLink]="['/user/' + user?.username +'/conversations/followers']">
+            <span class="fw-bold">Followers</span>
+            {{
+              ffData &&
+                (ffData.follower === 0 ? 0 : (ffData.follower | shortNumber))
+            }}
+          </a>
+          <span class="span-pipe">|</span>
+          <a [routerLink]="['/user/' + user?.username +'/conversations/following']">
+            <span fw-bold>Following</span>
+            {{
+              ffData &&
+                (ffData.following === 0 ? 0 : (ffData.following | shortNumber))
+            }}
+          </a>
+        </p>
+        <button
+          type="button"
+          [class]="
+            'btn btn-outline-primary mT20 ' + (ffData && ffData.isFollowing && 'outline')
+          "
+          *ngIf="user?.username !== currentUser?.username"
+          (click)="followerFollowing()"
+        >
+          <span>{{
+            ffData && !ffData.isFollowing ? "Follow" : "Following"
+          }}</span>
+        </button>
+      </div>
+      <!--<div class="awards bg-white mT20">
+        <h1>AWARDS</h1>
+        <div class="awards-container">
+          <div class="award">&nbsp;</div>
+          <div class="award"></div>
+          <div class="award">&nbsp;</div>
+          <div class="award">&nbsp;</div>
+          <div class="award">&nbsp;</div>
+          <div class="award">&nbsp;</div>
+        </div>
+      </div>-->
+      <div class="location bg--white border rounded py-6 px-3">                  
+        <div class="pb-2 d-flex">
+          <span class="fw-bold fs-px-14 p-1 text-666">Location: </span>
+          <span class="fs-px-14 text_585858 p-1" *ngIf="user?.city">{{user?.city}}, </span>
+          <span class="fs-px-14 text_585858 p-1" *ngIf="user?.state">{{user?.state_code ? user?.state_code :"WA"}} </span>
+          <!--<span *ngIf="user?.country">{{user?.country}}.</span>user?.state-->
+        </div>        
+        <div class="pb-2 d-flex">
+          <div class="fw-bold fs-px-14 p-1 text-666">Occupation: </div>
+          <div class="fs-px-14 text_585858 p-1">{{user && user?.occupation}}</div>
+        </div>
+        <div class="pb-2 d-flex">
+          <div class="fw-bold fs-px-14 p-1 text-666">Hobbies: </div>
+          <div class="fs-px-14 text_585858 p-1">{{user && user?.hobbies}}</div>
+        </div>
+        <!-- <table>
+          <tr *ngIf="user && (user?.city || user?.state || user?.country)">
+            <td class="img-icon address-icon"><img src="assets/img/location.svg"></td>
+            <td><b>Location </b> <span *ngIf="user?.city">{{user?.city}}, </span>
+              <span *ngIf="user?.state">{{user?.state}}, </span>
+              <span *ngIf="user?.country">{{user?.country}}.</span></td>
+          </tr>
+          <tr *ngIf="user && user?.occupation">
+            <td class="img-icon"><img src="assets/img/occupation.svg"></td>
+            <td class="user-personal-information"><b>Occupation </b>{{user && user?.occupation}} </td>
+          </tr>
+          <tr *ngIf="user && user?.hobbies">
+            <td class="img-icon"><img src="assets/img/interest.svg"></td>
+            <td class="user-personal-information"><b>Hobbies </b>{{user && user?.hobbies}} </td>
+          </tr>
+        </table> -->
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,240 @@
+<% layout('layouts/list1') %>
+
+<div class="row">
+    <div class="col-sm-12"> 
+        <div class="row ">
+            <div class="col-sm-6">
+                <h4 class="page-title  text-uppercase">Pros dbs</h4>
+            </div>
+            <div class="col-sm-6">
+                <table class="table-bordered table imagetableHeader border-0">
+                    <thead>
+                        <tr> 
+                            <th class="text-right">
+                                <% if(currentUser.role == 'access') { %>
+                                <div class="btn-group pull-right">
+                                    <button id="delsel" href="javascript:;" class="btn btn-danger delete_any_item dropdown-toggle waves-effect waves-light"><i class="fa fa-trash"></i> Delete Selected Pros</button>
+                                    <!-- <a href="/user/pro/add" class="btn btn-success dropdown-toggle waves-effect waves-light">Add User <span class="m-l-5"><i class="fa fa-plus"></i></span></a>
+                                    -->
+                                </div>
+                                <% } %>
+                            </th>                                 
+                            <th class="text-right" style="background-color: #fff; position: relative;padding: 0 5px !important;">
+                                <div class="searchbox">
+                                    <button class="searchBtn searchBoxProButton" id="searchBoxProButton"><i class="icon-magnifier"></i></button>
+                                    <input type="text" name="searchBoxPro" id="searchBoxPro" class="form-control rounded-4" placeholder="Search...">
+                                </div>
+                            </th>  
+                            <th style="width: 80px; padding: 0 5px !important;" data-ftname="" class="ft_create_all_filter text-center">
+                                <a class="btn btn-secondary">Reset</a> 
+                            </th>                           
+                            <th class="text-right" style="background-color: #fff;width: 100px; padding: 0 !important;">
+                                <!-- <span>Scope of Search</span> -->
+                                <select class="" id="multi-select-demo" multiple="multiple">                                    
+                                    <option value="all" selected>All (fields)</option>
+                                    <option value="business_name" selected>Business Name</option>
+                                    <option value="pro_id" selected>Pro-ID</option>
+                                    <option value="industry" selected>Industry</option>
+                                    <option value="pro_category" selected>Pro category</option>
+                                    <option value="pro_sub_category" selected>Pro sub-category</option>
+                                     <option value="location" selected>Location Type</option>   
+                                     <option value="pro_type" selected>Pro Type</option>                                                
+                                </select>                    
+                            </th>                            
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>              
+        <!-- <ol class="breadcrumb">
+            <li>
+                <a href="/">ePam Home</a>
+            </li>
+            <li class="active">Pros dbs</li>
+        </ol> -->
+    </div>
+</div>
+<div class="row mT30">
+    <div class="col-sm-12 ">        
+        <div id="scroll-div2">
+            <table id="datatable-pros-list" class="table table-striped table-bordered" style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th>Select</th> 
+                        <th class="text-left" style="min-width: 200px;">Business</th>
+                        <th class="text-left" style="min-width: 150px;">Pro-ID</th>
+                        <th class="text-left" style="min-width: 90px;">State license</th>
+                        <th class="text-left" style="min-width: 90px;">Pro type</th>
+                        <th class="text-left" style="min-width: 90px;">Location type</th>
+                        <th class="text-left" style="min-width: 90px;">Industry</th>
+                        <th class="text-left" style="min-width: 100px;">Category</th>
+                        <th class="text-left" style="min-width: 100px;">Sub-category</th>
+                        <th class="text-left" style="min-width: 90px;">Alerts</th>
+                        <th class="text-left" style="min-width: 90px;">Alerts Triggers</th>
+                        <th class="text-left" style="min-width: 250px;">Support Notes</th>
+                        <th class="text-left" style="min-width: 90px;">Newsletter</th>
+                        <th class="text-left" style="min-width: 90px;">Home market area</th>
+                        <th class="text-left" style="min-width: 90px;">Extended market areas</th>
+                        <th class="text-left" style="min-width: 90px;">Credit card ( last 4)</th>
+                        <th class="text-left" style="min-width: 90px;">Payment History</th>
+                        
+                        <th class="text-left" style="min-width: 90px;">Member Since (PST)</th>                     
+                        <th class="text-left" style="min-width: 90px;">Website URL</th>
+                        <th class="text-left" style="min-width: 90px;">First name</th>
+                        <th class="text-left" style="min-width: 90px;">Last name</th>
+                        <!--<th class="text-left" style="min-width: 90px;">Role</th>-->
+                        <th class="text-left"  style="min-width: 90px;">Title</th>
+                        <th class="text-left"  style="min-width: 90px;">Phone no</th>
+                        <th class="text-left"  style="min-width: 90px;">Email address</th>
+                        <th class="text-left"  style="min-width: 90px;">Street address</th>
+                        <th class="text-left"  style="min-width: 90px;">City</th>
+                        <th class="text-left"  style="min-width: 90px;">State</th>
+                        <th class="text-left"  style="min-width: 90px;">Zipcode</th>
+                        <th class="text-left"  style="min-width: 90px;">Country</th>
+                       
+                        
+                         
+                         
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// $(function(){
+//     $(".wmd-view-topscroll").scroll(function(){
+//         $(".wmd-view")
+//             .scrollLeft($(".wmd-view-topscroll").scrollLeft());
+//     });
+//     $(".wmd-view").scroll(function(){
+//         $(".wmd-view-topscroll")
+//             .scrollLeft($(".wmd-view").scrollLeft());
+//     });
+// });
+
+// $( document ).ready(function() {
+//   $("#scroll-div2").mCustomScrollbar({
+//       axis:"yx",
+//       scrollButtons:{enable:true},
+//       theme:"3d",
+//       scrollbarPosition:"outside",
+//       autoExpandScrollbar:true
+//   });
+
+// });
+
+function checkDisableButton() {
+    var $checkBoxes = $('.is_selected');
+    $checkBoxes.change(function () {
+        $('#delsel').attr('disabled', $checkBoxes.filter(':checked').length < 2);
+    });
+    $('.is_selected').change();
+}
+
+$(window).load(function(){
+    checkDisableButton();
+    setTimeout(checkDisableButton, 300);
+    setTimeout(checkDisableButton, 1000);
+    var chkArray = [];
+    $('#delsel').click(async function() {
+        $checkbox = $('.is_selected');
+        chkArray = await $.map($checkbox, (el) => {
+            if(el.checked) { return el.id };
+        });
+        console.log(chkArray)    
+        if (chkArray.length < 2) return;
+        $('#delsel').attr('attr-url','/user/pros/deleteAll/?list='+chkArray.toString());
+    });
+})
+</script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#multi-select-demo').multiselect({ allSelectedText: 'Search fields',
+        buttonText: function (options) {
+            if (options.length == 10) {
+             return 'Search fields (10)';
+         }else{
+            
+             var selected = 0;
+             options.each(function () {
+                 selected += 1;
+                });
+                if(selected==10)
+                return '10 selected';
+                else
+                return selected==0?'Filters: none':'Filters: '+((selected===9?(selected-1):selected));
+            }
+        }
+    
+        
+    });
+
+     //Search Functionality
+     $("#searchBoxProButton").click(function(){
+        var searchStrings = $('#searchBoxPro').val();
+        var searchString = searchStrings.replace(/[^\w-\._\ ()]/gi, '');
+        $('#searchBoxPro').val(searchString);
+        var search_criteria = $('#multi-select-demo').val();
+        var search_criteria = search_criteria.join('_');
+        //var start_date = $('#start_date').val();
+       // var end_date = $('#end_date').val();
+        var qryStr = '&search_criteria='+search_criteria+'&search_string='+searchString;
+       // if(start_date != '' && end_date != '') {
+       //     qryStr = qryStr + '&start_date='+start_date+'&end_date='+end_date;
+       // }
+      //  if( $('#is_last_day').val() == '1' ) {
+       //     qryStr = qryStr + '&is_last_day=1';
+       // }
+         
+        $('#datatable-pros-list').DataTable().ajax.url("/user/prosajax?"+qryStr).load();
+         
+    });
+      /*for speed abid
+	  var ft_hideshow_local = localStorage.getItem("ft_hideshow_local");
+        if(ft_hideshow_local) {
+            $('.ft_hideshow').each(function(){
+                var ftname = $(this).attr('data-ftname');
+                if(ft_hideshow_local == ftname) {
+                    $(this).addClass('activate');
+                } 
+            });
+        }*/
+    });
+    $(document).on('change', '.multiselect-container :checkbox:first', function() {
+        $('#multi-select-demo').multiselect(this.checked ? 'selectAll' : 'deselectAll').multiselect('refresh');
+    });
+    $(document).on('change', '.multiselect-container :checkbox', function() {
+        if(this.checked) {
+            if($('.multiselect-container :checkbox:checked').length  == ($('.multiselect-container :checkbox').length - 1)) {
+                if(!$('.multiselect-container :checkbox:first').checked) {
+                    $('.multiselect-container :checkbox:first').prop("checked",true);
+                    $('.multiselect-selected-text').html('Filters: 4');
+                    var dataid = 'all';
+                    var selectArr = $('#multi-select-demo').val();
+                    var idx = $.inArray(dataid, selectArr);
+                    if (idx == -1) {
+                        selectArr.push(dataid);
+                    } 
+                    $('#multi-select-demo').val(selectArr);
+                }
+            }
+        } else {
+            $('.multiselect-container :checkbox:first').prop("checked",false);
+            
+            var dataid = 'all';
+            var selectArr = $('#multi-select-demo').val();
+            var idx = $.inArray(dataid, selectArr);
+            if (idx == -1) {
+              // selectArr.push(dataid);
+            } else {
+              selectArr.splice(idx, 1);
+            }
+            $('#multi-select-demo').val(selectArr);
+            
+        }
+    });
+</script>

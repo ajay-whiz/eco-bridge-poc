@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+
+/**
+ * Module dependencies.
+ */
+
+var app = require('../app');
+var debug = require('debug')('ewo:server');
+var http = require('http');
+var https = require('https');
+var fs = require('fs');
+
+
+/**
+ * Get port from environment and store in Express.
+ */
+
+// System variables 
+require('dotenv').config()
+// require('newrelic');
+
+var port = normalizePort(process.env.PORT || '3000');
+// app.set('port', port);
+
+
+/**
+ * Create HTTP server.
+ */
+
+let server;
+if (process.env.SSL == "true") {
+    var options = {
+        key: fs.readFileSync(process.env.SSL_KEY),
+        cert: fs.readFileSync(process.env.SSL_CERT),
+        ca: [fs.readFileSync(process.env.SSL_CA)]
+    };
+    server = https.createServer(options, app).listen(port, function() {
+        console.log("Express server listening on port " + port);
+    });
+    // server1 = https.createServer(options, app).listen(8901, function() {
+    //     console.log("Express server listening on port " + port);
+    // });
+} else {
+
+    server = http.createServer(app);
+	server.listen(port);
+
+    // server1 = http.createServer(app);
+	// server1.listen(8901);
+}
+
+// require("./../socket/connection")(server)
+
+module.exports = server;
+require("./../socket/connection");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/**
+ * Listen on provided port, on all network interfaces.
+ */
+
+
+server.on('error', onError);
+server.on('listening', onListening);
+
+// server1.on('error', onError);
+// server1.on('listening', onListening);
+
+process.on('uncaughtException', function (err, res) {
+    // console.log('Caught exception: ' + JSON.stringify(err));
+    // console.error('%s: %s %s', err.statusCode, JSON.stringify(err.message), JSON.stringify(err.stack));
+
+});
+
+
+/**
+ * Normalize a port into a number, string, or false.
+ */
+
+function normalizePort(val) {
+    var port = parseInt(val, 10);
+
+    if (isNaN(port)) {
+        // named pipe
+        return val;
+    }
+
+    if (port >= 0) {
+        // port number
+        return port;
+    }
+
+    return false;
+}
+
+/**
+ * Event listener for HTTP server "error" event.
+ */
+
+function onError(error) {
+    console.log("Error: ", error)
+
+    if (error.syscall !== 'listen') {
+        throw error;
+    }
+
+    var bind = typeof port === 'string' ?
+        'Pipe ' + port :
+        'Port ' + port;
+
+    // handle specific listen errors with friendly messages
+    switch (error.code) {
+        case 'EACCES':
+            // console.error(bind + ' requires elevated privileges');
+            process.exit(1);
+            break;
+        case 'EADDRINUSE':
+            // console.error(bind + ' is already in use');
+            process.exit(1);
+            break;
+        default:
+            throw error;
+    }
+}
+
+/**
+ * Event listener for HTTP server "listening" event.
+ */
+
+function onListening() {
+    var addr = server.address();
+    var bind = typeof addr === 'string' ?
+        'pipe ' + addr :
+        'port ' + addr.port;
+    // console.log('Listening on ' + bind);
+    debug('Listening on ' + bind);
+}

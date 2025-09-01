@@ -1,0 +1,20 @@
+<h1 class="pro-heading-title">Testimonials</h1>
+<div class="p-10">
+  <div class="row m-0">
+    <div class="col">
+      <h5 class="text-secondary fs-px-16 mb-0">Enter up to 3 testimonials <span
+          class="text-999 fw-normal">(optional)</span>
+      </h5>
+    </div>
+  </div>
+  <ng-container *ngFor="let item of allTestimonials; let i = index;">
+    <app-testimonialsform 
+      [data]="item" 
+      [index]="i"
+      [getBusinessId]="getBusinessId"
+      [length]="allTestimonials.length"
+      (onAdd)="onAddTestimonial($event)" 
+      (onDelete)="onDeletTestimonial($event)"
+      ></app-testimonialsform>
+  </ng-container>
+</div>

@@ -1,0 +1,100 @@
+<% layout('layouts/list') %>
+
+<div class="row">
+	<div class="col-sm-12">
+		<% if(currentUser.role == 'access') { %>
+		<div class="btn-group pull-right m-t-15">
+			<a
+				href="/adsimage/remove"
+				class="btn btn-success dropdown-toggle waves-effect waves-light"
+				>Remove Ads-Images <span class="m-l-5"></span
+			></a>
+		</div>
+		<% } %>
+		<h4 class="page-title text-uppercase">Ads Matrix</h4>
+
+		 
+	</div>
+</div>
+
+<!-- <div>
+	<label for="user_name_filter">Filter User Name:</label>
+	<input type="text" id="search-form" />
+</div> 
+<div style="display: flex; align-items: center">
+	<div class="">
+		<select id="zipCodeDropdown" value="User Name">
+			<option value="Select">User Name</option>
+		</select>
+	</div>
+	<div style="margin-left: 10px">
+		<select id="prop" value="Props Name">
+			<option value="Select">Props Name</option>
+		</select>
+	</div>
+	<div style="margin-left: 10px">
+		<select id="story" value="Props Name">
+			<option value="Select">Story Name</option>
+		</select>
+	</div>
+</div>-->
+
+
+<div style="display: flex; align-items: center" class="row form-group add_user_form">
+	<div class="">
+		<select id="username" name="username">
+			<option value="0">User Name</option>
+			<!-- Add more options if needed -->
+		</select>
+	</div>
+	<div style="margin-left: 10px">
+		<select id="pros" name="pros">
+			<option value="0">Pros Name</option>
+			<!-- Add more options if needed -->
+		</select>
+	</div>
+	<div style="margin-left: 10px">
+		<select id="story_title" name="story_title">
+			<option value="0">Story Name</option>
+			<!-- Add more options if needed -->
+		</select>
+	</div>
+	<div style="margin-left: 20px">
+		<button
+			id="submitButton"
+			class="btn btn-success dropdown-toggle waves-effect waves-light"
+		>
+			Submit <span class="m-l-5"></span>
+		</button>
+	</div>
+</div>
+
+
+<div class="row mT30">
+	<div class="col-sm-12">
+		<div id="scroll-div2">
+			<table
+				id="datatable-ads-list"
+				class="table table-striped table-bordered"
+				style="width: 100%"
+			>
+				<thead>
+					<tr>
+						<th style="width: 50px">Date</th>
+						<th>User Name</th>
+						<th>Pros Name</th>
+						<th  >Image</th>
+						<th  >Story</th>
+						<th  >Story Title</th>
+						<th>Slot</th>
+						<th  >Zip Code</th>
+						<th  >Views</th>
+						<th  >Clicks</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+	</div>
+</div>
+ 

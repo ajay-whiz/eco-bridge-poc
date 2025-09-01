@@ -1,0 +1,67 @@
+<form [formGroup]="contactForm" autocomplete="off">
+  <div class="alert-popup">
+    <div class="popup-header">
+      <h4 class="popup-title">
+        <ng-container *ngIf="user.receiverUser?.data?.role == 'user_basic'">Message to
+          {{user.receiverUser.data.first_name + ' '
+          +user.receiverUser.data.last_name.toString().charAt(0).toUpperCase()+'.'}}</ng-container>
+        <ng-container *ngIf="user.receiverUser?.data?.role == 'author'">Message to
+          {{user.receiverUser.data.first_name + ' '
+          +user.receiverUser.data.last_name.toString().charAt(0).toUpperCase()+'.'}}</ng-container>
+        <ng-container *ngIf="user.receiverUser?.data?.role == 'pro-basic'">Message to
+          {{user.receiverUser.data.role == 'pro-basic' ? user.receiverUser.data.business.name.name :
+          user.receiverUser.data.name}}</ng-container>
+      </h4>
+    </div>
+    <div class="popup-body text-start">
+      <div class="row justify-content-between mx-0">
+        <div>
+          <div class="fs-px-14 text-666 pb-3">Sender:
+            <span class="fw-bold" *ngIf="user.role == 'user_basic'">{{user.first_name + ' '
+              +user.last_name.toString().charAt(0).toUpperCase()+'.'}}</span>
+              <!-- author details change by nishant on 7/10/2022.EWO-2797 -->
+            <span class="fw-bold" *ngIf="user.role == 'author'">{{user.first_name + ' '
+              +user.last_name.toString().charAt(0).toUpperCase()+'.'}}</span>
+            <span class="fw-bold" *ngIf="user.role == 'pro-basic'">{{user.business_name ? user.business_name:
+              user.name}}</span>
+          </div>
+        </div>
+        <div>
+          <div class="fs-px-14 text-secondary text-end pb-3">{{user.currDate | date:"MMM d, y, h:mm a"}}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 col-sm-12">
+          <div class="form-group">
+            <div class="message-textarea">
+              <textarea #message maxlength="500" class="form-control fs-px-14" placeholder="Enter message..." id="message"
+              formGroupName="message" (input)="onMessageChange($event)" rows="8"></textarea>
+              <span class="error-text" *ngIf="dangerousLinkFound">Dangerous link, cannot be sent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 col-sm-12">
+          <div class="form-check py-2 ps-0">
+            <label *ngIf="user.receiverUser?.data?.role != 'pro-basic'" class="checkbox-container fs-px-12 text-666 fw-normal mb-0"><input
+                type="checkbox" formGroupName="tnc" (input)="onCheckbox($event)" id="shortMessage"
+                class="ng-valid ng-dirty ng-touched"  />
+              <span class="checkmark" style="left: 0px;"></span> I agree not to solicit or harass members. I understand messaging is not HIPAA compliant.</label>
+            <label *ngIf="user.receiverUser?.data?.role == 'pro-basic'" class="checkbox-container fs-px-12 text-666 fw-normal mb-0"><input
+                type="checkbox" formGroupName="tnc" (input)="onCheckbox($event)" id="shortMessage"
+                class="ng-valid ng-dirty ng-touched"  />
+              <span class="checkmark" style="left: 0px;"></span> I agree to use this messaging service only for genuine
+              business inquiries.</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="popup-footer text-end">
+      <button type="button" class="btn btn-outline-primary" (click)="bsModalRef.hide()">Cancel</button>
+      <button type="button" class="btn btn-primary"
+        [disabled]="(this.contactForm.value.tnc == true && this.contactForm.value.message && !dangerousLinkFound) ? false : true"
+        (click)="submit()">Send</button>
+    </div>
+  </div>
+</form>

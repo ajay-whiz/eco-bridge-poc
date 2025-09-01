@@ -1,0 +1,128 @@
+.finalize-profile {
+  .finalize-profile-content-wrapper{
+    padding-bottom: 0px !important;
+    max-width: 800px;
+    margin: 0 auto;
+    p{      
+      line-height: 24px;
+    }
+  }
+  .newsletters-text-wrapper{
+    padding-bottom: 10px;
+    padding-top: 20px;
+    p{
+      text-align: center;
+      color: #666666;
+      a{
+        text-decoration: underline !important;
+        cursor: pointer;
+        &:hover{
+          color: #3aa757;
+        }
+      }
+      font-size: 12px;
+      margin-bottom: 0px !important;
+    }
+  }
+
+  .advertise {
+    // height: 175px;
+    img.advertise-img {
+      width: 240px;
+      height: 160px;
+    }
+    .advertise-box{
+      max-width: 990px;
+      margin: 0 auto;
+    }
+    .finalize_image{
+      display: inline-block;
+    }
+    h5{
+      font-size: 24px;
+    }
+    p{
+      font-size: 18px;
+      line-height: 28px;
+    }
+  }
+
+  .btn {
+    font-weight: 500;
+  }
+
+  .checkbox {
+    display: inline-block;
+  }
+  
+  .checkbox__label{
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: center
+  }
+  .checkbox__button {
+    border-radius: 0.2rem;
+  }
+  
+  .checkbox__button::after {
+    font-family: 'icomoon' !important;
+    content: "\53";
+    font-size: 0.76rem;
+    font-weight: normal;
+    color: #FFFFFF;
+  }
+  
+  .checkbox__input {
+    display: none;
+  }
+  
+  .checkbox__button {
+    transition: all .3s;
+    height: 1.0rem;
+    width: 1.0rem;
+    border: 2px solid #CCCCCC;
+    display: inline-block;
+    position: relative;
+    left: -10px;
+    top: 0;
+
+
+    @media (max-width:767px){
+      height: 1rem;
+      width: 2rem;
+    }
+  }
+  
+  .checkbox__button::after {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  
+  .checkbox:not(.disabled):hover .checkbox__button {
+    border: 2px solid gray;
+  }
+  
+  .checkbox__input:checked~.checkbox__label .checkbox__button {
+    border: 0;
+    background-color: #a84c5b;
+  }
+  
+  .checkbox__input:checked~.checkbox__label .checkbox__button::after {
+    opacity: 1;
+  }
+  .checkbox__input:checked ~ .checkbox__label .checkbox__button{
+    background-color: #bfbfbf !important;
+  }
+}
+
+.underline{
+  text-decoration: underline !important;
+}
+.text-left{
+  text-align: left !important;
+}

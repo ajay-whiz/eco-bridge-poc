@@ -1,0 +1,20 @@
+#!/bin/bash
+if [ "$APPLICATION_NAME" == "Dev-EWO360" ]
+then
+	aws s3 cp s3://ewo360-s3-configs/dev-configuration/epam/.env /var/www/epam/.env --region us-west-2
+	aws s3 cp s3://ewo360-s3-configs/dev-configuration/epam/newrelic.js /var/www/epam/newrelic.js --region us-west-2
+fi
+
+if [ "$APPLICATION_NAME" == "Staging-EWO360" ]
+then
+	aws s3 cp s3://ewo360-s3-configs/staging-configuration/epam/.env /var/www/epam/.env --region us-west-2
+	aws s3 cp s3://ewo360-s3-configs/staging-configuration/epam/newrelic.js /var/www/epam/newrelic.js --region us-west-2
+fi
+
+if [ "$APPLICATION_NAME" == "Alpha-EWO360" ]
+then
+	aws s3 cp s3://ewo360-s3-configs/alpha-configuration/epam/.env /var/www/epam/.env --region us-west-2
+	aws s3 cp s3://ewo360-s3-configs/alpha-configuration/epam/newrelic.js /var/www/epam/newrelic.js --region us-west-2
+fi
+
+chown -R ubuntu:ubuntu /var/www/epam/

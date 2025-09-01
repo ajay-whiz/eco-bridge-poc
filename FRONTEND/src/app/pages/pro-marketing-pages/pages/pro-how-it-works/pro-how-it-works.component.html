@@ -1,0 +1,83 @@
+<div class="container-layout">
+  <div class="how-it-works">
+    <div class="container px-3" [ngClass]="currentUser ? 'mt-28' : 'mt-19'">
+      <ngx-hm-carousel [(ngModel)]="index" [data]="dataArr" class="carousel account-banner" [autoplay-speed]="60000" [autoplay]="true">
+        <section ngx-hm-carousel-container class="content">
+          <article class="item cursor-pointer visible_important" ngx-hm-carousel-item
+                   *ngFor="let data of dataArr | slice:0:3; let i = index">
+            <div class="img position-relative border-radius" *ngIf="isLoading"
+            [ngStyle]="{'background-image': 'url(' + ($any(data)?.featured_image?.thumbnail ? '\''+ $any(data)?.featured_image?.thumbnail + '\'' : 'https://staging-ewo-bucket.s3-us-west-2.amazonaws.com/thumb/800X800/1667882151077_dna_3656587.jpg') + ')'}">
+              <h1 class="resource-header"
+                  [innerHtml]="sanitizer.bypassSecurityTrustHtml(($any(data)?.title))"></h1>
+              <div class="d-flex justify-content-end buttons">
+                <a *ngIf="!currentUser" class="btn btn-primary" [routerLink]="['/pro/sign-up']">Register Now</a>
+                <a [routerLink]="['/pro/resume-registration']"
+                   class="btn btn-primary">Continue registration</a>
+                <a *ngIf="currentUser && business?.is_complete" [routerLink]="['/pro/user/'+currentUser?.username]"
+                   class="btn btn-primary">View profile</a>
+              </div>
+            </div>
+            <div class="img position-relative border-radius" *ngIf="!isLoading"
+            [ngStyle]="{'background-image': 'linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(196, 196, 196, 0) 50%), url(' + ($any(data)?.featured_image?.thumbnail ? '\''+ $any(data)?.featured_image?.thumbnail + '\'' : 'https://staging-ewo-bucket.s3-us-west-2.amazonaws.com/thumb/800X800/1667882151077_dna_3656587.jpg') + ')'}">
+              <h1 class="resource-header"
+                  [innerHtml]="sanitizer.bypassSecurityTrustHtml(($any(data)?.title))"></h1>
+              <div class="d-flex justify-content-end buttons">
+                <a *ngIf="!currentUser" class="btn btn-primary" [routerLink]="['/pro/sign-up']">Register Now</a>
+                <a [routerLink]="['/pro/resume-registration']"
+                   class="btn btn-primary">Continue registration</a>
+                <a *ngIf="currentUser && business?.is_complete" [routerLink]="['/pro/user/'+currentUser?.username]"
+                   class="btn btn-primary">View profile</a>
+              </div>
+            </div>
+            <div class="img position-relative border-radius" *ngIf="!isLoading"
+            [ngStyle]="{'background-image': 'linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(196, 196, 196, 0) 50%), url(' + ($any(data)?.featured_image?.thumbnail ? '\''+ $any(data)?.featured_image?.thumbnail + '\'' : 'https://staging-ewo-bucket.s3-us-west-2.amazonaws.com/thumb/800X800/1667882151077_dna_3656587.jpg') + ')'}">
+              <h1 class="resource-header"
+                  [innerHtml]="sanitizer.bypassSecurityTrustHtml((($any(data)?.title)))"></h1>
+              <div class="d-flex justify-content-end buttons">
+                <a *ngIf="!currentUser" class="btn btn-primary" [routerLink]="['/pro/sign-up']">Register Now</a>
+                <a [routerLink]="['/pro/resume-registration']"
+                   class="btn btn-primary">Continue registration</a> 
+                <a *ngIf="currentUser && business?.is_complete" [routerLink]="['/pro/user/'+currentUser?.username]"
+                   class="btn btn-primary">View profile</a>
+              </div>
+            </div>
+          </article>
+          <ng-template #infiniteContainer></ng-template>
+        </section>
+        <ng-template #carouselContent let-avatar let-i="index">
+          <article class="item cursor-pointer visible_important">
+            <div class="img"
+            [ngStyle]="{'background-image': 'linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(196, 196, 196, 0) 50%), url(' + (avatar?.featured_image?.thumbnail ? '\''+ avatar?.featured_image?.thumbnail + '\'' : 'https://staging-ewo-bucket.s3-us-west-2.amazonaws.com/thumb/800X800/1667882151077_dna_3656587.jpg') + ')'}">
+            </div>
+          </article>
+        </ng-template>
+        <ng-template #carouselDot let-model>
+          <div class="ball bg-accent"
+               [class.visible]="model.index === model.currentIndex"></div>
+        </ng-template>
+      </ngx-hm-carousel>
+      <div class="row mt-4">
+        <div class="col-md-12 col-sm-12">
+          <div class="container p-0 pro-user-grid">
+            <div class="row stories-row">
+              <div class="col-md-4 stories-card" *ngFor="let data of dataArr">
+                <div class="card">
+                  <a class="card-img-top" [href]="WP_STORIES_LINK + 'marketing_pages/' + data.slug">
+                    <img class="border-radius" [src]="data?.featured_image?.thumbnail ? data?.featured_image?.thumbnail : getImageFromContent(data)"
+                         onerror="this.src ='https://via.placeholder.com/800x300?text=NoImage'"/>
+                  </a>
+                  <div class="card-body pt-3">
+                    <h5 class="card-title pointer" (click)="goToArticle(WP_STORIES_LINK + 'marketing_pages/' + data.slug)">{{data.title}}</h5>
+                    <p class="card-content"
+                       [innerHtml]="sanitizer.bypassSecurityTrustHtml(((data.content)))"></p>
+                    <a [href]="WP_STORIES_LINK + 'marketing_pages/' + data.slug">Read more</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

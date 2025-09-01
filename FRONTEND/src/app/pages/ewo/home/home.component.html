@@ -1,0 +1,358 @@
+<ng-container *ngIf="currentUser">
+  <div class="container-fluid px-0">
+    <div class="hero-banner-maxHeight">
+      <section class="hero-banner"
+        [ngStyle]="{background: 'linear-gradient(180deg, rgba(51, 51, 51, 0) 0%, rgba(51, 51, 51, 0.5) 100%), url(\'' + (awsbucketUrl + 'ewob/ewob_' + bannerId + '.webp') + '\')' }">
+        <div class="grid welcome-container" *ngIf="loadBannerData">
+          <div class="inner-hero-banner-text">
+            <h1 class="ms-8 bold ms-0m" *ngIf="proUserRoles.indexOf(currentUser?.role) === -1">
+              <span>{{ homeData.post_login_welcome_msg_heading }} {{ currentUser?.first_name }}!</span>              
+            </h1>
+            <h1 class="ms-8 bold ms-0m" *ngIf="proUserRoles.indexOf(currentUser?.role) > -1">
+              <span>{{ homeData.post_login_welcome_msg_heading }} {{ business?.name?.name }}!</span>              
+            </h1>
+            <p class="mb-0 ms-8 fs-px-30">
+              {{ homeData.post_login_welcome_msg_1 }}
+            </p>
+            <p class="mb-0 ms-8 fs-px-30">
+              {{ homeData.post_login_welcome_msg_2 }}
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="productSec productOverpay">
+      <div *ngIf="imageList" class="container-fluid">
+        <div class="photo-container-grid px-2">
+          <ng-container *ngFor="let images of imageList; let i = index;">
+            <div *ngFor="let rec of images.data; let i = index;" class="p-0 photo-card">
+              <div class="productblock" *ngIf="(!rec.is_banner ? rec?.image_status === 'Published' : '') || ( rec.is_banner )">
+               <!-- temp disable by me
+                inViewport
+                  [inViewportOptions]="{ partial: false, threshold: [0, 1] }"
+                  (inViewportAction)="highlightTile($event, rec._id)" -->
+                <div [ngClass]="{
+                    productImg: true
+                  }" [style.background-image]="sanitizeImage(rec.picture_thumb_url)"  [routerLink]="['/image-gallery/' + rec._id]"
+                  (click)="countClick(rec._id)" style="background-position: center;">
+                  <div class="hoverPanel">
+                    <ul class="panelIcon">
+                      <!-- <li appCheckLoginClick (ngClick)="shareViaEmail($event, rec)">
+                        <img src="assets/img/share-icon.svg" />
+                        <span class="panelText">Share</span>
+                      </li> -->
+                      <li appCheckLoginClick (ngClick)="shareViaEmail($event, rec)">
+                        <img src="assets/img/email.svg" />
+                        <span class="panelText">Email</span>
+                      </li>
+                      <li appCheckLoginClick (ngClick)="savePhoto($event, rec)">
+                        <img src="assets/img/plus.svg" />
+                        <span class="panelText">Save</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="productDetail">
+                  <div class="productInfo">
+                    <div class="title">
+                      {{ rec?.subject ? rec?.subject : rec?.title }}
+                    </div>
+                    <span class="description" *ngIf="rec?.description">{{rec?.description}}</span>
+                  </div>
+                  <div class="cardInfo pt-0">
+                    <div class="business-profile">
+                      <a href="javascript:void(0)" appCheckLoginClick (ngClick)="router.navigate(['/pro/user/' , rec?.author_id?.username])">
+                        <img [src]="rec?.author_id?.picture_url ? rec?.author_id?.picture_url : '/assets/img/noImage.png'" alt="" />
+                        <label>{{rec?.promotion_title}}</label>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</ng-container>
+
+<ng-container *ngIf="!currentUser">
+  <section class="hero-banner home"
+    [ngStyle]="{ background: 'linear-gradient(180deg, rgba(196, 196, 196, 0) 0%, rgba(0, 0, 0, 0.8) 105.61%), url(\'' + (awsbucketUrl + 'ewob/ewob_' + bannerId + '.webp') + '\')' }">
+    <div class="container w-90 m-h-100">
+      <div class="grid m-h-100">
+        <div class="col8 col8_sm-6_xs-12 m-h-100">
+          <div class="hero-banner-text vhcenter left align-item-md-start">
+            <div>
+              <h1>{{ homeData.banner_text_line_1 }}<br />
+                {{ homeData.banner_text_line_2 }}<br />
+                {{ homeData.banner_text_line_3 }}</h1>
+              <a class="btn btn-primary-outline bg--white mT30" routerLink="/explore-features">Check out our features</a>
+            </div>
+          </div>
+        </div>
+        <div class="col4 col4_sm-6_xs-12 hide-sm">
+          <div class="sign-Up-Form" #sign_Up_Form id="sign_Up_Form">
+            <div class="signUpForm">
+              <div class="formTitile">New to <img src="assets/img/ewo-logo-new.svg" class="popup-logo">?
+                <span>Register Now!</span>
+              </div>
+              <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onSubmitRegister()" autocomplete="off">
+                <div class="formDiv">
+                  <div class="input">
+                    <div *ngIf="submitted && f['email'].errors" class="signup-validation">
+                      <div class="text-danger" *ngIf="f['email'].errors['required']">
+                        Email is required.
+                      </div>
+                      <div class="text-danger" *ngIf="f['email'].errors['email']">
+                        Email must be a valid email address.
+                      </div>
+                    </div>
+                    <input [ngClass]="{
+                        'red-border': submitted &&
+                          f['email'].errors && [
+                            f['email'].errors['required'] || f['email'].errors['email']
+                          ]
+                      }" class="email-input" type="email" formControlName="email" name="Email" placeholder="Email" />
+                  </div>
+                  <div class="btnBlock">
+                    <button type="submit" class="btn btn-primary w-100">
+                      Sign up with Email
+                    </button>
+                  </div>
+                  <div class="or">OR</div>
+                  <div class="ewoBtn">
+                    <div class="grid">
+                      <div class="col12 col12_sm-12_xs-12">
+                        <button type="button" class="btn btn--md outline ewo_btn ss-btn fbutton"
+                          (click)="signUpWithFB()">
+                          <i></i>
+                          <span> Continue with Facebook </span>
+                          <!--<img src="assets/img/fb-image.png" alt="FB Profile Photo" class="fixed-right">-->
+                        </button>
+                      </div>
+                      <div class="col12 col12_sm-12_xs-12">
+                        <button type="button" class="btn btn--md outline ewo_btn ss-btn gbutton"
+                          (click)="signUpWithGoogle()">
+                          <i></i>
+                          Continue with Google
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="signNote mt-0">
+                    Or
+                    <a href="javascript:" routerLink="/signin"> click here </a> to
+                    Sign in
+                  </div> -->
+                  <span class="NavigateText">
+                    <a href="javascript:" routerLink="/signin">Sign in </a>
+                    <div class="existing-user-text"> (existing users)</div>
+                  </span>
+                  <div class="formNote">
+                    By signing up, signing in or continuing, I agree to EWO's
+                    <a [href]="WP_LINK + 'privacy-policy'" tabindex="4" target="_blank">Terms of use</a>
+                    &
+                    <a [href]="WP_LINK + 'privacy-policy'" tabindex="5" target="_blank">Privacy policy</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="welcomeText">
+    <div class="container">
+      <div class="register-button">
+        <button class="btn white btn--md bg--green cutomBtn btn-width250 mt-1"
+          (click)="signUpDialogService.openModal(true)">
+          Register now
+        </button>
+      </div>
+      <div class="inner-container">
+        <div class="welcome-text">
+          <h4 class="sub-header sub-header--sm uppercase text-center">
+            Welcome to EWO
+          </h4>
+          <p class="text-center pt-0 fs-px-18">Your wellness destination</p>
+
+          <p class="mb-0 text-left">
+            {{ homeData.welcome_p1 }} {{ homeData.welcome_p2 }}
+          </p>
+
+          <p class="pt-0 text-left"></p>
+        </div>
+        <div class="serviceBlock">
+          <div class="grid">
+            <div class="col4 col4_sm-4_xs-12">
+              <div class="serviceBox">
+                <div class="serviceIcon">
+                  <!-- <i class="study-book"></i> -->
+                  <img class="img-box" src="assets/img/antonika-chanel.jpg" />
+                </div>
+                <h2 class="sub-header sub-header--sm uppercase text-left">
+                  {{ homeData.service_h1 }}
+                </h2>
+                <p class="text-left mb-0">{{ homeData.service_p1 }}</p>
+              </div>
+            </div>
+            <div class="col4 col4_sm-4_xs-12">
+              <div class="serviceBox">
+                <div class="serviceIcon">
+                  <!-- <i class="community-based"></i> -->
+                  <img class="img-box" src="assets/img/hiker.jpg" />
+                </div>
+                <h2 class="sub-header sub-header--sm uppercase text-left">
+                  {{ homeData.service_h2 }}
+                </h2>
+                <p class="text-left mb-0">{{ homeData.service_p2 }}</p>
+              </div>
+            </div>
+
+            <div class="col4 col4_sm-4_xs-12">
+              <div class="serviceBox">
+                <div class="serviceIcon">
+                  <!-- <i class="business-team-goal"></i> -->
+                  <img class="img-box" src="assets/img/pexels-lindey-frances.jpg" />
+                </div>
+                <h2 class="sub-header sub-header--sm uppercase text-left">
+                  {{ homeData.service_h3 }}
+                </h2>
+                <p class="text-left mb-0">{{ homeData.service_p3 }}</p>
+              </div>
+            </div>
+
+            <div class="col-12 text-center mb-2">
+              <!-- <a href="javascript:void(0);" class="btn white btn--md bg--green cutomBtn btn-width250 me-sm-4 mt-1"
+                 [routerLink]="'/growth'">Pros Enter Here</a> -->
+              <button class="btn btn-primary get_btn"
+                (click)="signUpDialogService.openModal(true)">
+                Get Started
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</ng-container>
+
+<ng-container *ngIf="!currentUser">
+  <section class="productSec mt-2">
+    <div *ngIf="imageList" class="container-fluid">
+      <div class="photo-container-grid px-2">
+        <ng-container *ngFor="let images of imageList; let i = index;">
+          <div *ngFor="let rec of images.data; let i = index;" class="p-0 photo-card">
+            <div class="productblock" *ngIf="(!rec.is_banner ? rec?.image_status === 'Published' : '') || ( rec.is_banner )">
+              <!-- 
+              temp disable by me
+              inViewport
+                [inViewportOptions]="{ partial: false, threshold: [0, 1] }"
+                (inViewportAction)="highlightTile($event, rec._id)"  -->
+              
+              <div [ngClass]="{
+                  productImg: true
+                }" [style.background-image]="sanitizeImage(rec.picture_thumb_url)" 
+                [routerLink]="['/image-gallery/' + rec._id]"
+                (click)="countClick(rec._id)" style="background-position: center;">
+                <!-- <div class="promotionName" *ngIf="rec.promotion_title">
+                  <a href="{{ rec?.label_link }}" target="_self" (click)="stopModalBox($event)">{{ rec.promotion_title |
+                    titlecase }}</a>
+                </div> -->
+                <div class="hoverPanel">
+                  <ul class="panelIcon">
+                    <li appCheckLoginClick (ngClick)="shareViaEmail($event, rec)">
+                      <img src="assets/img/share-icon.svg" />
+                      <span class="panelText">Share</span>
+                    </li>
+                    <li appCheckLoginClick (ngClick)="savePhoto($event, rec)">
+                      <img src="assets/img/plus.svg" />
+                      <span class="panelText">Save</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="productDetail">
+                <div class="productInfo">
+                  <div class="title">
+                    {{ rec?.subject ? rec?.subject : rec?.title }}
+                  </div>
+                  <span class="description" *ngIf="rec?.description">{{rec?.description}}</span>
+                  <!-- <ng-container *ngIf="rec?.description.length > 90">
+                        <span>... </span>
+                        <a class="see-more" href="javascript:void(0);" [routerLink]="['/image-gallery/' + rec?._id]">see more</a>
+                      </ng-container> -->
+                </div>
+
+                <div class="cardInfo pt-0">
+                  <div class="business-profile">
+                    <a href="javascript:void(0)" appCheckLoginClick (ngClick)="router.navigate(['/pro/user/' , rec?.author_id?.username])">
+                      <img [src]="rec?.author_id?.picture_url ? rec?.author_id?.picture_url : '/assets/img/noImage.png'" alt="" />
+                      <label>{{rec?.promotion_title}}</label>
+                    </a>
+                  </div>
+                  <div class="accessTime accessTime2">
+                    <ul>
+                      <li class="list-story">
+                        <!-- <ng-container *ngIf="rec?.used_stories[0]; else noStory">
+                          <a [href]="
+                                  WP_STORIES_LINK + rec?.used_stories[0].story_url
+                                "><i class="zmdi zmdi-bookmark green"></i></a>
+                        </ng-container>
+                        <ng-template #noStory>
+                          <i class="zmdi zmdi-bookmark"></i>
+                        </ng-template> -->
+
+                      </li>
+                      <!-- <li class="list d-flex align-items-center comment-icon"
+                        [ngStyle]="rec.subject != '' && { cursor: 'pointer' }"
+                        (click)="router.navigate(['/image-gallery/' + rec._id])">
+                      
+                        <img src="../../../../assets/img/comment grey 1.svg" width="18px" height="18px" alt="comment">
+                        <span>{{ rec?.total_comment }}</span>
+                      </li> -->
+                      <!-- <li class="list">
+                        <i class="fa-thumbs-up" [ngClass]="!!rec?.exp_like ? 'green fas' : 'far'" [hover-class]="rec" 
+                          appCheckLoginClick (ngClick)="toggleLike($event, rec)">
+                        </i>
+                        <span>{{
+                          rec?.total_like
+                          }}</span>
+                      </li> -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </section>
+</ng-container>
+
+<!-- <div
+  class="showFooter active1 fadeInRight animated1"
+  id="showFooter"
+  (click)="showFooter = !showFooter"
+  *ngIf="showFooterBtn && showBtn"
+>
+  <img
+    src="assets/img/bottom-arrow.png"
+    alt=""
+    *ngIf="!showFooter; else closeIcon"
+  />
+  <ng-template #closeIcon>
+    <i class="zmdi zmdi-close zmdi-hc-3x"></i>
+  </ng-template>
+</div>
+<div class="goTop" id="backToTop" *ngIf="showBtn">
+  <a href="javascript:void(0);"
+    ><img src="assets/img/top-arrow.png" alt=""
+  /></a>
+</div>
+<div [ngClass]="{ footerFix: showFooter }"></div> -->

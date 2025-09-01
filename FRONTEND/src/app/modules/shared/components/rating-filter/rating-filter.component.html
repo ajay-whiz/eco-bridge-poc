@@ -1,0 +1,21 @@
+<div [ngClass]="{'rating-star-wrapper': pageName === 'providerFilter'}">
+  <h6 class="search-text insurance-header-wrapper" *ngIf="pageName === 'providerFilter'">Select Provider ratings and your budgetary preference </h6>
+  <div>
+    <p class="search-area-text" *ngIf="pageName === 'providerFilter'">Provider ratings</p>
+    <form class="mt-4">
+      <ul class="rating-star">
+        <li *ngFor="let item of ratings" class="rating-checkbox-filter-wrapper">
+
+          <label class="custom-checkbox">
+            <input type="radio" class="check_active form-control" (click)="onChange(item)" [ngClass]="{'active': ratingCheckbox?.value === item.value}" 
+              name="ratting" [value]="item.value"/>
+            <span class="custom-checkbox-label">
+              <app-rating [rate]="item.value === 1 ? 0 : item.value" [spacing]="2" [readonly]="true" [showOnlyFilled]="true"></app-rating> 
+              <span class="rating-text-wrapper">{{item.text}}</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </form>
+  </div>
+</div>

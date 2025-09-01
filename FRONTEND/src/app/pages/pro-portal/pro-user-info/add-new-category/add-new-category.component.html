@@ -1,0 +1,20 @@
+<div class="alert-popup">
+  <div class="popup-header mt-2">
+    <h4 class="popup-title fs-px-18">New Category: <span class="text-dark">{{data.category && data.category.name ? data.category.name : data.category}}</span></h4>
+  </div>
+
+  <div class="popup-body text-start">
+    <p class="mb-0">
+      {{data.isNew ? 'You are adding the category above. If satisfied, click Confirm.' : 'This category already exists. Please select it in the dropdown under the Category field.'}}
+      <!-- <input class="form-control" name="" id="" [(ngModel)]="category" maxlength="500"> -->
+    </p>
+    <p *ngIf="data.isNew" class="mt-0">Click Cancel to make changes.</p>
+    <!-- <div class="d-flex justify-content-end pt-1 text-999 fs-px-14">{{500 - category?.length}} chars</div> -->
+  </div>
+  <div class="popup-footer text-end pb-10 mb-1">
+    <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeEvent()">
+      {{data.isNew ? 'Cancel' : 'Close'}}
+    </button>
+    <button type="button" class="btn btn-primary" value="Submit" (click)="nextEvent()" *ngIf="data.isNew" [disabled]="isSave">{{isSave ? 'Confirming' : 'Confirm'}}</button>
+  </div>
+</div>

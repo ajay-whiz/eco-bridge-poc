@@ -1,0 +1,8 @@
+::ng-deep{
+  .email-verification-modal.modal-dialog{
+    max-width: 450px;
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+}

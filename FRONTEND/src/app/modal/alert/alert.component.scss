@@ -1,0 +1,37 @@
+::ng-deep {
+  // Overlay
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
+  .alert-popup-modal-wrapper{
+    flex-flow: column;
+  }
+  .alert-popup {
+    .alert-popup-content-wrapper{
+      padding: 30px;
+      flex-basis: auto;
+    }
+    .multiple-header-content-wrapper{
+      padding: 30px 80px;
+    }
+    .btn-cancel:hover {
+      color: #28a745 !important;
+      background-color: inherit !important;
+      border-color: #28a745;
+    }
+    button:focus {
+      outline: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+}
+.text-alignment{
+  text-align: left;
+}

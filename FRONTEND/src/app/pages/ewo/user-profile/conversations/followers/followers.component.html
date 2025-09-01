@@ -1,0 +1,67 @@
+<div class="row">
+  <div class="col-sm-12 pe-0 mT10 mB10 col-lg-3">
+    <app-community-sidenav></app-community-sidenav>
+  </div>
+  <div class="col-sm-12 col-lg-9 pL10 mT10 mB10">
+    <div class="container-fluid px-0">
+      <div class="bg--white border rounded p-5">
+        <div class="share-media-filter directory-filter">
+          <h4 class="directory-title">Followers <ng-container *ngIf="memberList.length">({{memberList.length}})</ng-container></h4>
+          <div class="d-flex flecx-column flex-md-row align-items-md-center mb-5 pb-2" *ngIf="memberList.length">
+            <div class="search-filter">
+              <label class="search-label">Search</label>
+              <div class="position-relative" #hiddenMemberLabel>
+                <input type="search" class="form-control " placeholder="Find your people" [(ngModel)]="searchMemberText"
+                  (keyup)="onSearchMember()" />
+              </div>
+              <h5 class="search-result">Results: {{searchedMemberList.length}}</h5>
+            </div>
+            <div class="filter-by px-3 ms-15">
+              <label>Filter by:</label>
+              <ng-select class=" action-dd z-index-500" [closeOnSelect]="true" [clearable]="false" [searchable]="false"
+                [(ngModel)]="selectedFilter" bindLabel="name" bindValue="id" [items]="filters"
+                (change)="changefilterOption($event.id)">
+              </ng-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-media-wrapper">
+          <ul class="share-list">
+            <li class="media-list-item" *ngFor="let item of filteredMemberList">
+              <div class="share-person-image">
+                <img [src]="item?.picture ? item?.picture : 'assets/img/noImage.png'"
+                  onerror="this.src = 'assets/img/noImage.png'" alt="pImg" />
+              </div>
+              <div class="share-person-name">
+                <h4>
+                  <span class="pro-badge" *ngIf="proUserRoles.indexOf(item.userrole) !== -1">Pro</span>
+                  <a *ngIf="proUserRoles.indexOf(item.userrole) !== -1" [routerLink]="[ '/pro/user', item.username]"> {{item?.business_name ? item.business_name : item.fullname}}</a>
+                  <a *ngIf="proUserRoles.indexOf(item.userrole) == -1" href="javascript:void(0)" [routerLink]="[ '/user', item.username ]"> {{item?.business_name ? item.business_name : item.fullname}}</a>
+                </h4>
+                <a class="mutual-button" href="javascript:void(0)" *ngIf="item.isFollowing == true" [class.disabled]="user?._id !== currentUser?._id">
+                  <span class="mutual">Mutual</span>
+                  <span (click)="followerFollowing(item)" class="unfollow">Unfollow</span>
+                </a>
+                <a class="mutual-button" href="javascript:void(0)" [class.disabled]="followUnfollowLoader || user?._id !== currentUser?._id"
+                  *ngIf="item.isFollowing == false">
+                  <span class="mutual">Follow</span>
+                  <span (click)="followerFollowing(item)" class="unfollow">Mutual</span>
+                </a>
+              </div>
+            </li>
+            <ng-container *ngIf="memberList.length">
+              <li *ngIf="!filteredMemberList.length" class="no-result-found">No results found</li>
+            </ng-container>
+            <ng-container *ngIf="!loading && !memberList.length">
+              <li class="no-list-found mb-4">
+                <h4>You do not have any Followers yet.</h4>
+                <p><a [href]="WP_LINK +'/'+ 'help'">Click</a> to navigate to Help pages and search for articles on Followers.</p>
+              </li>
+            </ng-container>       
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,235 @@
+<% layout('layouts/admin1') %>
+<!-- Page-Title -->
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Editing: Explore Features</h4>
+        <ol class="breadcrumb">
+            <li><a href="<%= admin_url %>">ePam Home</a></li>
+            <li class="active">Explore features</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box ">
+    <form method="post" role="form">
+        <div class="col-md-12">
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Banner Text Line 1</label>
+                    <input type="hidden" name="_id" value="<%= (data && data._id) ? data._id : '' %>">
+                    <input type="text" class="form-control" name="banner_text_line_1"
+                        value="<%= (data && data.banner_text_line_1) ? data.banner_text_line_1 : '' %>"
+                        placeholder="Enter Banner Text Line 1">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Banner Text Line 2</label>
+                    <input type="text" class="form-control" name="banner_text_line_2"
+                        value="<%= (data && data.banner_text_line_2) ? data.banner_text_line_2 : '' %>"
+                        placeholder="Enter Banner Text Line 2">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Banner Text Line 3</label>
+                    <input type="text" class="form-control" name="banner_text_line_3"
+                        value="<%= (data && data.banner_text_line_3) ? data.banner_text_line_3 : '' %>"
+                        placeholder="Enter Banner Text Line 3">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Banner Image URL</label>
+                    <input type="text" class="form-control" name="banner_image_url"
+                        value="<%= (data && data.banner_image_url) ? data.banner_image_url : '' %>"
+                        placeholder="Enter Banner Image URL 1">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Banner Image URL 2</label>
+                    <input type="text" class="form-control" name="banner_image_url_2"
+                        value="<%= (data && data.banner_image_url_2) ? data.banner_image_url_2 : '' %>"
+                        placeholder="Enter Banner Image URL 2">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-12">
+                    <label class="control-label">Tabs</label>
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th width="250">Title</th>
+                            <th style="width: calc(100% - 300px);">Content</th>
+                            <th width="50"><a href="/configuration/explore-features?action=addTab"><i class="fa fa-fw fa-plus"></i></a></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <% for (var i = 0; i < data.tabs.length; i++ ) { %>
+                        <tr>
+                            <td>
+                                <input type="text" class="form-control" name="tabs[<%= i %>][title]"
+                                    value="<%= (data.tabs[i].title) ? data.tabs[i].title : '' %>"
+                                    placeholder="Enter Tab Title" style="width:100%">
+                            </td>
+                            <td>
+                                <textarea class="summernote" name="tabs[<%= i %>][content]" rows="10" style="width:100%">
+                                <%= (data.tabs[i].content) ? data.tabs[i].content : '' %></textarea>
+                            </td>
+                            <td>
+                                <a href="/configuration/explore-features?action=delTab&index=<%= i %>">
+                                    <i class="fa fa-fw fa-trash text-danger"></i></a>
+                            </td>
+                        </tr>
+                        <% } %>
+                        </tbody>
+                    </table>
+                    <script type="text/javascript">
+                    $(document).ready(function () {
+                        $('.summernote').summernote();
+                    });
+                    </script>
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 1 Title</label>
+                    <input type="text" class="form-control" name="facilities_topic1_title"
+                        value="<%= (data && data.facilities_topic1_title) ? data.facilities_topic1_title : '' %>"
+                        placeholder="Enter Facilities Topic 1 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 1 Body</label>
+                    <input type="text" class="form-control" name="facilities_topic1_body"
+                        value="<%= (data && data.facilities_topic1_body) ? data.facilities_topic1_body : '' %>"
+                        placeholder="Enter Facilities Topic 1 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 1 Image URL</label>
+                    <input type="text" class="form-control" name="facilities_topic1_img"
+                        value="<%= (data && data.facilities_topic1_img) ? data.facilities_topic1_img : '' %>"
+                        placeholder="Facilities Topic 1 Image URL">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 2 Title</label>
+                    <input type="text" class="form-control" name="facilities_topic2_title"
+                        value="<%= (data && data.facilities_topic2_title) ? data.facilities_topic2_title : '' %>"
+                        placeholder="Enter Facilities Topic 2 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 2 Body</label>
+                    <input type="text" class="form-control" name="facilities_topic2_body"
+                        value="<%= (data && data.facilities_topic2_body) ? data.facilities_topic2_body : '' %>"
+                        placeholder="Enter Facilities Topic 2 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 2 Image URL</label>
+                    <input type="text" class="form-control" name="facilities_topic2_img"
+                        value="<%= (data && data.facilities_topic2_img) ? data.facilities_topic2_img : '' %>"
+                        placeholder="Facilities Topic 2 Image URL">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 3 Title</label>
+                    <input type="text" class="form-control" name="facilities_topic3_title"
+                        value="<%= (data && data.facilities_topic3_title) ? data.facilities_topic3_title : '' %>"
+                        placeholder="Enter Facilities Topic 3 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 3 Body</label>
+                    <input type="text" class="form-control" name="facilities_topic3_body"
+                        value="<%= (data && data.facilities_topic3_body) ? data.facilities_topic3_body : '' %>"
+                        placeholder="Enter Facilities Topic 3 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Facilities Topic 3 Image URL</label>
+                    <input type="text" class="form-control" name="facilities_topic3_img"
+                        value="<%= (data && data.facilities_topic3_img) ? data.facilities_topic3_img : '' %>"
+                        placeholder="Facilities Topic 3 Image URL">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 1 Title</label>
+                    <input type="text" class="form-control" name="our_content_topic1_title"
+                        value="<%= (data && data.our_content_topic1_title) ? data.our_content_topic1_title : '' %>"
+                        placeholder="Enter Our Content Topic 1 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 1 Body</label>
+                    <input type="text" class="form-control" name="our_content_topic1_body"
+                        value="<%= (data && data.our_content_topic1_body) ? data.our_content_topic1_body : '' %>"
+                        placeholder="Enter Our Content Topic 1 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 1 Image URL</label>
+                    <input type="text" class="form-control" name="our_content_topic1_img"
+                        value="<%= (data && data.our_content_topic1_img) ? data.our_content_topic1_img : '' %>"
+                        placeholder="Our Content Topic 1 Image URL">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 2 Title</label>
+                    <input type="text" class="form-control" name="our_content_topic2_title"
+                        value="<%= (data && data.our_content_topic2_title) ? data.our_content_topic2_title : '' %>"
+                        placeholder="Enter Our Content Topic 2 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 2 Body</label>
+                    <input type="text" class="form-control" name="our_content_topic2_body"
+                        value="<%= (data && data.our_content_topic2_body) ? data.our_content_topic2_body : '' %>"
+                        placeholder="Enter Our Content Topic 2 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 2 Image URL</label>
+                    <input type="text" class="form-control" name="our_content_topic2_img"
+                        value="<%= (data && data.our_content_topic2_img) ? data.our_content_topic2_img : '' %>"
+                        placeholder="Our Content Topic 2 Image URL">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 3 Title</label>
+                    <input type="text" class="form-control" name="our_content_topic3_title"
+                        value="<%= (data && data.our_content_topic3_title) ? data.our_content_topic3_title : '' %>"
+                        placeholder="Enter Our Content Topic 3 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 3 Body</label>
+                    <input type="text" class="form-control" name="our_content_topic3_body"
+                        value="<%= (data && data.our_content_topic3_body) ? data.our_content_topic3_body : '' %>"
+                        placeholder="Enter Our Content Topic 3 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 3 Image URL</label>
+                    <input type="text" class="form-control" name="our_content_topic3_img"
+                        value="<%= (data && data.our_content_topic3_img) ? data.our_content_topic3_img : '' %>"
+                        placeholder="Our Content Topic 3 Image URL">
+                </div>
+            </div>
+            <div class="row form-group">
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 4 Title</label>
+                    <input type="text" class="form-control" name="our_content_topic4_title"
+                        value="<%= (data && data.our_content_topic4_title) ? data.our_content_topic4_title : '' %>"
+                        placeholder="Enter Our Content Topic 4 Title">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 4 Body</label>
+                    <input type="text" class="form-control" name="our_content_topic4_body"
+                        value="<%= (data && data.our_content_topic4_body) ? data.our_content_topic4_body : '' %>"
+                        placeholder="Enter Our Content Topic 4 Body">
+                </div>
+                <div class="col-md-4">
+                    <label for="title" class="control-label">Our Content Topic 4 Image URL</label>
+                    <input type="text" class="form-control" name="our_content_topic4_img"
+                        value="<%= (data && data.our_content_topic4_img) ? data.our_content_topic4_img : '' %>"
+                        placeholder="Our Content Topic 4 Image URL">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="text-end">
+                <button type="submit" class="btn btn-primary waves-effect waves-light ladda-button" data-style="slide-left">Submit</button>
+            </div>
+        </div>
+    </form>
+</div>

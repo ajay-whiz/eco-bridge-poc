@@ -1,0 +1,29 @@
+::ng-deep{
+  .custom-grey.ng-select,
+  .alert-popup{
+    .popup-body{
+      overflow: visible;
+      min-height: 180px;
+      .content-label{
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 12px; 
+      }
+      .copymedia-select{     
+        .ng-dropdown-panel{
+          width: 100% !important;
+          .ng-dropdown-panel-items{
+            max-height: 140px;
+            min-height: 140px;
+            .ng-option:last-child{
+              background: transparent;
+              .ng-option-label{
+                color: #3aa757 !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+@use '../../../../../scss/responsive.scss' as *;
+app-category-sidebar{
+    max-width: 300px;
+    width: 100%;
+    @include media-breakpoint-only(lg){
+        width: 200px;
+    }
+    @include media-breakpoint-only(sm){
+        display: none;
+    }
+
+}
+app-story-cards{
+    max-width: calc(100% - 300px);
+    @include media-breakpoint-only(lg){
+       max-width: calc(100% - 200px);
+    } 
+}

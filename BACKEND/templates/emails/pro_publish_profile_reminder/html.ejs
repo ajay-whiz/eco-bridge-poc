@@ -1,0 +1,72 @@
+<%- include('../../partials/header', {title: 'Remember to publish your profile'}); %>  
+<!-- Middle Content-->            
+<tr>
+  <td style="font-family: Roboto, sans-serif; border-bottom: 1px solid #ccc;border-right: 0px; border-left: 0px;">
+    <table style="width: 100%; border: 0;">
+      <tr>
+        <td colspan="3" style="height: 40px;"></td>
+      </tr>
+      <tr>
+          <td style="width: 80px;"></td>
+          <td>
+            <table style="width: 100%;">
+              <tr>
+                <td> 
+                  <p style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 19px; font-weight: 500; margin: 0 0 2px;color: #333333;">
+                    Hello new Pro!
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td style="height: 10px;"></td>
+              </tr>
+              <tr>
+                <td style="border-bottom: 0px solid #CCCCCC;padding: 0;">
+                  <p style="font-family: Roboto, sans-serif;;font-size: 14px; line-height: 21px; font-weight: 400; margin: 0 0 0px;color: #666666;">
+                    Please update and then publish your profile if you have not already done so.
+                    Your profile should start getting visitors once published. Our users are keen to learn more about your services.
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td style="height: 10px;"></td>
+              </tr>
+              <tr>
+                <td style="border-bottom: 0px solid #CCCCCC;padding: 0;">
+                  <p style="font-family: Roboto, sans-serif;;font-size: 14px; line-height: 21px; font-weight: 400; margin: 0 0 0px;color: #666666;">
+                    We look forward to helping you achieve your business goals.
+                  </p>
+                </td>
+              </tr>
+              <tr>
+                <td style="height: 50px;"></td>
+              </tr>
+              <tr>
+                <td style="padding: 0;vertical-align: top; text-align: center;">
+                  <!--[if mso]>
+                    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="<%= custom.pro_profile_link %>" style="height:40px;v-text-anchor:middle;width:198px;" arcsize="10%" stroke="#3AA757" fillcolor="#3AA757">
+                    <w:anchorlock/>
+                    <center>
+                  <![endif]-->
+                    <a href="<%= custom.pro_profile_link %>"
+                      style="font-size: 14px; color: #fff;text-decoration: none; background-color: #3AA757; border-radius: 5px; padding: 10px 20px; margin-top: 10px; font-weight: 500;height: 40px; text-align: center;">
+                      Continue
+                    </a>
+                  <!--[if mso]>
+                    </center>
+                    </v:roundrect>
+                  <![endif]-->          
+                </td>
+              </tr>             
+            </table>
+          </td>
+          <td style="width: 80px;"></td>
+      </tr>
+      <tr>
+        <td colspan="3" style="height: 40px;"></td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<!-- End Middle Content-->
+<%- include('../../partials/footer_with_logo'); %>

@@ -1,0 +1,65 @@
+<% layout('layouts/admin1') %>
+<!-- Page-Title -->
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Edit Profile</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li class="active">Edit profile</li>
+        </ol>
+    </div>
+</div>
+<form class="form-horizontal" method="post" role="form" enctype="multipart/form-data">
+    <div class="row card-box">
+        <div class="col-md-2">
+            <div class="profile-detail card-box">
+                <div>
+                    <!--img src="<%=user.profile_image%>" alt="profile-image"-->
+                </div>
+            </div>                   
+        </div>
+        <div class="col-md-6">
+        <div class="form-group">
+            <label class="col-md-3 control-label">First Name</label>
+            <div class="col-md-9">
+                <input class="form-control" placeholder="First Name" type="text" required="required" value="<%=user.applicantFName%>" name="applicantFName">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-3 control-label">Middle Name</label>
+            <div class="col-md-9">
+                <input class="form-control" placeholder="Middle Name" type="text" required="required" name="applicantMName" value="<%=user.applicantMName%>">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-3 control-label">Last Name</label>
+            <div class="col-md-9">
+                <input class="form-control" placeholder="Last Name" type="text" required="required" name="applicantLName" value="<%=user.applicantLName%>">
+            </div>
+        </div>        
+        <div class="form-group">
+            <label class="col-md-3 control-label">Mobile No</label>
+            <div class="col-md-9">
+                <input class="form-control" placeholder="Mobile No" type="text" required="required" name="mobileNo" value="<%=user.mobileNo%>">
+            </div>
+        </div>        
+        <!--div class="form-group">
+            <label class="col-md-3 control-label">Profile Image</label>
+            <div class="col-md-9">
+                <input type="file" class="filestyle" data-buttontext="Select file" name="image_file" data-buttonname="btn-white">
+            </div>
+        </div-->        
+        <div class="form-group">
+            <label class="col-md-3 control-label">Home Address</label>
+            <div class="col-md-9">
+                <textarea rows="" cols="" class="form-control" name="homeAddress" placeholder="homeAddress"><%=user.homeAddress%></textarea>
+            </div>
+        </div>         
+    </div>
+    <!-- End row -->
+    <div class="row">
+        <div class="text-end">
+            <button type="submit" class="btn btn-primary waves-effect waves-light">Submit</button>
+        </div>
+    </div>
+</form>

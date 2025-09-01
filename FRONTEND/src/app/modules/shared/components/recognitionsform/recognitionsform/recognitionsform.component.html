@@ -1,0 +1,95 @@
+<form [formGroup]="form">
+    <div class="row m-0">
+      <div class="col mt-5">
+        <div class="row">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-3">
+              <label class="text-666 mb-2" for="organization">Organization / Publications #{{index+1}}</label>
+              <input class="form-control fs-px-14 resize-vertical" id="organization" (keyup)="resetBtnName()"
+                placeholder="Enter name of awarding organization" rows="5" formControlName="org"/>
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{70 - (form?.controls?.['org']?.value?.length)}} remaining
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12">
+            <p class="text-999 fs-px-14 mt-md-4 lh-5">Magazine or professional org e.g. xyz magazine, Oct 2020
+              issue</p>
+          </div>
+        </div>
+  
+        <div class="row">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-3">
+              <label class="text-666 mb-2" for="tagline">Tagline / Basis for selection 
+                <span *ngIf="form?.controls?.['tagline']?.errors?.['required']" class="text-999 fw-normal"> (required)
+                </span>
+              </label>
+              <input type="text" id="tagline" class="form-control fs-px-14" (keyup)="resetBtnName()"
+                placeholder="Example: Seattle’s Best Doctors" formControlName="tagline" />
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{70 - form?.controls?.['tagline']?.value?.length}} remaining
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-3">
+              <label class="text-666 mb-2 d-flex justify-content-between" [for]="'dateProvided'+index">
+                <span>Date of recognition<span *ngIf="form?.controls?.['provided_at']?.errors?.['required']"
+                    class="text-999 fw-normal"> (required) </span> </span>
+                <span class="text-danger" *ngIf="form?.controls?.['provided_at']?.errors?.['dateValidator']">
+                  Please enter valid date.
+                </span>
+              </label>
+              <div 
+              *ngIf="!f?.['isDateEdit']?.value" 
+              class="form-control fs-px-14" 
+              contenteditable="true"
+              (focus)="toggleDateView(index, false)">
+              {{getConvertedDateNew(f?.['provided_at']?.value)}}
+              </div>
+
+              <input type="text" class="form-control fs-px-14" name="provided_at"
+                formControlName="provided_at" placeholder="MM DD YYYY" matInput mask="00 00 0000"
+                [dropSpecialCharacters]="false"
+                (blur)="toggleDateView(index, true)"
+                (keyup)="resetBtnName()"
+                *ngIf="f?.['isDateEdit']?.value"
+                [id]="'dateProvided'+index"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57'>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12"></div>
+        </div>
+  
+        <div class="row mt-4">
+          <div class="col-md-12 col-xl-7 col-sm-12 mb-3">
+            <div class="row align-items-center">
+              <div class="col-md-6 col-sm-12">
+                <span (click)="addTestimonial()" [class.disabled]="length >= 5">
+                  <a href="javascript:void(0);" class="bold fs-14">
+                    + Add recognition
+                  </a>
+                </span>
+              </div>
+              <div class="col-md-6 col-sm-12 d-flex justify-content-end">
+                <button  (click)="deleteTestimonial(index, data._id || null)" type="button" class="btn btn-outline-primary  btn-cancel">
+                  Delete
+                </button>
+                <button [ngClass]="{'bg--grey--gray text-white pointer-none': form.invalid || formSaved}" (click)="saveTestimonial(data._id || null)" type="submit" class="btn btn-outline-primary btn-save">
+                  {{saveButtonText}}
+                </button>
+              </div>
+            </div>           
+          </div>          
+        </div>
+      </div>
+    </div>
+  </form>
+  <ng-container *ngIf="length !== index+1">
+      <hr>
+  </ng-container>

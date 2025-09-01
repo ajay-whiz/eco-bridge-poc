@@ -1,0 +1,15 @@
+{
+	"name": "epam",
+	"script": "./bin/www",
+	"instances": "max",
+	"exec_mode": "cluster",
+	"cwd": "/var/www/epam",
+	"log_date_format": "YYYY-MM-DD HH:mm Z",
+	"error_file": "./../logs/pm2/epam-err.log",
+	"log_file": "./../logs/pm2/epam-combined.log",
+	"combine_logs": true,
+	"merge_logs": true,
+	"time": true,
+	"watch": false
+	// "ignore_watch": ["*.log", "uploads", "downloads", "node_modules", "public"]
+}

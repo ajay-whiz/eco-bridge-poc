@@ -1,0 +1,230 @@
+<div class="message-profile-page row mT10 mB10">
+  <div class="col-md-5 col-lg-4 col-xl-3 col-sm-12 pR10 mB10">
+    <div class="section bg-white border rounded">
+      <div class="user-section">
+        <div class="d-flex align-items-center justify-content-md-between">
+          <label class="previous-chat-title">Message Inbox </label>
+          <div class="dropdown-box chat-filter-dropdown">
+            <mat-form-field appearance="fill">
+              <mat-select [(value)]="selectedMemberType" (selectionChange)="changeMemberView($event)">
+                <mat-option value="allMember">All</mat-option>
+                <mat-option value="pro-basic">Pros</mat-option>
+                <mat-option value="user_basic">Users</mat-option>
+                <mat-option value="blockedUser">Blocked</mat-option>
+                <mat-option value="ewo-team">ewo team</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <form class="example-form search-form chat-inbox-input">
+          <mat-form-field class="example-full-width message-input-chat" appearance="fill">
+            <mat-label>Search by member name</mat-label>
+            <input type="text" name="filtertext" matInput [(ngModel)]="searchKey" (keyup)="searchByName()" />
+            <span class="search-icon">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M6.25825 1.24461C7.22097 1.24373 8.16233 1.52841 8.96323 2.06263C9.76414 2.59685 10.3886 3.35661 10.7576 4.2458C11.1267 5.13499 11.2237 6.11365 11.0364 7.05799C10.8491 8.00232 10.386 8.86989 9.70552 9.55095C9.02508 10.232 8.15793 10.696 7.21377 10.8841C6.26961 11.0722 5.29085 10.9761 4.40133 10.6079C3.5118 10.2397 2.75147 9.61592 2.21652 8.81551C1.68156 8.01509 1.39603 7.074 1.39603 6.11127C1.40186 4.82312 1.91586 3.58932 2.82632 2.67804C3.73678 1.76675 4.9701 1.25162 6.25825 1.24461ZM6.25825 0.333496C5.11551 0.333496 3.99844 0.672357 3.04829 1.30723C2.09814 1.9421 1.35758 2.84446 0.920279 3.90021C0.482972 4.95596 0.368553 6.11768 0.59149 7.23846C0.814427 8.35924 1.36471 9.38874 2.17274 10.1968C2.98078 11.0048 4.01028 11.5551 5.13106 11.778C6.25184 12.001 7.41356 11.8865 8.46931 11.4492C9.52506 11.0119 10.4274 10.2714 11.0623 9.32123C11.6972 8.37108 12.036 7.25401 12.036 6.11127C12.036 4.57891 11.4273 3.10931 10.3438 2.02577C9.26021 0.942224 7.79061 0.333496 6.25825 0.333496Z"
+                  fill="#333333" />
+                <path
+                  d="M14.5551 13.7958L11.2795 10.498L10.6484 11.1247L13.924 14.4225C13.9651 14.4639 14.014 14.4969 14.0679 14.5194C14.1218 14.5419 14.1796 14.5536 14.238 14.5538C14.2964 14.5541 14.3542 14.5428 14.4083 14.5206C14.4623 14.4984 14.5114 14.4659 14.5529 14.4247C14.5943 14.3836 14.6273 14.3347 14.6498 14.2808C14.6723 14.2269 14.684 14.1691 14.6842 14.1107C14.6844 14.0523 14.6732 13.9945 14.651 13.9404C14.6288 13.8864 14.5963 13.8373 14.5551 13.7958Z"
+                  fill="#333333" />
+              </svg>
+            </span>
+          </mat-form-field>
+        </form>
+      </div>
+      <div class="chat-box">
+        <!-- move the badge counter  by nishant on 28/10/2022.EWO-1955-NK -->
+        <ul class="chat-list">
+          <li *ngFor="let user of dataList?.data;" class="user-chat-container" [ngClass]="{'active-user': user?.user?._id === activatedUserChat?.user?._id}">
+            <a href="javascript:void(0)" class="message-text-wrap" (click)="setChatWindow(user,skip,limit)">
+              <span class="user-img">
+                <!-- <span class="message-no"
+                  *ngIf="user?.unreadCount && (user?.unreadCount > 0)">{{user?.unreadCount}}</span> -->
+                <img alt="user-img" class=""
+                  src="{{(user?.user && user?.user?.picture_url) ? user?.user?.picture_url : '/assets/img/avatar.jpg' }}">
+                <small *ngIf="user?.user?.username !== 'ewot'" class="status"
+                  [ngClass]="{'bg-success':user?.user?.onLine}"></small>
+              </span>
+              <div class="position-relative w-100">
+                <h4 [ngClass]="user?.unreadCount > 0 ? 'boldText': ''"> {{ (user?.user && user?.user?.business_name ?
+                  user?.user?.business_name : user?.user?.first_name + '
+                  '+user?.user?.last_name.toString().charAt(0).toUpperCase()+'.') == "Ewo T." ? "EWO Team" : (user?.user
+                  && user?.user?.business_name ? user?.user?.business_name : user?.user?.first_name + '
+                  '+user?.user?.last_name.toString().charAt(0).toUpperCase()+'.') }}
+                  <span class="blocked-user" *ngIf="user?.user.isBlocked">Blocked</span>
+                </h4>
+                <div class="d-flex justify-content-between align-items-start">
+                  <p *ngIf="user.senderId == currentUser._id" [ngClass]="(user?.status == '')? 'boldText': ''" class="user-inner-html"
+                    [innerHTML]="user?.message && user?.message.includes('<img') && !user.message.includes('<a') ? 'Image': user?.message.endsWith('</a><span></span>')?'Video': user?.message | stripHtmlTags | safeHtml : user?.user : 'sender'">
+                  </p>
+                  <p *ngIf="user.senderId != currentUser._id" [ngClass]="(user?.status == '')? 'boldText': ''" class="user-inner-html"
+                    [innerHTML]="user?.message && user?.message.includes('<img') && !user.message.includes('<a') ? 'Image': user?.message.endsWith('</a><span></span>')?'Video': user?.message | stripHtmlTags | safeHtml : user?.user : 'receiver'">
+                  </p>
+                  <div style="width: 30px;">
+                    <span class="counter"
+                      *ngIf="user?.unreadCount && (user?.unreadCount > 0)">{{user?.unreadCount}}</span>
+                  </div>
+                </div>
+                <span class="message-time">
+                  {{user?.sentTime | bellDateFormat}}, &nbsp;{{user?.sentTime |
+                  date:'shortTime'}}</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <ul class="chat-list" *ngIf="dataList?.data?.length == 0 && false">
+          <li class="user-chat-container">
+            <div>
+              <h4>
+                No results found
+              </h4>
+            </div>
+
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7 col-lg-8 col-xl-9 col-sm-12 ps-lg-0 mB10">
+    <div class="section bg-white chat-detail border rounded"
+      *ngIf="(dataList?.original && dataList?.original.length > 0)  && !isEwoTeamChatMessages">
+      <div class="loader" *ngIf="this.isLoader"></div>
+      <div class="user-detail d-flex ps-3" *ngIf="!this.isLoader">
+        <div class="left-box">
+          <div class="chat-user-img" (click)="navigateToProfilePage(activatedUserChat)"> <img alt="user-img"
+              [src]="activatedUserChat?.user && activatedUserChat?.user?.picture_url ? activatedUserChat?.user?.picture_url : '/assets/img/avatar.jpg'">
+          </div>
+          <div class="chat-user-detail">
+            <!-- user details change by nishant on 29/09/2022.EWO-2020-NK -->
+            <h4 (click)="navigateToProfilePage(activatedUserChat)">{{ (activatedUserChat?.user &&
+              activatedUserChat?.user?.business_name ?
+              activatedUserChat?.user?.business_name : activatedUserChat?.user?.first_name + ' '+
+              activatedUserChat?.user?.last_name.toString().charAt(0).toUpperCase()+'.') == "Ewo T." ? "EWO Team" :
+              (activatedUserChat?.user && activatedUserChat?.user?.business_name ?
+              activatedUserChat?.user?.business_name : activatedUserChat?.user?.first_name + ' '+
+              activatedUserChat?.user?.last_name.toString().charAt(0).toUpperCase()+'.')}}</h4>
+            <span class="author-font"
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'user_basic' && messageReciever?.occupation && activatedUserChat?.user?.username !== 'ewot'">
+              {{messageReciever?.occupation}} &nbsp;| 
+            </span>
+            <span class="author-font"
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'user_basic' && activatedUserChat?.user?.username !== 'ewot' && (messageReciever?.city && (messageReciever?.state || messageReciever?.state_code))">
+              {{messageReciever?.city}},
+              {{messageReciever?.state_code || messageReciever?.state.toString().substr(0, 2).toUpperCase()}} &nbsp;|
+            </span>
+            <span class="author-font"
+              *ngIf="messageReciever?.hobbies && activatedUserChat?.user?.role == 'user_basic' && activatedUserChat?.user?.username !== 'ewot'">
+              Hobbies:
+              {{getHobbies(messageReciever?.hobbies)}}
+            </span>
+            <!-- author details change by nishant on 7/10/2022.EWO-2797 -->
+            <span class="author-font"
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'author' && messageReciever?.occupation">
+              {{messageReciever?.occupation}} &nbsp;|
+            </span>
+            <span class="author-font"
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'author' && (messageReciever?.city && messageReciever?.state)">
+              {{messageReciever?.city}},
+              {{messageReciever?.state_code || messageReciever?.state}} &nbsp;|
+            </span>
+            <span class="author-font" *ngIf="messageReciever?.hobbies && activatedUserChat?.user?.role == 'author'">
+              Hobbies: {{messageReciever?.hobbies}} &nbsp;|
+            </span>
+            <span
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'pro-basic'">{{messageReciever.first_name}}
+              {{messageReciever?.last_name?.toString().charAt(0).toUpperCase()+'.'}} &nbsp;|
+            </span>
+            <span
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'pro-basic' && businessCategory">
+              {{businessCategory}} &nbsp;|
+            </span>
+            <span
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'pro-basic' && messageReciever?.occupation">
+              {{messageReciever?.occupation}} &nbsp;|
+            </span>
+            <span
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'pro-basic' && (messageReciever?.business['locations'][0].location.city)">
+              {{messageReciever?.business['locations'][0].location.city}}, 
+              <ng-container *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'pro-basic' && (messageReciever?.business['locations'][0].location.state_code || messageReciever.business['locations'][0].location.state)">
+                {{(messageReciever.business['locations'][0].location.state_code || messageReciever?.business['locations'][0].location.state.toString().substr(0, 2).toUpperCase()) }} 
+              </ng-container> &nbsp;| 
+            </span>
+            <span style="color: #666;"
+              *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'pro-basic' && activatedUserChat?.user?.licence">
+              License: {{activatedUserChat?.user?.licence ? activatedUserChat?.user?.licence :"" }} </span>
+            <span *ngIf="activatedUserChat?.user?.username == 'ewot'">Customer Service</span>
+          </div>
+        </div>
+        <div class="right-box" *ngIf="activatedUserChat?.user?.username !== 'ewot'">
+          <a [class.disable]="isBlocking" href="javascript:void(0)" (click)="blockUser(this.activatedUserChat?.user?._id)" class="block-user-text">
+            {{this.activatedUserChat?.user?.isBlocked ?
+            "Unblock" : "Block"}} member
+          </a>
+        </div>
+      </div>
+      <div class="chat" (scroll)="scrollHandler(scrollMe);" #scrollMe scrollTop="{{scrollMe?.scrollHeight}}">
+        <ng-container *ngFor="let message of messageList; let i=index;">
+          <div class="loader small-loader" *ngIf="isLoadingup"></div>
+          <div class="date" *ngIf=" i==0 "><span> {{message?.sentTime | date:'EEE, MMM dd'}}</span></div>
+          <div class="date"
+            *ngIf="i!=0 && (message.sentTime | date:'dd, MMM yy') != (messageList[i-1].sentTime | date:'dd, MMM yy')">
+            <span>{{message?.sentTime | date:'EEE, MMM dd'}}</span>
+          </div>
+          <div class="incoming_msg" *ngIf="message.senderId != currentUser._id">
+            <div class="matMenu-box" *ngIf="message?.userName?.username !== 'ewot'">
+              <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 2C5.55228 2 6 1.55228 6 1C6 0.447715 5.55228 0 5 0C4.44772 0 4 0.447715 4 1C4 1.55228 4.44772 2 5 2Z" fill="#666666"/>
+                  <path d="M5 5C5.55228 5 6 4.55228 6 4C6 3.44772 5.55228 3 5 3C4.44772 3 4 3.44772 4 4C4 4.55228 4.44772 5 5 5Z" fill="#666666"/>
+                  <path d="M5 8C5.55228 8 6 7.55228 6 7C6 6.44772 5.55228 6 5 6C4.44772 6 4 6.44772 4 7C4 7.55228 4.44772 8 5 8Z" fill="#666666"/>
+                </svg>
+                <!-- <svg width="15" height="15" viewBox="0 0 3 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="1.5" cy="1.5" r="1.5" fill="#666666" />
+                  <circle cx="1.5" cy="5.5" r="1.5" fill="#666666" />
+                  <circle cx="1.5" cy="9.5" r="1.5" fill="#666666" />
+                </svg> -->
+              </button>
+              <mat-menu #menu="matMenu" xPosition="before">
+                <button mat-menu-item *ngIf="message.flagged" [disabled]="isBlocked" (click)="flagMessageDialog(message, 0)"><span>Unflag
+                  message</span></button>
+              <button mat-menu-item *ngIf="!message.flagged" [disabled]="isBlocked" (click)="flagMessageDialog(message, 1)"><span>Flag
+                    message</span></button>
+              </mat-menu>
+            </div>
+            <!-- <div class="incoming_msg_img" *ngIf="activatedUserChat?.user && activatedUserChat?.user?.role == 'user_basic'"> -->
+            <div class="receiver_msg">
+              <div class="received_msg">
+                <app-view-preview [data]="message"></app-view-preview>
+                <a *ngIf="message?.link" class="d-block" [href]="message.link" target="_blank"> <span class="inner-span"
+                    [innerHTML]="message.message | safeHtml : chatUsers.length && ((message.senderId == chatUsers[1]._id) ? chatUsers[1] : chatUsers[0]) : 'receiver' | linkify"></span>
+                </a>
+                <span *ngIf="!message?.link" class="inner-span" [innerHTML]="message.message  | linkify"></span>
+                <span class="time">{{ message.sentTime | date:'shortTime' }}</span>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="outgoing_msg" *ngIf="message.senderId === currentUser._id">
+            <div class="sent_msg">
+              <app-view-preview [data]="message"></app-view-preview>
+              <label class="inner-span"
+                [innerHTML]="message.message | safeHtml : chatUsers.length && ((message.senderId == chatUsers[1]._id) ? chatUsers[0] : chatUsers[1]) : 'sender' | linkify"></label>
+              <span class="time">{{ message.sentTime | date:'shortTime' }}</span>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+      <div class="send-message" *ngIf="!this.isLoader && !replyTomsg">
+        <angular-editor [(ngModel)]="htmlContent" [config]="config" class="message-texteditor" [disabled]="isBlocked" (paste)="onPaste($event)">
+        </angular-editor>
+        <button class="angular-editor-button" tabindex="-1" title="Insert Video" type="button" id="insertVideo-"
+          (click)="sendVideo()"><i class="fa fa-video-camera"></i></button>
+
+        <button class="btn btn-primary" type="submit" value="Submit" [disabled]="isBlocked"
+          (click)="sendMessage(htmlContent)">Send</button>
+      </div>
+    </div>
+  </div>
+</div>

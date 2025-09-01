@@ -1,0 +1,189 @@
+.sub-title {
+    font-size: 16px;
+    color: #666666;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+p.sub-heading {
+    font-weight: 400;
+    color: #999999;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+.attribute-input p {
+    display: inline-block;
+    font-size: 14px;
+    color: #666666;
+    font-weight: 400;
+    margin-left: 8px;
+    margin-bottom: 0;
+    vertical-align: middle;
+    margin-right: 8px;
+    margin-top: 7px;
+}
+.attribute-input .checkbox__button {
+    transition: all 0.3s;
+    height: 22px;
+    width: 22px;
+    border: 2px solid #9e9e9e;
+    display: inline-block;
+    position: relative;
+    border-radius: 50px;
+    vertical-align: middle;
+}
+.attribute-input .checkbox__input.checkedRadio + .checkbox__button {
+    border: 2px solid #4ca858;
+    background-color: transparent !important;
+}
+.attribute-input .checkbox__button::after {
+    border-radius: 50px;
+    display: block;
+    position: absolute;
+    content: "" !important;
+    top: 50%;
+    left: 50%;
+    height: 12px;
+    width: 12px;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s;
+    border: none;
+    color: #4ca858;
+    background-color: #4ca858;
+}
+
+.attribute-input .checkbox__input.checkedRadio + .checkbox__button::after {
+    opacity: 1;
+}
+.community-scroll {
+    max-height: 190px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 16px;
+}
+.pro-specilty-check {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.custom-checkbox span.custom-checkbox-label.search-selected {
+    color: #3aa757;
+}
+.category-list-box div {
+    display: inline-block;
+    overflow: hidden;
+    width: 100%;
+}
+
+.category-list-arrow {
+    position: absolute;
+    right: 20px;
+    top: 0;
+    bottom: 0;
+}
+
+.category-list-top {
+    width: 6px;
+    height: 6px;
+    border-style: solid;
+    border-width: 0 6px 6px 6px;
+    border-color: transparent transparent #3aa757 transparent;
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    cursor: pointer;
+}
+
+.category-list-bottom {
+    width: 6px;
+    height: 6px;
+    border-style: solid;
+    border-width: 6px 6px 0 6px;
+    border-color: #3aa757 transparent transparent transparent;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    cursor: pointer;
+}
+.category-list-box .custom-checkbox {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
+    &:last-child{
+        margin-bottom: 0;
+    }
+}
+.service-title {
+    width: 100%;
+    display: block;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: -0.4px;
+    color: #666666;
+    margin-bottom: 8px;
+}
+
+.search-category-title {
+    position: relative;
+    .input.form-control.wdth{
+        width: 100%;
+    }
+    .no-type-found{
+        & + ::ng-deep typeahead-container{
+            height: 320px !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            .dropdown-item{
+                background: transparent;
+                text-align: center;
+                font-size: 24px;
+                color: #999;
+                font-weight: 500;
+                margin-bottom: 20px;
+            }
+        }
+    }
+    ::ng-deep typeahead-container{
+        min-width: 100%;
+        width: 100%;
+        min-height: 335px;
+    }
+    label {
+        font-size: 14px;
+        font-weight: 400;
+        color: #666;
+    }
+}
+
+.search-category-data{
+    min-height: 271px;
+}
+
+.pro-specialty-title {
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.4px;
+    color: #666666;
+    margin-bottom: 18px;
+}
+
+.attribute-common-search{
+    padding-left: 1px;
+}
+.sepc-keyword-input{
+    height: 40px;
+}
+:host ::ng-deep .error-text{
+    p{
+        font-size: 24px;
+        line-height: 28px;
+        font-weight: 500;
+        margin-bottom: 0;
+        &:first-child{
+            margin-bottom: 20px;
+        }
+    }
+}

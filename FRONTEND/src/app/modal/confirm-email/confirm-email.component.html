@@ -1,0 +1,20 @@
+<div class="alert-popup confirm-email-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Authenticate your email address</h4>
+    <button type="button" class="close-btn" (click)="closeModal()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="3.88871" y1="3.88912" x2="11.6669" y2="11.6673" stroke="#666666" />
+        <line x1="3.88863" y1="11.6674" x2="11.6668" y2="3.88927" stroke="#666666" />
+      </svg>
+    </button>
+
+  </div>
+  <div class="popup-body text-start">
+    <p>We sent an email to the address provided. If you can’t find it, please check your spam folder.</p>
+    <p>Click on the link inside to continue registration. This link expires in an hour. You will have to request a new
+      email if you do not click on the link before then.</p>
+  </div>
+  <div class="popup-footer text-end">
+    <button class="btn btn-primary" (click)="sendEmailNotification()">Resend email</button>
+  </div>
+</div>

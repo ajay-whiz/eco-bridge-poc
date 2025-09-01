@@ -1,0 +1,178 @@
+@import '../../../../scss/variables';
+
+.account-banner {
+  .business-name {
+    color: $white;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.5rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    h1 {
+      word-break: break-word;
+      &.isExceedLimit {
+        font-size: 24px;
+        text-transform: capitalize;
+      }
+    }
+  }
+
+  .banner-cover {
+    height: 360px;
+    display: flex;
+    justify-content: center;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    .avatar {
+      max-width: 180px;
+      max-height: 180px;
+      width: 100%;
+      height: 100%;
+      top: 57%;
+      left: 1.8rem;
+      border: 0px solid $white;
+      box-sizing: border-box;
+      border-radius: 5px;
+      z-index: 1;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .username-container {
+      padding: 1.25rem 2.25rem 2rem 0;
+
+      .user-name {
+        color: $white;
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: 600;
+        margin-bottom: 10px !important;
+        line-height: 48px;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;        
+      }
+
+      .user-location {
+        color: $white;
+        font-family: Roboto;
+        font-style: normal;
+        font-size: 20px;
+
+        &.ps-px-26{
+          font-size: 26px;
+        }
+      }      
+    }
+  }
+
+  .user-location {
+    font-size: 14px !important;
+    &.ps-px-16{
+      font-size: 16px !important;
+    }
+  }
+}
+
+.topheight{
+  height: 48px !important;
+}
+
+.h-80{
+  height: calc(100% - 48px) !important;
+}
+
+@media (max-width: 1199px) {
+  .account-banner {
+    .banner-cover {
+      height: 260px;
+      .avatar {
+        max-width: 130px;
+        max-height: 130px;
+      }
+      .username-container{
+        .user-name{
+          font-size: 30px !important;
+          &.pb-2{
+            padding-bottom: 0.25rem !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .account-banner {    
+    .banner-cover {
+      height: 260px;      
+      .avatar {
+        max-width: 120px;
+        max-height: 120px;
+        top: calc(100% - 100px);
+      }
+      .username-container{
+        .user-name{
+          line-height: 28px !important;
+          font-size: 24px !important;
+          &.pb-2{
+            padding-bottom: 0.25rem !important;
+          }
+        }        
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {  
+  .account-banner {
+    .topheight {
+      height: 40px !important;
+    }
+    .h-80{
+      height: calc(100% - 100px) !important;
+    }
+    .banner-cover{
+      height: 360px;
+      .avatar {       
+        left: 25px;
+        width: 100px;
+        height: 100px;
+        top: calc(100% - 80px);
+      }
+      .username-container{
+        padding: 1.25rem 1.25rem 0 0;
+        padding-left: 25px !important;
+        padding-right: 25px !important;
+        .user-name{
+          line-height: 24px !important;
+          font-size: 20px !important;
+          &.pb-2{
+            padding-bottom: 0.25rem !important;
+          }
+        }              
+      }
+      .smallicon{
+        img{
+          width: 12px;
+        }
+        span{
+          font-size: 14px;
+        }
+      }
+      .telephone{
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+<div class="container-fluid pro-user-view-profile h-100">
+  <div class="row bg--white border rounded py-6 px-4 h-100">
+      <div class="col-12 px-0">
+        <!-- Tabs -->
+        <div class="row">
+          <div class="col-sm-12 pt-1">
+            <!-- <ul class="nav nav-tabs profile-tabs my-5" id="myTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button onclick="openTab(event, 'About')" class="tablinks nav-link active" type="button">About Us</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button onclick="openTab(event, 'Services')" class="tablinks nav-link" type="button">Services</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button onclick="openTab(event, 'Problems')" class="tablinks nav-link" type="button">Problems treated</button>
+              </li>
+            </ul> -->
+           
+            <div class="tab-content" id="myTabContent">
+              <!-- Services Tab Content -->
+              <div class="tab-pane active" id="Services">
+                <div class="row">
+                  <div class="col-xl-8 col-sm-12 pe-15">
+                    <h6 class="text-black text-normal m-0 py-3 text-right tagline">
+                      <div *ngIf="business?.tagline" class="d-flex justify-content-between align-items-center">
+                        <span class="pro-profile-tagline">{{business?.tagline}}</span>
+                        <!-- <span class="text-666 text-primary fs-px-14"
+                          *ngIf="user?.username === currentUser?.username"> | </span> -->
+                        <a [routerLink]="['/pro/account/business-profile']" [queryParams]="{locId: locationId}"
+                          *ngIf="user?.username === currentUser?.username" class="text-primary edit-icon"
+                          >
+                        </a>
+                      </div>
+                    </h6>
+                    <!-- About our Services -->
+                    <ng-container *ngIf="location?.about_services">
+                      <h6 class="py-3 m-0 profile-title-wrapper border-bottom-grey">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <span class="fs-px-20 text_333">About our Services</span>
+                          <!-- <span *ngIf="user?.username === currentUser?.username"> | </span> -->
+                          <a (click)="servicetable()" [routerLink]="['/pro/account/business-profile']"
+                            [queryParams]="{locId: locationId}" *ngIf="user?.username === currentUser?.username"
+                            class="text-primary edit-icon"></a>
+                        </div>
+                      </h6>
+                   
+                    <p class="text_666 fs-px-14 text-justify list-type-true"
+                      [innerHtml]="location?.about_services"></p>
+                    </ng-container>      
+                    <!-- Our services -->
+                    <ng-container *ngIf="location?.diff_services">
+                        <h6 class="pt-4 pb-3 mb-0 profile-title-wrapper border-bottom-grey">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-px-20 text_333">How our services are different</span>
+                            <!-- <span *ngIf="user?.username === currentUser?.username"> | </span> -->
+                            <a [routerLink]="['/pro/account/business-profile']" [queryParams]="{locId: locationId}"
+                            *ngIf="user?.username === currentUser?.username" class="text-primary edit-icon"></a>
+                          </div>
+                        </h6>
+                    
+                      <p class="text_666 fs-px-14 text-justify m-0 mb-0 list-type-true"
+                        [ngClass]="{'limitTextHeight': !isReadMore}" [innerHtml]="location?.diff_services"></p>
+                    </ng-container>
+                  </div>
+                  <div class="col-xl-4 col-sm-12 center about-me-wrapper">
+                    <!-- About Section -->
+                    <div class="about-me-box-wrapper">
+                      <a class="about-link cursor-pointer" (click)="navigateToAboutUs()">
+                        <div *ngIf="user?.username === currentUser?.username" class="rounded about-image position-relative"
+                          [ngStyle]="{'background-image': 'url(\'' + (coverImage) + '\')','background-size': 'cover', 'background-repeat': 'no-repeat'}"
+                        >
+                          <!-- <button class="btn btn-cover-photo"  ><img src="assets/img/camera.svg">Change photo or video</button> -->
+                        </div>
+                      </a>
+                      <a class="about-link cursor-pointer" (click)="navigateToAboutUs()">
+                        <div *ngIf="user?.username !== currentUser?.username" class="rounded about-image position-relative"
+                          [ngStyle]="{'background-image': 'url(\'' + (coverImage) + '\')','background-size': 'cover', 'background-repeat': 'no-repeat'}">
+                          <!-- <button class="btn btn-cover-photo"  ><img src="assets/img/camera.svg">Change photo or video</button> -->
+                        </div>
+                      </a>
+                        <span class="cover-image-about-us-text-wrapper" *ngIf="!business?.is_published">
+                          Cover image from About Us Mediabook
+                        </span>
+                        <div class="hoverPanel">
+                          <a class="about-link cursor-pointer" (click)="navigateToAboutUs()">About Us Mediabook</a>
+                        </div>
+                    </div>
+                    <!-- Business hours -->
+                    <!-- <ng-container *ngIf="location?.hours">
+                      <div class="mt-9">
+                        <h5 class="pt-0 pb-3 profile-title-wrapper border-bottom-grey">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-px-20">Business hours</span>
+                          </div>
+                        </h5>
+                          <div *ngIf="location?.hours" class="text_666666 fs-px-14 text-start list-type-true business-hours" [innerHtml]="location?.hours"></div>
+                      </div>
+                    </ng-container> -->
+                      <!-- <h4 class="fs-px-14 mt-2 cursor-pointer about-link" id="one" (click)="navigateToAboutUs()">About Us</h4> -->
+                      <!-- <a class="fs-px-14 fw-bold" href="javascript:void(0);"
+                      *ngIf="user?.role === 'pro-premium' && this.aboutUs" (click)="navigateToAboutUs()">View staff bios</a> -->
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-12">
+                     <!-- List of Services -->
+                     <ng-container *ngIf="(services$ | async)?.length || (getCommaService$ | async)?.length">
+                      <h6 class="pt-4 pb-3 m-0 profile-title-wrapper border-bottom-grey">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fs-px-20 text_333">List of Services</span>
+                        </div>
+                      </h6>
+                      <div class="white-space col-md-12 drag-slider-wrapper px-10 mb-11" *ngIf="(getCommaService$ | async)?.length && selectedServiceType=='csv'">
+                        <p class="text_666">{{getCommaService$ | async}}</p>
+                      </div>
+                      <div class="white-space col-md-12 drag-slider-wrapper px-10 mb-10" *ngIf="(services$ | async)?.length && selectedServiceType=='table'">
+                        <div #serviceTable (scroll)="onWindowScroll('service')"
+                          class="example-container mat-elevation-z8 mat-table-div-wrapper service-mat-table-scroll scroll-x">
+                          <table mat-table *ngIf="serviceDataSource.length" [dataSource]="serviceDataSource"
+                            class="mat-table-wrapper">
+                            <ng-container *ngFor="let col of displayedServiceColumns" [matColumnDef]="col">
+                              <th mat-header-cell *matHeaderCellDef [ngClass]="{'d-none': !(isShowTitleForservices$ | async)}"
+                                class="mat-table-width-wrapper mat-cell-mat-row-wrapper service-cell"> {{
+                                col.includes(DEFAULT_SERVICE_TITLE) ? '' : col }} </th>
+                              <td mat-cell *matCellDef="let element" class="mat-cell-mat-row-wrapper service-cell">
+                                {{element[col]}} </td>
+                            </ng-container>
+                            <tr mat-header-row *matHeaderRowDef="displayedServiceColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedServiceColumns;"></tr>
+                          </table>
+                        </div>
+                        <a [ngClass]="leftScrollServiceTable < 2 ? 'disable-scroll' : ''" href="javascript:void(0);"
+                          class="position-absolute slider-left-arrow" (click)="leftClick('service')">                          
+                          <img class="position-absolute" style="
+                            top: 7px;
+                            left: 10px;
+                            transform: rotate(180deg);
+                          " src="assets/img/right-vector.svg" />
+                        </a>
+                        <a [ngClass]="rightScrollServiceTable < 2 ? 'disable-scroll' : ''" href="javascript:void(0);"
+                          class="position-absolute slider-right-arrow" (click)="rightClick('service')">                          
+                          <img class="position-absolute" style="top: 7px; right: 10px" src="assets/img/right-vector.svg" />
+                        </a>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              </div>
+              <!-- End Services Tab Content -->
+            </div>
+          </div>
+        </div>    
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="addService">
+  <ul class="pagination">
+    <!-- Prev -->
+    <li class="prev" [class.disabled]="config.currentPage === 1">
+      <a href="javascript:;" (click)="goToPage(config.currentPage - 1)">
+        <svg
+          width="8"
+          height="16"
+          viewBox="0 0 8 18"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M3.93385e-07 8.9996C4.21635e-07 9.18833 0.0543866 9.37706 0.162431 9.53724L5.61803 17.6241C5.89328 18.0317 6.42281 18.1221 6.80095 17.8248C7.17909 17.529 7.26288 16.958 6.98726 16.5488L1.89399 8.9996L6.98726 1.45115C7.26287 1.04276 7.17908 0.471808 6.80095 0.175235C6.42281 -0.122134 5.89328 -0.0317334 5.61803 0.375861L0.162431 8.46195C0.0543865 8.62213 3.65135e-07 8.81086 3.93385e-07 8.9996Z"
+            fill="#999999"
+          ></path></svg>
+      </a>
+    </li>
+    @for(page of pages; track page){
+        <!-- Page Numbers -->
+        <li [class.active]="page === config.currentPage">
+        <a href="javascript:;" (click)="goToPage(page)">{{ page }}</a>
+        </li>
+    }
+
+    <!-- Next -->
+    <li class="next" [class.disabled]="config.currentPage === config.totalPages">
+      <a href="javascript:;" (click)="goToPage(config.currentPage + 1)">
+        <svg
+          width="8"
+          height="16"
+          viewBox="0 0 8 18"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+        <path
+            d="M8.00122 8.9996C8.00122 9.18833 7.94683 9.37706 7.83879 9.53724L2.38319 17.6241C2.10794 18.0317 1.57841 18.1221 1.20027 17.8248C0.822128 17.529 0.738338 16.958 1.01396 16.5488L6.10723 8.9996L1.01396 1.45115C0.738349 1.04276 0.822139 0.471808 1.20027 0.175235C1.57841 -0.122134 2.10794 -0.0317334 2.38319 0.375861L7.83879 8.46195C7.94683 8.62213 8.00122 8.81086 8.00122 8.9996Z"
+            fill="#999999"></path>
+        </svg>
+      </a>
+    </li>
+  </ul>
+</div>

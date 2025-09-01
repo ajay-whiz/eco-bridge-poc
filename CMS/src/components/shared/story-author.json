@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_shared_story_authors",
+  "info": {
+    "displayName": "Story Author"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "profile_image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "author_introduction": {
+      "type": "richtext"
+    },
+    "desgination": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

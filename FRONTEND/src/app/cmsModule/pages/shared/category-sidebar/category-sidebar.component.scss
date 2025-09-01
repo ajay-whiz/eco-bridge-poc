@@ -1,0 +1,48 @@
+.category-sidebar{
+    display: flex;
+    gap: 40px;
+    flex-direction: column;
+    h4{
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    ul{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        li{
+            margin-bottom: 10px;
+            a{
+                text-decoration: none;
+                color: #333;
+                font-size: 14px;
+                font-weight: 500;
+                transition: all 0.3s ease 0s;
+                -moz-transition: all 0.3s ease 0s;
+                -webkit-transition: all 0.3s ease 0s;
+                display: block;
+                &:hover{
+                    color: #3AA757;
+                }
+                &.accordion_title{
+                    display: flex;
+                    justify-content: space-between;
+                }
+                .arrow{
+                    &.open{
+                        transform: rotate(180deg);
+                    }
+                }
+            }
+            .sub-categories{
+                list-style: none;
+                padding-left: 25px;
+                margin-top: 8px;
+                li{
+                    margin-bottom: 8px;
+                }
+            }
+        }
+    }
+}

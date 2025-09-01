@@ -1,0 +1,43 @@
+ol{
+  padding-left: 20px;
+  li{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 30px;
+    color: #666;
+    margin-bottom: 5px;
+  }
+  &.popup-checklist{
+    list-style: decimal;
+    ol{
+      margin-top: 10px;
+      list-style: lower-alpha;
+      li{
+        font-size: 14px;
+        line-height: 20px;
+        margin-bottom: 7px;
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .alert-popup{
+    .popup-body {
+      padding: 30px 70px 20px;
+      text-align: center;
+      max-height: 80vh;
+      overflow: auto;
+      padding-right: 78px;
+
+      @media (max-width:767px){
+        padding: 10px 20px;
+        padding-right: 40px;
+      }
+    }
+    .popup-footer {
+      padding: 0 40px 30px;
+      text-align: end;
+    }
+  }  
+}

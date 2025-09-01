@@ -1,0 +1,420 @@
+@import "../../../../../scss/variables";
+
+::ng-deep {
+  .alert-popup {
+    .popup-body {
+      text-align: left;
+    }
+  }
+  .basic-registration {
+    .dropdown-menu {
+      max-width: 535px;
+      .dropdown-item {
+        span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          display: block !important;
+          white-space: nowrap;
+        }
+      }
+    }
+    label{
+      font-weight: 500;
+      color: #666 !important;      
+    }
+    .sendMail{
+      min-width: 170px;
+      width: 100% !important;
+      height: 74px !important;
+      font-size: 24px !important;
+      border-radius: 12px !important;
+    }
+    .disabled-input{
+      color: #999 !important;
+    }
+  }
+  .basic-registration-state-dropdown {
+    .ng-placeholder {
+      display: block;
+    }
+    .ng-clear-wrapper {
+      display: none;
+    }
+  }
+  .sub-cat-dropdown-wrappper {
+    .ng-clear-wrapper {
+      display: none;
+    }
+  }
+}
+
+input.form-control.fs-px-14.wdths {
+  width: 100%;
+  max-width: 16.5rem;
+  padding-right: 2.3rem !important;
+}
+
+.long-and-truncated {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+span.error-message {
+  position: absolute;
+  right: -5rem;
+  top: 34px;
+  color: red;
+}
+
+span.error-message.right {
+  right: -10rem !important;
+}
+
+.basic-registration {
+  .image-box {
+    width: 200px;
+    background: #cccccc;
+    border: 1px solid #cccccc;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+    object-fit: contain;
+  }
+  .image-boxing {
+    width: 200px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    border-radius: 0 0 5px 5px;
+  }
+  a {
+    cursor: pointer;
+    &:hover {
+      color: $primary !important;
+    }
+
+    &.text-999,
+    &.text-999:hover{
+      color: #999 !important;
+    }
+  }
+  .info-tooltip {
+    font-family: "Roboto", sans-serif;
+    position: absolute;
+    top: 0px;
+    right: -280px;
+    background: #fff;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 10px;
+    width: 270px;
+    height: auto;
+
+    &:before {
+      content: "";
+      top: 37px;
+      position: absolute;
+      background-color: #fff;
+      left: -9px;
+      width: 16px;
+      height: 16px;
+      border-left: 1px solid #cccccc;
+      border-top: 1px solid #cccccc;
+      transform: rotate(-33.5deg) skew(20deg);
+    }
+
+    p {
+      font-weight: normal;
+      color: #999;
+      font-size: 14px;
+      line-height: 21px;
+      margin-bottom: 0px;
+      padding-left: 15px;
+      text-indent: -15px;
+    }
+  }
+  .tooltips-container {
+    font-family: "Roboto", sans-serif;
+    position: absolute;
+    top: 9px;
+    right: -255px;
+    background: #efefef;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 20px;
+    width: 370px;
+    height: 139px;
+    margin-right: -140px;
+
+    .tooltips-head {
+      font-weight: normal;
+      color: #333333;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .tooltips-text {
+      font-weight: normal;
+      color: #333333;
+      font-size: 14px;
+      line-height: 21px;
+    }
+
+    &:before {
+      content: "";
+      top: 35px;
+      position: absolute;
+      left: -10px;
+      width: 0;
+      height: 0;
+      border-top: 6px solid transparent;
+      border-right: 10px solid #cccccc;
+      border-bottom: 6px solid transparent;
+    }
+  }
+  .pr-0{ 
+    padding-right: 0 !important;    
+  }
+  .form-check-input:disabled{
+    opacity: 1;
+  }
+  .mt-12{
+    margin-top: 2.5rem !important;
+  }
+  .form-control {
+    &::placeholder {
+      color: #333;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .basic-registration {
+      box-shadow: 0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14),
+        0 9px 46px 8px rgba(0, 0, 0, 0.12);
+      border: 0px !important;
+    }
+    .tooltips-container {
+      display: none;
+    }
+    .text-end {
+      text-align: center !important;
+    }
+    .adjustment {
+      margin-top: -13px;
+      p {
+        line-height: 14px !important;
+        margin: 0;
+      }
+    }
+    .box-container {
+      display: flex;
+      img,
+      span {
+        display: block;
+      }
+    }
+  }
+
+  ::ng-deep .ng-select.dropdown {
+    border: 1px solid #dc4139;
+  }
+
+  .form-control.is-invalid.dropdown {
+    background-position: right calc(1em + 0.1875rem) center !important;
+  }
+
+  .text-align-email {
+    color: #666;
+    font-size: 14px;
+    font-family: Roboto;
+    line-height: 18px;
+    padding-left: 0;
+    padding-top: 10px;
+  }
+}
+
+.info-text {
+  font-size: 14px !important;
+  padding-left: 6px;
+  line-height: 16px;
+}
+
+.bussiness-name-title {
+  position: relative;
+  top: 22px;
+}
+
+.zipcode-loader {
+  position: relative;
+  .theme-loader {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    width: 23px;
+    height: 23px;
+    border: 2px solid #3aa757;
+  }
+}
+
+.business-type-select {
+  display: inline-block;
+  min-width: 145px;
+  margin-left: 9px;
+  position: relative;
+  top: 2px;
+  ::ng-deep .ng-select-container {
+    background: #f8f8f8;
+    .ng-value-container {
+      .ng-placeholder {
+        color: #666;
+      }
+    }
+  }
+}
+
+.is-invalid {
+  border: 1px solid #e8453c;
+  border-radius: 0.25rem;
+}
+
+.disable-bg{
+  background-color: rgba(0, 0, 0, 0.07);
+  color: #333;
+  opacity: 0.7;
+}
+.pointer-event{
+  pointer-events: none;
+}
+
+.password-container{
+  position: relative;
+  input {
+    padding-right: 40px;
+  }
+  button {
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 11;
+    color: #666;
+    &:hover{
+      outline: none;
+      border: none;
+    }
+  }
+}
+
+::ng-deep{
+  .form-control:disabled, 
+  .form-control[readonly]{
+    background-color: #f2f3f5 !important;
+  }
+  .basic-registration .dropdown-menu{
+    max-width: 100% !important;
+  }
+  .typehead-input.typeahead-container.dropdown-menu{
+    max-width: 100% !important;
+    min-height: 130px !important;
+  }
+  .typehead-input.typeahead-container.dropdown-menu .dropdown-item:last-child{
+    position: absolute;
+    bottom: 0;
+  }
+  .column-gap-4{
+    gap: 40px;
+  }
+
+  
+  @media screen and (max-width: 1023px) {
+    .pro-heading-title-wrap{
+      padding: 20px;
+    }
+    .info-text{
+      line-height: 1.4 !important;
+    }
+    .form-heading-title{
+      font-size: 18px;
+    }
+    .basic-registration{
+      .form-check-label.fs-px-14{
+        font-size: 14px !important;
+      }
+      .tooltips-container{
+        top: 0 !important;
+        right: -155px !important;
+        width: 280px !important;
+        height: 160px !important;
+      }
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .basic-registration {
+      box-shadow: 0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14),
+        0 9px 46px 8px rgba(0, 0, 0, 0.12);
+      border: 0px !important;
+      .sendMail{
+        font-size: 20px !important;
+        height: 54px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .btn-mobile{
+        width: 100% !important;
+      }
+      label{
+        font-size: 14px;
+      }
+    }
+    .column-gap-4 {
+      gap: 20px;
+    }
+    .mb-10 {
+      margin-bottom: 1.25rem !important;
+    }
+    .email-auth-process{
+      .bs-stepper-header {
+        margin: 0;
+        text-align: left;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;        
+        .step{
+          .step-trigger.ps-0{
+            padding-left: 1rem !important;
+          }
+        }
+      }
+      &.mb-13{
+        margin-bottom: 2rem !important;
+      }
+    }
+    .text-align-email{
+      margin-top: 10px !important;
+    }
+    .pro-heading-title-wrap{
+      font-size: 16px;
+      padding: 20px;
+    }
+    .form-heading-title{
+      font-size: 18px;
+    }
+    .sign-up-bs-stepper{
+      .bs-stepper-header{
+        .step{
+          .step-trigger{
+            font-size: 12px;
+            line-height: normal;
+          }
+        }
+      }
+    }
+    .info-text.lh-1{
+      padding-left: 0px;
+      line-height: normal !important;
+    }
+  }
+}

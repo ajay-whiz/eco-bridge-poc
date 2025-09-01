@@ -1,0 +1,174 @@
+<div class="billing-and-payments bg-white">
+  <h1 class="pro-heading-title">Billing & Payments</h1>
+  <div class="row m-0">
+    <div class="col p-10">
+      <div class="row">
+        <div class="col-xl-8 col-sm-12">
+          <div class="d-flex justify-content-between">
+            <div>
+              <div class="fs-px-16 text-secondary fw-bold">Your current plan: <span class="text-666 fw-normal">
+                {{currentPlan?.name}} ({{currentPlan?.price == 0? "Free": calculatePlanPrice(currentPlan)}})
+              </span>
+              </div>
+              <a class="text-primary fs-px-16 py-2" [routerLink]="'/growth/pro-pricing'">
+                Change Plan</a>
+            </div>
+            <div>
+              <div class="fs-px-16 fw-bold text-secondary">Payments</div>
+              <div class="d-flex justify-content-between align-items-center pay-info-container">
+                <span class="fs-px-14 text-secondary me-5">
+                  Amount due: <span class="text-999">{{calculatePlanPrice(currentPlan)}}</span>
+                </span>
+                <span class="fs-px-14 text-secondary">Duration: <span class="text-999">{{payment}}</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4 col-sm-12"></div>
+      </div>
+      <div class="text-secondary fs-px-16 mt-8 mb-5 fw-bold">Billing address</div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="form-group mb-8">
+            <label class="w-100 d-flex justify-content-between text-666" for="address">
+              <span>Street address <span class="text-999 fw-normal">(required)</span></span>
+            </label>
+            <input type="text" class="form-control fs-px-14" id="address" placeholder="Address line 1">
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="form-group mb-8">
+            <label class="text-666" for="addressLine2">Suite, Unit, Building etc. <span
+              class="text-999 fw-normal">(optional)</span></label>
+            <input type="text" class="form-control fs-px-14" id="addressLine2" placeholder="Address line 2">
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="row">
+            <div class="col-md-6 col-sm-12">
+              <div class="form-group mb-4">
+                <label class="text-666 d-flex justify-content-between">
+                  <span>Country <span class="text-999 fw-normal">(required)</span></span>
+                </label>
+                <div class="form-control fs-px-14 disabled-input dropdown" readonly>United States</div>
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <div class="form-group mb-8">
+                <label class="text-666 d-flex flex-column justify-content-between" for="state">
+                  <span>State <span class="text-999 fw-normal">(required)</span></span>
+                </label>
+                <!-- <select name="state" class="form-control text-secondary fs-px-14" id="state">
+                <option value="">Choose state</option>
+                <option
+                  *ngFor="let state of statesArr"
+                  [value]="state.name"
+                >
+                  {{ state.name }}
+                </option>
+              </select> -->
+              <ng-select
+              class="text-secondary billing-address-states-dropdown fs-px-14"
+              [items]="statesArr"
+              [closeOnSelect]="true"
+              [searchable]="false"
+              bindLabel="name"
+              bindValue="value"
+              placeholder="Choose state"
+            >
+            </ng-select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="row">
+            <div class="col-md-6 col-sm-12">
+              <div class="form-group mb-8">
+                <label class="text-666 d-flex justify-content-between" for="city">
+                  <span>City <span class="text-999 fw-normal">(required)</span></span>
+                </label>
+                <input type="text" class="form-control fs-px-14" id="city" placeholder="City">
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <div class="form-group mb-4">
+                <label class="text-666 d-flex justify-content-between" for="zip">
+                  <span>Zip code <span class="text-999 fw-normal">(required)</span></span>
+                </label>
+                <input type="text" class="form-control fs-px-14" id="zip" placeholder="Zip code">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="text-secondary fs-px-16 mt-4 mb-5 fw-bold">Payment Method</div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="form-group mb-5">
+            <input type="text" class="form-control fs-px-14 position-relative" id="credit" placeholder="Credit Card">
+            <div class="card-img">
+              <img class="me-3" src="../../../../../assets/img/card.svg"/>
+              <img class="me-3" src="../../../../../assets/img/card.svg"/>
+              <img class="me-3" src="../../../../../assets/img/card.svg"/>
+              <img class="me-3" src="../../../../../assets/img/card.svg"/>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="text-666 fs-px-14 mb-2">Enter your card information</div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="form-group mb-5">
+            <input type="text" class="form-control fs-px-14" id="name" placeholder="Cardholder Name*">
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="form-group mb-5">
+            <input type="text" class="form-control fs-px-14" id="number" placeholder="Credit Card Number">
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>
+      <div class="row">
+        <div class="col-xl-7 col-sm-12">
+          <div class="row">
+            <div class="col-md-6 col-sm-12">
+              <div class="form-group mb-5">
+                <input type="text" class="form-control fs-px-14" id="expires" placeholder="Expires(mm/yy)">
+              </div>
+            </div>
+            <div class="col-md-6 col-sm-12">
+              <div class="form-group mb-4">
+                <input type="text" class="form-control fs-px-14" id="cvc" placeholder="CVC">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5 col-sm-12"></div>
+      </div>      
+      <div class="form-check pb-3 lh-6">
+        <input id="doNotDisplay" type="checkbox" class="form-check-input">
+        <label class="form-check-label fs-px-14 text-666" for="doNotDisplay">Billing address same as
+          shipping</label>
+      </div>
+      <div class="text-end">
+        <button type="button" class="btn btn-primary" (click)="makePayment()">Make Payment</button>
+      </div>
+    </div>
+  </div>
+</div>

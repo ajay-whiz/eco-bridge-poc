@@ -1,0 +1,31 @@
+<div class="insurance-wrapper">
+  <h6 class="search-text insurance-header-wrapper">Search using your insurance plan </h6>
+  <input type="text" [(ngModel)]="searchKeyword" class="form-control wdth insurance-keyword-input"
+    placeholder="Start typing your insurance plan" [typeahead]="categoriesList" typeaheadOptionField="name"
+    [typeaheadScrollable]="true" />
+  <div class="row common-filter-row">
+    <div class="col-md-6">
+      <div class="insurance-common-search">
+        <p class="search-color">Common searches in your area</p>
+        <form class="mt-1 location-form-wrapper location-form-list-height">
+          <label class="custom-checkbox" *ngFor="let item of insuranceList">
+            <input type="radio" class="check_active form-control" (click)="selectInsurancePlan.emit(item)"
+              [ngClass]="{ active: selectedInsurance == item.name }" />
+            <span class="custom-checkbox-label" for="insurance1">
+              {{item.name}}
+            </span>
+          </label>
+
+        </form>
+      </div>
+    </div>
+    <div class="col-md-6 px-0 insurance-company-info-wrapper">
+      <div class="company-info-wrapper">
+        <img src="../../../../../assets/img/insurance-information.png" alt="Insurance Information" />
+        <p class="company-info-text">
+          Reserved for information about the Insurance Company
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

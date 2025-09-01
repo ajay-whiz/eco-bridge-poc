@@ -1,0 +1,821 @@
+<div class="popup-container" [@.disabled]="true">
+  <div class="popup-header">
+    <!-- // share mediabook issue resolve by nishant on 15/09/2022.EWO-1720-NK -->
+    <h6>Sharing: <span>{{title}}</span></h6>
+  </div>
+
+  <!-- // sharemediabook cancle button by nishant on 6/09/2022 -->
+  <mat-tab-group (selectedTabChange)="active($event)" [(selectedIndex)]="activeTab">
+    <mat-tab label="Members">
+      <!-- dev build issue resolve by nishant on 12/10/2022.EWO-NK-dev-build -->
+      <div class="sharing-body">
+        <div class="popup-body">
+          <div class="section m0 p0">
+            <div class="input">
+              <label class="content-label" style="font-size: 14px;">Enter member’s user ID. Select
+                recipient from options
+                in dropdown</label>
+                <!-- custom-floating-ng-select -->
+                <div class="member_input_field">
+                  <ng-select #ngSelectComponent (focus)="onFocus()" (search)="onSearch($event)" (blur)="isBlurEvt($event)"
+                    [ngClass]="getClass()" class=" custom-grey text-small share-media-dropdown" [items]="items"
+                    bindLabel="name" [clearSearchOnAdd]="true" [loading]="usersLoading" [closeOnSelect]="true"
+                    [typeahead]="input$" [(ngModel)]="selectedUser" placeholder="Enter user ID and select from dropdown"
+                    (change)="shareWithMember($event)">
+                    <!-- <ng-template ng-label-tmp let-item="item">
+              <div class="user-option">
+                <img class="user-img" height="15" width="15" [src]="item.picture_url"
+                      onerror="this.src = 'assets/img/user.svg'"/>
+                <span>{{item.name}}</span>
+              </div>
+              </ng-template> -->
+                    <ng-template ng-option-tmp let-item="item" let-index="index">
+                      <div class="user-option" (click)="shareWithMember($event)" *ngIf="item.name != 'No matching users found'">
+                        <img class="user-img" height="15" width="15" [src]="item.picture_url"
+                          onerror="this.src = 'assets/img/user.svg'" />
+                        <span>{{item.name}}</span>
+                        <span *ngIf="getSelectedUser(item.name)"> &nbsp;{{" is already in your invitee list"}}</span>
+                      </div>
+                      <div *ngIf="item.name == 'No matching users found' && searchTerm.length >0">
+                        <span class="disabled">{{item.name}}</span>
+    
+                      </div>
+                    </ng-template>
+                    <!-- dev build issue resolve by nishant on 12/10/2022.EWO-NK-dev-build -->
+                  </ng-select>
+                  <div class="member-error-message-wrapper" [ngClass]="{'messages' : showError || showEmailError}">
+                    <a href="javascript:void(0);" class="imports" (click)="getMails()">Sharing is permitted only when users follow each other.</a>
+                  </div>
+                </div>
+              <!-- <div class="mt-2" >
+            <span class="fs-px-12 text-999">Caution: Emailed links allow anyone with the link to access content</span>
+          </div> -->
+            </div>
+            <div *ngIf="sharingUserArr.length || sharingEmail.length" class="col6 col6_sm-6_xs-6 current-invitees" style="padding: 22.5px 0px 23px;">
+              <span class="invitees-title">Invitees ({{sharedUsers.showFiltered ? 0 : sharingUserArr.length}}) </span>
+            </div>
+            <div class="user-invites-wrapper">
+              <!-- visible done button when MB shared more than 5 by nishant on 12/09/2022.EWO-2686 -->
+              <div class="user-container dynamicHeightForContent">
+                <table *ngIf="sharingUserArr && sharingUserArr.length" >
+                  <ng-container *ngIf="sharedUsers.showAll">
+                  <tr class="data-item selectDropdown" *ngFor="let su of sharingUserArr;let i = index">
+                    <td>
+                      <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                        onerror="this.src = 'assets/img/user.svg'" />
+                      <div class="user_name">
+                        {{su?.name}}
+                        {{!su?.is_deleted && !su?.status ? '(Deactivated)' : ''}}
+                        {{su?.is_deleted ? '(Deleted)' : ''}}
+                      </div>
+                    </td>
+                    <td>
+                      <ng-select appendTo=".user-invites-wrapper" class="custom-grey action-dd share invitee-dropdown" [items]="whoHasAccessArr" [closeOnSelect]="true"
+                        [searchable]="false" [clearable]="false" bindLabel="name" bindValue="value" (open)="updateAccessOptions(su)"
+                        placeholder="Access permission" [(ngModel)]="su.access" (change)="actionChangeUser($event,i)"
+                        *ngIf="data?.shared && !data?.private">
+                      </ng-select>
+                      <ng-select appendTo=".user-invites-wrapper" class="custom-grey action-dd share invitee-dropdown" [items]="whoHasAccessArr" [closeOnSelect]="true"
+                        [searchable]="false" [clearable]="false" bindLabel="name" bindValue="value" (open)="updateAccessOptions(su)"
+                        (change)="actionChangeUser($event,i)" placeholder="Access permission" [(ngModel)]="su.access"
+                        *ngIf="!data?.shared">
+                      </ng-select>
+                      <a href="javascript:void(0);" class="remove-user" (click)="removeUser(i)"
+                        *ngIf="data?.shared && data?.private">
+                        <span class="remove-user-wrappper">
+                          <span class="remove-user-icon" (click)="removeUser(i)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                                fill="#3AA757" />
+                            </svg>
+                          </span>
+                        </span></a>
+
+                      <!-- <a href="javascript:void(0);" class="remove-user" (click)="removeUser(i)" *ngIf="!data?.shared">
+                        <span class="remove-user-wrappper">
+                          <span class="remove-user-icon" (click)="removeUser(i)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                                fill="#3AA757" />
+                            </svg>
+                          </span>
+                        </span></a> -->
+                    </td>
+                  </tr>
+                </ng-container>
+                
+                  <!-- <ng-container *ngIf="sharedUsers.showFiltered">
+                  <tr class="data-item selectDropdown" *ngFor="let su of sharingUserArr;let i = index" [ngClass]="{'showRow': (currentUser._id == su._id), 'noShowRow': !(currentUser._id == su._id)}">
+                    <td>
+                      <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                        onerror="this.src = 'assets/img/user.svg'" />
+                      <div class="user_name">
+                        {{su?.name}}
+                        {{!su?.is_deleted && !su?.status ? '(Deactivated)' : ''}}
+                        {{su?.is_deleted ? '(Deleted)' : ''}}
+                      </div>
+                    </td>
+                    <td>
+                      <ng-select appendTo=".user-invites-wrapper" class="custom-grey action-dd share invitee-dropdown" [items]="whoHasAccessArr" [closeOnSelect]="true"
+                        [searchable]="false" [clearable]="false" bindLabel="name" bindValue="value" (open)="updateAccessOptions(su)"
+                        placeholder="Access permission" [(ngModel)]="su.access" (change)="actionChangeUser($event,i)"
+                        *ngIf="data?.shared && !data?.private">
+                      </ng-select>
+                      <ng-select appendTo=".user-invites-wrapper" class="custom-grey action-dd share invitee-dropdown" [items]="whoHasAccessArr" [closeOnSelect]="true"
+                        [searchable]="false" [clearable]="false" bindLabel="name" bindValue="value" (open)="updateAccessOptions(su)"
+                        (change)="actionChangeUser($event,i)" placeholder="Access permission" [(ngModel)]="su.access"
+                        *ngIf="!data?.shared">
+                      </ng-select>
+                      <a href="javascript:void(0);" class="remove-user" (click)="removeUser(i)"
+                        *ngIf="data?.shared && data?.private">
+                        <span class="remove-user-wrappper">
+                          <span class="remove-user-icon" (click)="removeUser(i)">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                                fill="#3AA757" />
+                            </svg>
+                          </span>
+                        </span></a>
+                    </td>
+                  </tr>
+                </ng-container> -->
+
+                  <!-- <ng-container *ngFor="let su of sharingUserArr;let j = index">
+                    <tr class="data-item">
+                      <td style="width: 190px;">
+                        <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                          onerror="this.src = 'assets/img/user.svg'" />
+                        <div class="user_name text-truncate" [title]="su?.email">{{su?.email}}</div>
+                      </td>
+                      <td>
+                        <div class="ng-select custom-grey action-dd share">
+                          <div class="ng-select-container ng-has-value" style="min-width: 100px;">
+                            <div class="ng-value-container">
+                              <div class="ng-value ng-star-inserted " style="min-width: 100px; padding: 10px;">
+                                <span class="ng-value-label ng-star-inserted">Can View</span></div>
+                            </div>
+                            <span class="ng-arrow-wrapper"><span class="ng-arrow"></span></span>
+                          </div>
+                        </div>
+                        <a href="javascript:void(0);" class="remove-user" (click)="removeUserEmail(j)">
+                          <span class="remove-user-wrappper">
+                            <span class="remove-user-icon" (click)="removeUser(j)">
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                                  fill="#3AA757" />
+                              </svg>
+                            </span>
+                          </span></a>
+                      </td>
+                    </tr>
+                  </ng-container> -->
+                </table>
+                <!-- dev build issue resolve by nishant on 12/10/2022.EWO-NK-dev-build -->
+                <div class="no-data-found" *ngIf="!sharingUserArr.length">
+                  <span class="empty-msg">Not currently shared</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 email-body-btn text-end mat-popup-bottom-btn">
+            <button type="button" class="btn-outline-primary" value="Cancel" (click)="closeDialog()">Cancel</button>
+            <button type="button" class="btn-primary-theme ms-2" value="Submit" (click)="save()"
+              [disabled]="this.shareMediabookButton">Done</button>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+       <mat-tab>
+        <!-- <div class="popup_body_height"> -->
+          <ng-template mat-tab-label >
+            <!-- <label  class="labelHeading mb-0" matTooltip="A private Mediabook cannot be shared via email or social site" matTooltipClass="example-tooltip-red1" >Email </label> -->
+            <label  class="tooltip mb-0 labelHeading" matTooltipClass="example-tooltip-red1">Emails</label>
+        </ng-template>
+        <!-- <a href="#" data-toggle="tooltip" title="Hooray!">Hover over me</a> -->
+        <!-- share Mb scroll change by nishant on 17/10/2022.EWO-2816. -->
+        <!-- [ngClass]="mediaBookObj.private && EmailList ? 'popup_body_height' : EmailList ? 'shortEmailList' : 'FullEmailList' " -->
+      <div class="popup-body">
+        <!-- share private MB helper text change for users by nishant on 18/10/2022.EWO - 2853 -->
+        <div *ngIf="mediaBookObj.private">
+          <span class="private-message">This Mediabook is private and cannot be shared via email</span>
+        </div>
+        <div class="section m0 p0" *ngIf="!mediaBookObj.private">
+          <div class="input">
+            <!-- shared mediabook changes by nishant on 11/10/2022.EWO-1281. -->
+            <label class="content-label">Enter email addresses 
+              <span style="font-size: 12px;margin-left: 3px;">(comma separated)</span></label>
+            <input type="text" placeholder="Add email addresses here" id="userEmail" name="userEmail" [(ngModel)]="userEmail">
+
+            <div class="btnAdd" (click)="userAddEmail()">
+              <button>+</button>
+            </div>
+            <div class="error-message-wrapper" [ngClass]="{'messages' : showError || showEmailError}">
+              <a href="javascript:void(0);" class="import gmail-import-link" (click)="getMails()">Import Gmail
+                contacts</a>
+            </div>
+            <!-- <div class="mt-2" >
+                <span class="fs-px-12 text-999">Caution: Emailed links allow anyone with the link to access content</span>
+              </div> -->
+          </div>
+
+          <div *ngIf="(sharingUserArr.length || emailSharesArr.length) && !sharingEmailextra.length"
+            [ngClass]="!EditList? 'showList' : 'HideshowList' " class="col6 col6_sm-6_xs-6 current-invitees">
+            <div class="row align-items-center mt-2">
+              <div class="col-12 pe-0">
+                <span class="invitees-title" [ngClass]="!EditList? 'showList' : 'HideshowList' ">Invitees ({{emailSharesArr.length}}) </span>
+              </div>
+              <div class="col-9 pe-0">
+                <input class="form-control py-2" placeholder="Search emails" type="search" value=""
+                  id="example-search-input" [(ngModel)]="searchText" (keyup)="checkPin($event)" />
+              </div>
+              <div class="col-3">
+                <span class="Fulllist" [ngClass]="!EditList? 'showList' : 'HideshowList' ">
+                  <ng-select class="custom-grey action-dd share" [items]="showAll" [searchable]="false" [(ngModel)]="selectedVal"
+                    (change)="actionChange($event)" [clearable]="false" bindLabel="name" bindValue="value"
+                    placeholder="Show">
+                  </ng-select>
+                </span>
+              </div>
+            </div>
+          </div>
+          <!-- changes for share via email filters by nishant on 17/10/2022.EWO-2816 -->
+
+          <div *ngIf="sharingEmailextra.length == 0 && emailSharesArr.length == 0 && sharingUserArr.length == 0"
+          [ngClass]="!EditList? 'showList' : 'HideshowList' " class="col6 col6_sm-6_xs-6 current-invitees">
+          <div class="row align-items-center mt-2">
+            <div class="col-12 pe-0">
+              <span class="invitees-title" [ngClass]="!EditList? 'showList' : 'HideshowList' ">Invitees ({{sharingEmailextra.length}}) </span>
+            </div>
+            <div class="col-9 pe-0">
+              <input class="form-control py-2" placeholder="Search emails" type="search" value=""
+                id="example-search-input" [(ngModel)]="searchText" (keyup)="checkPin($event)" />
+            </div>
+            <div class="col-3">
+              <span class="Fulllist" [ngClass]="!EditList? 'showList' : 'HideshowList' ">
+                <ng-select class="custom-grey action-dd share" [items]="showAllOnEmail" [searchable]="false"
+                  (change)="actionChange($event)" [clearable]="false" bindLabel="name" bindValue="value"
+                  placeholder="Show">
+                </ng-select>
+              </span>
+            </div>
+          </div>
+        </div>
+
+          <div>
+            <div *ngIf="sharingEmailextra.length || emailSharesArr.length"
+            [ngClass]="EditList? 'showList' : 'HideshowList' " class="col6 col6_sm-6_xs-6 current-invitees">
+            <div class="row align-items-center mt-2">
+              <div class="col-12 pe-0">
+                <span class="invitees-title" [ngClass]="EditList? 'showList' : 'HideshowList' ">Invitees ({{sharingEmailextra.length}}) </span>
+              </div>
+              <div class="col-9 pe-0">
+                <input class="form-control py-2" placeholder="Search emails" type="search" value=""
+                  id="example-search-input" [(ngModel)]="searchText" (keyup)="checkPin($event)" />
+              </div>
+              <div class="col-3">
+                <span class="Fulllist" [ngClass]="EditList? 'showList' : 'HideshowList' ">
+                  <ng-select class="custom-grey action-dd share" [items]="showAllOnEmail" [searchable]="false"
+                    (change)="actionChange($event)" [clearable]="false" bindLabel="name" bindValue="value"
+                    placeholder="Show">
+                  </ng-select>
+                </span>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="fulllist-box" [ngClass]="EditList? 'showList' : 'HideshowList' ">
+            <!-- <label class="checkbox-label allChecked">
+            
+              <input type="checkbox" [(ngModel)]="isMasterSel" name="list_name" value="h1"
+                (change)="checkUncheckAll()" />
+              <span class="checkmark"></span>
+            </label> -->
+
+            <!-- <label class="deleteSelected" (click)="deleteAll()">Delete Selected</label> -->
+            <div class="col6 col6_sm-6_xs-6 current-invitees p-0"  *ngIf="EmailList">
+              
+              <div *ngIf="sharingEmailextra.length" class="emailList">
+                <!-- | filter:searchText temp comment -->
+                <ng-container *ngFor="let su of sharingEmailextra ">
+                  <label class="checkbox-label ps-0 d-flex" [ngClass]="!errorssList && !notsentList ? 'showList registeredUser' : 'HideshowList' " *ngIf="!isEdit">
+                    <div class="col-9" [ngClass]="su.isvalid? 'text-red' : '' ">
+                      <span style="padding-right:14px; position: relative;  top: -2px;" (click)="putEmail(su.email)">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path
+                            d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                            fill="#999999" />
+                        </svg></span>
+                      <span style="padding-right:14px; position: relative;  top: -2px;"><svg width="12" height="12"
+                          viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                          (click)="deleteOne(su.email)">
+                          <path
+                            d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                            fill="#999999" />
+                        </svg>
+                      </span><span style="font-weight: 400;">{{su.email}}</span>
+                    </div>
+                    <div class="col-3">
+                      <span class="ng-value-label ng-star-inserted email_status" *ngIf="su.isvalid">Error</span>
+                      <span class="ng-value-label ng-star-inserted email_status" *ngIf="!su.isvalid">Not sent</span>
+                     </div>
+                    <!-- <input type="checkbox" value="{{su.email}}" [(ngModel)]="su.isSelected" name="list_name"
+                      (change)="isAllSelected()"> -->
+                    <!-- <span class="checkmark"></span> -->
+
+                  </label>
+
+                  <!-- changes for share via email filters by nishant on 17/10/2022.EWO-2816 -->
+                  <label class="checkbox-label ps-0 d-flex" [ngClass]="errorssList ? 'showList registeredUser' : 'HideshowList' " *ngIf="!isEdit && su.isvalid">
+                    <div class="col-8" [ngClass]="su.isvalid? 'text-red' : '' ">
+                      <span style="padding-right:14px; position: relative;  top: -2px;" (click)="putEmail(su.email)">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path
+                            d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                            fill="#999999" />
+                        </svg></span>
+                      <span style="padding-right:14px; position: relative;  top: -2px;"><svg width="12" height="12"
+                          viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                          (click)="deleteOne(su.email)">
+                          <path
+                            d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                            fill="#999999" />
+                        </svg>
+                      </span><span style="font-weight: 400;" *ngIf="su.isvalid"> {{su.email}}</span>
+                    </div>
+                    <div class="col-4">
+                      <span class="ng-value-label ng-star-inserted email_status" *ngIf="su.isvalid">Error</span>
+                     </div>
+                  </label>
+                  <!-- changes for share via email filters by nishant on 17/10/2022.EWO-2816 -->
+                  <label class="checkbox-label ps-0 d-flex" [ngClass]="notsentList ? 'showList registeredUser' : 'HideshowList' " *ngIf="!isEdit && !su.isvalid">
+                    <div class="col-8" [ngClass]="su.isvalid? 'text-red' : '' ">
+                      <span style="padding-right:14px; position: relative;  top: -2px;" (click)="putEmail(su.email)">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path
+                            d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                            fill="#999999" />
+                        </svg></span>
+                      <span style="padding-right:14px; position: relative;  top: -2px;"><svg width="12" height="12"
+                          viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                          (click)="deleteOne(su.email)">
+                          <path
+                            d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                            fill="#999999" />
+                        </svg>
+                      </span><span style="font-weight: 400;" *ngIf="!su.isvalid"> {{su.email}}</span>
+                    </div>
+                    <div class="col-4">
+                      <span class="ng-value-label ng-star-inserted email_status" *ngIf="!su.isvalid">Not sent</span>
+                     </div>
+                  </label>
+
+
+                  <label class="checkbox-label ps-0" [ngClass]="su.isvalid? 'text-red' : '' "
+                    *ngIf="isEdit && tempEmail == su.email">
+                    <span style="padding-right:14px;">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                          fill="#999999" />
+                      </svg></span>
+                    <span style="padding-right:14px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                          fill="#999999" />
+                      </svg>
+                    </span>
+                    <input class="form-control text-input py-2" type="text" value="{{su.email}}"
+                      (keyup)="changeEmail($event)" (keydown.enter)="saveEmail()">
+                    <!-- <i alt="Save" class="fa fa-save left fs-px-20" style="position: relative; top: -3px;"  ></i> -->
+                    <!-- <input type="checkbox" value="{{su.email}}" [(ngModel)]="su.isSelected" name="list_name"
+                    (change)="isAllSelected()">
+                  <span class="checkmark"></span> -->
+
+                  </label>
+                  <label class="checkbox-label ps-0" [ngClass]="su.isvalid? 'text-red' : '' "
+                    *ngIf="isEdit && tempEmail != su.email">
+                    <span style="padding-right:14px;" (click)="putEmail(su.email)">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                          fill="#999999" />
+                      </svg></span>
+                    <span style="padding-right:14px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" (click)="deleteOne(su.email)">
+                        <path
+                          d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                          fill="#999999" />
+                      </svg>
+                    </span>
+                    {{su.email}}
+                    <!-- <i alt="Edit Email" class="fa fa-pencil left fs-px-14 ms-2"  (click)="putEmail(su.email)"></i>class="col6 col6_sm-6_xs-6 " -->
+                    <!-- <input type="checkbox" value="{{su.email}}" [(ngModel)]="su.isSelected" name="list_name"
+                  (change)="isAllSelected()"> -->
+                    <!-- <span class="checkmark"></span> -->
+                  </label>
+                </ng-container>
+              </div>
+              <!-- share Mb scroll change by nishant on 17/10/2022.EWO-2816. -->
+              <!-- <div class="more-emails font-size-16" *ngIf="sharingEmailextra.length && !mediaBookObj.private" style="color: #3aa757; cursor: pointer;" (click)="moreEmail()">See more...</div> -->
+            </div>
+            <div class="emailList showAllList showFullEmail" *ngIf="EmailFullList || fulllist">
+              <div *ngIf="sharingEmailextra.length">
+                <!-- | filter:searchText temp comment -->
+                <ng-container *ngFor="let su of sharingEmailextra ">
+                  <label class="checkbox-label ps-0 d-flex" [ngClass]="!errorssList && !notsentList ? 'showList registeredUser' : 'HideshowList' " *ngIf="!isEdit">
+                    <div class="col-8" [ngClass]="su.isvalid? 'text-red' : '' ">
+                    <span style="padding-right:14px; position: relative;  top: -2px;" (click)="putEmail(su.email)">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path
+                          d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                          fill="#999999" />
+                      </svg></span>
+                    <span style="padding-right:14px; position: relative;  top: -2px;"><svg width="12" height="12"
+                        viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        (click)="deleteOne(su.email)">
+                        <path
+                          d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                          fill="#999999" />
+                      </svg>
+                    </span><span style="font-weight: 400;">{{su.email}}</span>
+                   </div>
+                   <div class="col-4">
+                    <span class="ng-value-label ng-star-inserted email_status" *ngIf="su.isvalid">Error</span>
+                    <span class="ng-value-label ng-star-inserted email_status" *ngIf="!su.isvalid">Not sent</span>
+                   </div>
+                    <!-- <input type="checkbox" value="{{su.email}}" [(ngModel)]="su.isSelected" name="list_name"
+                      (change)="isAllSelected()"> -->
+                    <!-- <span class="checkmark"></span> -->
+
+                  </label>
+                  <!-- changes for share via email filters by nishant on 17/10/2022.EWO-2816 -->
+                  <label class="checkbox-label ps-0 d-flex" [ngClass]="errorssList ? 'showList registeredUser' : 'HideshowList' " *ngIf="!isEdit && su.isvalid">
+                    <div class="col-8" [ngClass]="su.isvalid? 'text-red' : '' ">
+                      <span style="padding-right:14px; position: relative;  top: -2px;" (click)="putEmail(su.email)">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path
+                            d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                            fill="#999999" />
+                        </svg></span>
+                      <span style="padding-right:14px; position: relative;  top: -2px;"><svg width="12" height="12"
+                          viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                          (click)="deleteOne(su.email)">
+                          <path
+                            d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                            fill="#999999" />
+                        </svg>
+                      </span><span style="font-weight: 400;" *ngIf="su.isvalid"> {{su.email}}</span>
+                    </div>
+                    <div class="col-4">
+                      <span class="ng-value-label ng-star-inserted email_status" *ngIf="su.isvalid">Error</span>
+                     </div>
+                  </label>
+
+                  <label class="checkbox-label ps-0 d-flex" [ngClass]="notsentList ? 'showList registeredUser' : 'HideshowList' " *ngIf="!isEdit && !su.isvalid">
+                    <div class="col-8" [ngClass]="su.isvalid? 'text-red' : '' ">
+                      <span style="padding-right:14px; position: relative;  top: -2px;" (click)="putEmail(su.email)">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                          <path
+                            d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                            fill="#999999" />
+                        </svg></span>
+                      <span style="padding-right:14px; position: relative;  top: -2px;"><svg width="12" height="12"
+                          viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+                          (click)="deleteOne(su.email)">
+                          <path
+                            d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                            fill="#999999" />
+                        </svg>
+                      </span><span style="font-weight: 400;" *ngIf="!su.isvalid"> {{su.email}}</span>
+                    </div>
+                    <div class="col-4">
+                      <span class="ng-value-label ng-star-inserted email_status" *ngIf="!su.isvalid">Not sent</span>
+                     </div>
+                  </label>
+
+                  <label class="checkbox-label ps-0" [ngClass]="su.isvalid? 'text-red' : '' "
+                    *ngIf="isEdit && tempEmail == su.email">
+                    <span style="padding-right:14px;">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                          fill="#999999" />
+                      </svg></span>
+                    <span style="padding-right:14px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                          fill="#999999" />
+                      </svg>
+                    </span>
+                    <input class="form-control text-input py-2" type="text" value="{{su.email}}"
+                      (keyup)="changeEmail($event)" (keydown.enter)="saveEmail()">
+                    <!-- <i alt="Save" class="fa fa-save left fs-px-20" style="position: relative; top: -3px;"  ></i> -->
+                    <!-- <input type="checkbox" value="{{su.email}}" [(ngModel)]="su.isSelected" name="list_name"
+                    (change)="isAllSelected()">
+                  <span class="checkmark"></span> -->
+
+                  </label>
+                  <label class="checkbox-label ps-0" [ngClass]="su.isvalid? 'text-red' : '' "
+                    *ngIf="isEdit && tempEmail != su.email">
+                    <span style="padding-right:14px;" (click)="putEmail(su.email)">
+                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M9.58181 0.861328C9.34518 0.861901 9.11101 0.909323 8.8928 1.00086C8.67459 1.09239 8.47666 1.22623 8.31044 1.39464L1.39225 8.31239L1.36512 8.44933L0.8865 10.8556L0.75 11.4978L1.39269 11.3613L3.79894 10.8827L3.93544 10.8551L10.8536 3.93739C11.0225 3.77146 11.1566 3.57355 11.2481 3.35523C11.3397 3.13691 11.3868 2.90254 11.3868 2.6658C11.3868 2.42906 11.3397 2.19469 11.2481 1.97636C11.1566 1.75804 11.0225 1.56014 10.8536 1.3942C10.6873 1.22581 10.4893 1.09203 10.271 1.00057C10.0527 0.909111 9.81848 0.861786 9.58181 0.861328ZM9.58181 1.6952C9.80231 1.6952 10.0246 1.79583 10.2381 2.00977C10.6637 2.43502 10.6637 2.89658 10.2381 3.32227L9.92394 3.62283L8.62456 2.32389L8.92556 2.00977C9.1395 1.79583 9.36131 1.6952 9.58181 1.6952ZM8.00987 2.93945L9.30837 4.23839L4.01769 9.52864C3.73206 8.96981 3.27734 8.51539 2.71831 8.23014L8.00987 2.93945ZM2.15831 8.94152C2.41724 9.04569 2.65245 9.20112 2.8498 9.39847C3.04715 9.59582 3.20258 9.83102 3.30675 10.09L1.87087 10.377L2.15831 8.94152Z"
+                          fill="#999999" />
+                      </svg></span>
+                    <span style="padding-right:14px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" (click)="deleteOne(su.email)">
+                        <path
+                          d="M6.00033 0.0205078C6.48457 0.0204761 6.95048 0.205748 7.30246 0.538316C7.65444 0.870885 7.86583 1.32554 7.89324 1.80901L7.89616 1.91634H10.9587C11.0695 1.91638 11.1762 1.95848 11.2572 2.03416C11.3382 2.10983 11.3875 2.21343 11.395 2.32402C11.4026 2.43461 11.3679 2.54394 11.2979 2.62993C11.228 2.71592 11.128 2.77215 11.0182 2.78726L10.9587 2.79134H10.4943L9.74766 10.3863C9.71025 10.765 9.53947 11.118 9.26581 11.3824C8.99216 11.6467 8.63345 11.8052 8.25374 11.8295L8.15108 11.833H3.84958C3.46893 11.833 3.10069 11.6976 2.81066 11.4511C2.52064 11.2046 2.32773 10.8629 2.26641 10.4873L2.25299 10.3858L1.50574 2.79134H1.04199C0.93627 2.79134 0.834126 2.75305 0.754449 2.68356C0.674773 2.61407 0.622954 2.51808 0.608576 2.41334L0.604492 2.35384C0.604497 2.24812 0.642784 2.14598 0.712273 2.0663C0.781762 1.98662 0.877753 1.9348 0.982492 1.92042L1.04199 1.91634H4.10449C4.10449 1.41353 4.30423 0.931322 4.65977 0.575784C5.01531 0.220247 5.49752 0.0205078 6.00033 0.0205078ZM9.61524 2.79134H2.38483L3.12391 10.3C3.14027 10.4675 3.21411 10.6243 3.33287 10.7436C3.45164 10.8629 3.60803 10.9374 3.77549 10.9545L3.84958 10.958H8.15108C8.50108 10.958 8.79799 10.7101 8.86566 10.3735L8.87733 10.3L9.61466 2.79134H9.61524ZM7.02116 4.39551C7.12688 4.39551 7.22902 4.4338 7.3087 4.50329C7.38838 4.57278 7.4402 4.66877 7.45458 4.77351L7.45866 4.83301V8.91634C7.45862 9.02719 7.41652 9.13389 7.34084 9.21489C7.26517 9.29588 7.16157 9.34513 7.05098 9.35269C6.94039 9.36024 6.83105 9.32554 6.74507 9.25559C6.65908 9.18564 6.60285 9.08565 6.58774 8.97584L6.58366 8.91634V4.83301C6.58366 4.71698 6.62975 4.6057 6.7118 4.52365C6.79385 4.4416 6.90513 4.39551 7.02116 4.39551ZM4.97949 4.39551C5.08521 4.39551 5.18736 4.4338 5.26704 4.50329C5.34671 4.57278 5.39853 4.66877 5.41291 4.77351L5.41699 4.83301V8.91634C5.41696 9.02719 5.37485 9.13389 5.29917 9.21489C5.2235 9.29588 5.1199 9.34513 5.00931 9.35269C4.89872 9.36024 4.78939 9.32554 4.7034 9.25559C4.61741 9.18564 4.56118 9.08565 4.54608 8.97584L4.54199 8.91634V4.83301C4.54199 4.71698 4.58809 4.6057 4.67013 4.52365C4.75218 4.4416 4.86346 4.39551 4.97949 4.39551ZM6.00033 0.895508C5.74413 0.895517 5.49731 0.991858 5.30885 1.1654C5.12039 1.33895 5.00407 1.57702 4.98299 1.83234L4.97949 1.91634H7.02116C7.02116 1.6456 6.91361 1.38595 6.72216 1.1945C6.53072 1.00306 6.27107 0.895508 6.00033 0.895508Z"
+                          fill="#999999" />
+                      </svg>
+                    </span>
+                    <span>{{su.email}}</span>
+                    <!-- <i alt="Edit Email" class="fa fa-pencil left fs-px-14 ms-2"  (click)="putEmail(su.email)"></i> -->
+                    <!-- <input type="checkbox" value="{{su.email}}" [(ngModel)]="su.isSelected" name="list_name"
+                  (change)="isAllSelected()"> -->
+                    <!-- <span class="checkmark"></span> -->
+                  </label>
+                </ng-container>
+              </div>
+              <!-- share Mb scroll change by nishant on 17/10/2022.EWO-2816. -->
+             
+            </div>
+            <!-- <div class="more-emails font-size-16" style="color: #3aa757; cursor: pointer; font-weight: 500;font-size: 14px;" *ngIf="EmailFullList" (click)="allmoreEmail()">See less...</div> -->
+            <!-- <div class="more-emails font-size-16" style="color: #3aa757;  cursor: pointer;" (click)="moreEmail()" >More..</div> -->
+
+          </div>
+          <div [ngClass]="EditList && !registerList && !inviteList && !errorList && !sharingEmailextra.length ? 'showList' : 'HideshowList' ">
+            <div class="user-container dynamicHeightForContent fullList" [ngClass]="EmailList ? 'shortMail' : 'FullMail' ">
+              <table *ngIf="emailSharesArr && emailSharesArr.length">
+                <!-- | filter:searchText temp comment -->
+                <ng-container *ngFor="let su of emailSharesArr ;let j = index">
+                  <tr class="data-item selectDropdown" [ngClass]="su?.isRegistered ? 'isRegistered' : ''">
+                    <td style="width: 190px;">
+                      <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                        onerror="this.src = 'assets/img/user.svg'" />
+                      <div class="user_name text-truncate" [ngClass]="!su?.isvalidemail && !su?.isRegistered ? 'text-red' : '' " [title]="su?.email"> {{su?.email}}</div>
+                    </td>
+                    <td style="width: 122px;">
+                      <div class="ng-select custom-grey action-dd share">
+                        <div class="ng-select-container ng-has-value" style="width: 122px;">
+                          <div class="ng-value-container">
+                            <div class="ng-value ng-star-inserted " style="min-width: 122px; padding: 10px;">
+                              <span class="ng-value-label ng-star-inserted" *ngIf="su?.isRegistered">Registered</span>
+                              <span class="ng-value-label ng-star-inserted" *ngIf="!su?.isRegistered && su?.isvalidemail">Invited</span>
+                              <span class="ng-value-label ng-star-inserted" *ngIf="!su?.isvalidemail && !su?.isRegistered">Error</span>
+                            </div>
+                          </div>
+                          <span class="ng-arrow-wrapper"><span class="ng-arrow"></span></span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </table>
+              <div class="no-data-found" *ngIf="!sharingUserArr.length && !emailSharesArr.length">
+                <span class="empty-msg text-888">Not currently shared</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="emailSharesArr.length > 0" [ngClass]="registerList && !sharingEmailextra.length ? 'showList registeredUser' : 'HideshowList' ">
+            <!-- // filter emails height change by nishant on 27/10/2022.EWO-2816 -->
+            <div class="user-container fullList" [ngClass]="!EmailList && !EditList ? 'dynamicHeightMore' : 'dynamicHeightLess'">
+              <table *ngIf="emailSharesArr && emailSharesArr.length">
+                <!-- | filter:searchText temp comment -->
+                <ng-container *ngFor="let su of emailSharesArr ;let j = index">
+                  <tr class="data-item selectDropdown" *ngIf="su?.isRegistered">
+                    <td style="width: 190px;">
+                      <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                        onerror="this.src = 'assets/img/user.svg'" />
+                      <div class="user_name text-truncate" [title]="su?.email">{{su?.email}}</div>
+                    </td>
+                    <td style="width: 122px;">
+                      <div class="ng-select custom-grey action-dd share">
+                        <div class="ng-select-container ng-has-value" style="width: 122px;">
+                          <div class="ng-value-container">
+                            <div class="ng-value ng-star-inserted " style="min-width: 122px; padding: 10px;">
+                              <span class="ng-value-label ng-star-inserted" *ngIf="su?.isRegistered">Registered</span>
+                            </div>
+                          </div>
+                          <span class="ng-arrow-wrapper"><span class="ng-arrow"></span></span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </table>
+              <div class="no-data-found" *ngIf="!sharingUserArr.length && !emailSharesArr.length">
+                <span class="empty-msg text-888">Not currently shared</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="emailSharesArr.length > 0" [ngClass]="inviteList && !sharingEmailextra.length ? 'showList registeredUser' : 'HideshowList' ">
+            <!-- // filter emails height change by nishant on 27/10/2022.EWO-2816 -->
+            <div class="user-container fullList" [ngClass]="!EmailList && !EditList ? 'dynamicHeightMore' : 'dynamicHeightLess'">
+              <table *ngIf="emailSharesArr && emailSharesArr.length">
+                <!-- | filter:searchText temp comment -->
+                <ng-container *ngFor="let su of emailSharesArr ;let j = index">
+                  <tr class="data-item selectDropdown" *ngIf="!su?.isRegistered && su?.isvalidemail">
+                    <td style="width: 190px;">
+                      <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                        onerror="this.src = 'assets/img/user.svg'" />
+                      <div class="user_name text-truncate" [title]="su?.email">{{su?.email}}</div>
+                    </td>
+                    <td style="width: 122px;">
+                      <div class="ng-select custom-grey action-dd share">
+                        <div class="ng-select-container ng-has-value" style="width: 122px;">
+                          <div class="ng-value-container">
+                            <div class="ng-value ng-star-inserted " style="min-width: 122px; padding: 10px;">
+                              <span class="ng-value-label ng-star-inserted" *ngIf="!su?.isRegistered && su?.isvalidemail">Invited</span>
+                            </div>
+                          </div>
+                          <span class="ng-arrow-wrapper"><span class="ng-arrow"></span></span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </table>
+              <div class="no-data-found" *ngIf="!sharingUserArr.length && !emailSharesArr.length">
+                <span class="empty-msg text-888">Not currently shared</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="emailSharesArr.length > 0" [ngClass]="!EditList && errorList && !sharingEmailextra.length ? 'showList registeredUser' : 'HideshowList' ">
+            <!-- // filter emails height change by nishant on 27/10/2022.EWO-2816 -->
+            <div class="user-container fullList" [ngClass]="!EmailList && !EditList ? 'dynamicHeightMore' : 'dynamicHeightLess'">
+              <table *ngIf="emailSharesArr && emailSharesArr.length">
+                <!-- | filter:searchText  temp comment-->
+                <ng-container *ngFor="let su of emailSharesArr ;let j = index">
+                  <tr class="data-item selectDropdown" *ngIf="!su?.isvalidemail && !su?.isRegistered">
+                    <td style="width: 190px;">
+                      <img class="user-img" [src]="su?.picture_url ? su?.picture_url : 'assets/img/user.svg'"
+                        onerror="this.src = 'assets/img/user.svg'" />
+                      <div class="user_name text-truncate" [ngClass]="!su?.isvalidemail && !su?.isRegistered ? 'text-red' : '' " [title]="su?.email">{{su?.email}}</div>
+                    </td>
+                    <td style="width: 122px;">
+                      <div class="ng-select custom-grey action-dd share">
+                        <div class="ng-select-container ng-has-value" style="width: 122px;">
+                          <div class="ng-value-container">
+                            <div class="ng-value ng-star-inserted " style="min-width: 122px; padding: 10px;">
+                              <span class="ng-value-label ng-star-inserted" *ngIf="!su?.isvalidemail && !su?.isRegistered">Error</span>
+                            </div>
+                          </div>
+                          <span class="ng-arrow-wrapper"><span class="ng-arrow"></span></span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </table>
+              <div class="no-data-found" *ngIf="!sharingUserArr.length && !emailSharesArr.length">
+                <span class="empty-msg text-888">Not currently shared</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="col12_sm-12_xs-12 buttons text-end mT10">
+          <button type="button" class="btn-outline-primary" value="Cancel" (click)="closeDialog()">Cancel</button>
+          <button type="button" class="btn-primary-theme" value="Submit" (click)="save()"   [disabled]="this.shareMediabookButton" >Done</button>
+        </div> -->
+        <div class="more-emails font-size-16 mt-3" style="color: #3aa757; cursor: pointer;font-size: 14px;font-weight: 500; position: absolute; bottom: 57px;" *ngIf="EmailList && !EditList && !mediaBookObj.private && emailSharesArr && (emailSharesArr.length > 0)" (click)="moreEmail()"> See more...</div>
+        <div class="more-emails font-size-16 mt-3" style="color: #3aa757; cursor: pointer;font-size: 14px;font-weight: 500; position: absolute; bottom: 57px" *ngIf="!EmailList && !EditList && !mediaBookObj.private" (click)="moreEmail()"> See less...</div>
+      </div>
+
+      <!-- private mediabook share changes by nishant on 12/10/2022.EWO-1281-NK -->
+      <div *ngIf="mediaBookObj.private" class="col12_sm-12_xs-12 email-body-btn text-end">
+        <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog()">Cancel</button>
+      </div>
+      <!-- some conflict issue resolve by nishant on 11/10/2022.EWO-1281 -->
+      <div class="col12_sm-12_xs-12 email-body-btn text-end" *ngIf="!mediaBookObj.private">
+        <button type="button" [ngClass]="EditList && !EditSearch? 'showList' : 'HideshowList' "
+          class="btn-outline-primary" value="Cancel" (click)="closeEdit(); closeDialog()">Close</button>
+          <!-- sharemediabook by nishant on 5/09/2022 -->
+          <button type="button" [ngClass]="!EditList && !EditSearch ? 'showList' : 'HideshowList' " class="btn-outline-primary" value="Cancel" (click)="closeDialog()">Cancel</button>
+        <button type="button" [ngClass]="!EditList && !EditSearch ? 'showList' : 'HideshowList' " class="btn-primary-theme ms-2"
+          value="Submit" (click)="save()" [disabled]="this.shareMediabookButton">Done</button>
+        <button type="button" [ngClass]="EditSearch ? 'showList' : 'HideshowList' " class="btn-primary-theme ms-2"
+          value="Submit" (click)="doneEditOnSearch()" [disabled]="this.shareMediabookButton">Done </button>
+        <button type="button" [ngClass]="EditList && !EditSearch? 'showList' : 'HideshowList' " class="btn-primary-theme ms-2"
+          value="Submit" (click)="sendEdit()" [disabled]="this.shareMediabookButton">Send</button>
+      </div>
+        <!-- </div> -->
+    </mat-tab>
+    <mat-tab>
+      <div class="sharing-body popup_body_height">
+        <ng-template mat-tab-label>
+          <!-- <label  class="labelHeading mb-0" matTooltip="A private Mediabook cannot be shared via email or social site" matTooltipClass="example-tooltip-red1" >Email </label> -->
+          <label class="tooltip mb-0 labelHeading" matTooltipClass="example-tooltip-red1">Social Sites </label>
+        </ng-template>
+        <!-- share private MB helper text change for users by nishant on 18/10/2022.EWO - 2853 -->
+        <div class="popup-body" *ngIf="mediaBookObj.private">
+          <span class="private-message">This Mediabook is private and cannot be shared via social sites</span>
+        </div>
+        <div class="popup-body" *ngIf="!mediaBookObj.private">
+          <div class="input">
+            <label class="content-label">Select any site to initiate sharing and view audience statistics as they </label>
+          </div>
+          <div class="headerblock social-media-wrapper">
+            <div class="socialName" style="width:150px;"></div>
+            <div class="socialName">Views</div>
+            <!-- // sharing MB issue by nishant on 15/09/2022.EWO-1720-NK -->
+            <div class="socialName disabled-likes">Likes</div>
+          </div>
+          <div class="headerblock">
+            <div class="socialName" style="width:150px;">
+              <div class="facebook-social-wrapper social-media-icon-wrapper social-link">
+                <img class="social-image--wrapper" src='../../../../assets/img/social-icons/social-share-facebook.png'>
+                <div class="custom-checkbox-wrapper">
+                  <input type="checkbox" id="facebook" />
+                  <span class="social-item-name social-item-label-wrapper"><a (click)="facebook()" class="outline"
+                      value="submit">Facebook</a></span>
+                  <label for="facebook" id="label-for-checkbox-with-label" class="custom-checkbox">
+                  </label>
+                </div>
+              </div>
+              <div class="twitter-social-wrapper social-media-icon-wrapper social-link">
+                <img class="social-image--wrapper" src='../../../../assets/img/social-icons/social-share-twitter.png'>
+                <div class="custom-checkbox-wrapper">
+                  <input type="checkbox" id="twitter" />
+                  <span class="social-item-name social-item-label-wrapper"><a (click)="tweet()" class="outline"
+                      value="submit">Twitter</a></span>
+                  <label for="twitter" id="label-for-checkbox-with-label" class="custom-checkbox">
+                  </label>
+                </div>
+              </div>
+
+              <!-- instagram by nishnat on 5/09/2022 -->
+              <div class="instagram-social-wrapper social-media-icon-wrapper social-link">
+                <img class="social-image--wrapper" src='../../../../assets/img/social-icons/social-share-instagram.png'>
+                <div class="custom-checkbox-wrapper">
+                  <input type="checkbox" id="instagram" />
+                  <span class="social-item-name social-item-label-wrapper"><a (click)="instagram()" class="outline"
+                      value="submit">Instagram</a></span>
+                  <label for="instagram" id="label-for-checkbox-with-label" class="custom-checkbox">
+                  </label>
+                </div>
+              </div>
+              <div class="linkdin-social-wrapper social-media-icon-wrapper social-link">
+                <img class="social-image--wrapper" src='../../../../assets/img/social-icons/social-share-linkedin.png'>
+                <div class="custom-checkbox-wrapper">
+                  <input type="checkbox" id="linkedin" />
+                  <span class="social-item-name social-item-label-wrapper"><a (click)="linkedIn()" class="outline"
+                      value="submit">LinkedIn</a></span>
+                  <label for="linkedin" id="label-for-checkbox-with-label" class="custom-checkbox">
+                  </label>
+                </div>
+
+              </div>
+            </div>
+            <!--  sharing MB issue by nishant on 15/09/2022.EWO-1720-NK -->
+            <div class="socialName ">
+              <div class="viewCount social-media-icon-wrapper">100</div>
+              <div class="viewCount social-media-icon-wrapper">3000</div>
+              <div class="viewCount social-media-icon-wrapper">450</div>
+              <div class="viewCount social-media-icon-wrapper">450</div>
+            </div>
+            <div class="socialName">
+              <div class="viewCount social-media-icon-wrapper disabled-text">coming</div>
+              <div class="viewCount social-media-icon-wrapper disabled-text">coming</div>
+              <div class="viewCount social-media-icon-wrapper disabled-text">coming</div>
+              <div class="viewCount social-media-icon-wrapper disabled-text">coming</div>
+            </div>
+          </div>
+          <!-- some conflict issue resolve by nishant on 11/10/2022.EWO-1281 -->
+          <!-- <div class="socialName ">
+            <div class="viewCount social-media-icon-wrapper">300</div>
+            <div class="viewCount social-media-icon-wrapper">500</div>
+            <div class="viewCount social-media-icon-wrapper">700</div>
+            <div class="viewCount social-media-icon-wrapper">400</div>
+          </div>
+          <div class="socialName">
+            <div class="viewCount social-media-icon-wrapper">3000</div>
+            <div class="viewCount social-media-icon-wrapper">580</div>
+            <div class="viewCount social-media-icon-wrapper">100</div>
+            <div class="viewCount social-media-icon-wrapper">2000</div>
+          </div> -->
+          <!-- private mediabook share changes by nishant on 12/10/2022.EWO-1281-NK -->
+          <div class="col12_sm-12_xs-12 email-body-btn text-end">
+            <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog()">Cancel</button>
+            <button type="button" class="btn btn-primary-theme ms-2" value="Submit" (click)="save()"
+              [disabled]="this.shareMediabookButton">Done</button>
+          </div>
+        </div>
+        <div *ngIf="mediaBookObj.private" class="col12_sm-12_xs-12 email-body-btn text-end">
+          <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog()">Cancel</button>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

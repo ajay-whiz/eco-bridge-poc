@@ -1,0 +1,9 @@
+<app-header *ngIf="!showProHeader"></app-header>
+<app-pro-header *ngIf="showProHeader"></app-pro-header>
+<ng-container *ngIf="isSiteMaintenanceMode">
+  <app-site-maintenance [maintenance]="mainTenanceDates"></app-site-maintenance>
+</ng-container>
+<ng-container *ngIf="!isSiteMaintenanceMode">
+  <router-outlet></router-outlet>
+</ng-container>
+<app-footer></app-footer>

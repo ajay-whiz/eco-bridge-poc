@@ -1,0 +1,47 @@
+import {Component, Inject, OnInit} from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef, MatDialog, MatDialogModule } from '@angular/material/dialog';
+import {CommonModule} from '@angular/common';
+import {MatButtonModule} from '@angular/material/button';
+
+@Component({
+  selector: 'app-delete',
+  templateUrl: './delete.component.html',
+  styleUrls: ['./delete.component.scss'],
+  standalone: true,
+  imports: [CommonModule, MatDialogModule, MatButtonModule]
+})
+export class DeleteComponent implements OnInit {
+
+  constructor( private dialogRef: MatDialogRef<DeleteComponent>, public dialog: MatDialog ,
+              @Inject(MAT_DIALOG_DATA) public data: any) {
+  }
+
+  ngOnInit() {
+  }
+
+  closeDialog(flag: any) {
+    this.dialogRef.close(flag);
+  }
+ confirm(title: any, message: any) {
+    return new Promise((resolve, reject) => {
+      if (!document.getElementsByClassName('delete-dialog').length) {
+        this.dialogRef = this.dialog.open(DeleteComponent, {
+          disableClose: true,
+          height: '',
+          width: '385px',
+          panelClass: 'confirm-dialog',
+          data: {title, message}
+        });
+        console.log(message);
+        this.dialogRef.afterClosed()
+          .subscribe((res) => {
+            if (res) {
+              return resolve(res);
+            } else {
+              return reject({status: 'error'});
+            }
+          }, (e) => reject(e));
+      }
+    });
+  }
+}

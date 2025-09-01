@@ -1,0 +1,62 @@
+.report-inapp-modal{
+  .popup-body{
+    p{
+      font-size: 15px;
+      color: #444;
+      line-height: 26px;
+    }
+  }
+}
+.flag_wrapper{
+  border-radius: 4px;
+  margin: 20px 0;
+  .flag-tab{
+    display: flex;
+    align-items: center;
+    padding: 0;
+    outline: 1px solid #3aa757;
+    border-radius: 4px 4px 0 0;
+    outline-offset: -1px;
+    overflow: hidden;
+    li{
+      list-style: none;
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+      &:first-child{
+        a{
+          border-left: 0;
+        }
+      }
+      &.active,&:hover{
+        a{
+          background: #3aa757;
+          color: #fff;
+        }
+      }
+      a{
+        font-size: 14px;
+        color: #3aa757;
+        padding: 12px 15px;
+        display: block;
+        line-height: 19px;
+        font-weight: 400;
+        width: 100%;
+        border-left: 1px solid #3aa757;
+       
+      }
+    }
+  }
+  .flag_textarea {
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+    outline-offset: 0px;
+    background-color: transparent !important;
+    &.disabled{
+      pointer-events: none;
+      cursor: not-allowed;
+      opacity: 1;
+      background: transparent;
+    }
+  }
+}

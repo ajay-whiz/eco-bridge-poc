@@ -1,0 +1,433 @@
+<div class="container w-1920 find-pros-details rounded bg-white position-relative" *ngIf="showLoader">
+  <div class="page-loader">
+    <div class="theme-loader"></div>
+  </div>
+</div>
+<div class="container find-pros w-1920 rounded bg-white pb-5" *ngIf="!showLoader">
+  <!-- <div class="row pt-5">
+    <div class="col"><h6 class="mb-0 fs-px-14 fw-normal">Home / Find Pros / Personal Wellness</h6></div>
+  </div> -->
+
+  <div class="row find-pros-banner">
+    <!-- <div class="col-md-12">
+      <div class="upper-section">
+        <div class="ng-select-parent">
+          <ng-select
+            class="custom-grey"
+            [closeOnSelect]="true"
+            [items]="industries"
+            [searchable]="false"
+            bindLabel="name"
+            placeholder="Personal Wellness"
+          >
+          </ng-select>
+        </div>
+        <div class="fs-px-14 text-secondary me-3">Viewing</div>
+      </div>
+    </div> -->
+    <div #anchor class="col-md-12 d-none">
+      <div class="searchForm-main">
+        @if(this.searchForm){
+        <form
+          class="form-inline search-form-wrapper"
+          [formGroup]="searchForm"
+          autocomplete="off"
+        >
+          <div class="text-center w-100">
+            <h4 class="text-white pb-1">Find the provider you need</h4>
+          </div>
+          <div class="input-group w-100" formGroupName="search">
+            <div class="input-group-append">
+              <div
+                class="input-group-text bg-white border-right-0 rounded-left search_icon_img"
+              >
+                <img src="assets/img/search-icon.svg" />
+              </div>
+            </div>
+            <ng-container formGroupName="name">
+              <input
+                type="text"
+                class="form-control border-left-0 ps-0"
+                formControlName="name"
+                [value]="searchStrFind"
+                placeholder="{{isEmptyStr ? 'Please enter a search term.' : 'Search by Pro category, service or condition treated'}}"
+                (keyup)="commonSearch($event)" (keypress)="charOnly($event)"
+                (click)="commonSearch($event)" (keydown)="preventWhiteSpace($event)"
+                [disabled]="true"
+              />
+            </ng-container>
+            <div class="input-group-prepend rounded-right">
+              <input
+                type="text"
+                class="form-control border-left-0 rounded-0 zipcode-input"
+                formControlName="zipcode" minlength="2" maxlength="5" required minlength="4"
+                placeholder="Zipcode" (keypress)="numericOnly($event)" (keyup)="getCityName($event)"
+                [disabled]="true"
+              />
+              <!-- <small class="text-danger"
+              *ngIf="name.get('zipcode').touched && name.get('zipcode').hasError('minlength')">
+              Minimum 10 digit required.
+            </small> -->
+              <button
+                type="button"
+                class="btn btn-primary rounded-right find-btn"
+                (click)="goToFindProDetails($event)"
+                disabled
+              >
+              Search
+              </button>
+            </div>
+          </div>
+          <div
+            class="search-results"
+            #popup
+            [ngStyle]="{ display: showTrendingList ? 'block' : 'none' }"
+          >
+            <span class="search-heading text-secondary ps-lg-10"
+              >Trending searches</span
+            >
+            <div class="results-list">
+              <ng-container *ngFor="let item of trendingList">
+                <div
+                  *ngIf="searchListCodes[item.category]"
+                  class="result-data ps-4"
+                >
+                  <div class="d-flex align-items-center">
+                    <span class="icon me-6" aria-hidden="true">
+                      <i
+                        class="fa text-666"
+                        [ngClass]="searchListCodes[item.category].icon"
+                        aria-hidden="true"
+                      ></i>
+                    </span>
+                    <div class="category-title">
+                      <span class="keyword">{{
+                        searchListCodes[item.category].name
+                      }}</span>
+                    </div>
+                  </div>
+                  <div class="listings ps-10 pe-40 mt-2">
+                    <span
+                      title="{{ search.text }}"
+                      *ngFor="let search of item.searches"
+                      class="text-truncate content"
+                      (click)="
+                        openItemDetails(
+                          $event,
+                          search.text,
+                          item.category,
+                          search.slug,
+                          search.param
+                        )
+                      "
+                      >{{ search.text }}</span
+                    >
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+          <div
+            #popup
+            class="search-results"
+            [ngStyle]="{ display: showSearchList ? 'block' : 'none' }"
+          >
+            <span class="search-heading text-secondary ps-lg-10"
+              >Search results</span
+            >
+            <div class="results-list">
+              <ng-container *ngFor="let item of searchList">
+                <div
+                  *ngIf="searchListCodes[item.category]"
+                  class="result-data ps-4"
+                >
+                  <div class="d-flex align-items-center">
+                    <span class="icon me-6" aria-hidden="true">
+                      <i
+                        class="fa text-666"
+                        [ngClass]="searchListCodes[item.category].icon"
+                        aria-hidden="true"
+                      ></i>
+                    </span>
+                    <div class="category-title">
+                      <span class="keyword">{{
+                        searchListCodes[item.category].name
+                      }}</span>
+                    </div>
+                    <span
+                      *ngIf="item.results?.length > 2"
+                      class="see-more"
+                      (click)="goToFindProDetails($event)"
+                      >View All</span
+                    >
+                  </div>
+                  <div class="listings ps-10 pe-40 mt-2">
+                    <span
+                      title="{{ result.name }}"
+                      *ngFor="let result of item.results"
+                      class="text-truncate content"
+                      (click)="
+                        openItemDetails(
+                          $event,
+                          result.name,
+                          item.category,
+                          result.slug,
+                          result.param
+                        )
+                      "
+                      >{{ result.name }}</span
+                    >
+                    <span *ngIf="!item.results.length">No Matches</span>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </form>
+      }
+        <div
+        class="proData col-md-12 "
+        *ngIf="userLocation && zipcode"
+      >
+        <!-- <h6>Searching in: {{ userLocation }}.</h6> -->
+        <h6>Searching in: {{ currentUserLocation.city !== null && !isLocationChange ? (currentUserLocation.city + ", " + currentUserLocation.state) : userLocation }}.</h6>
+        <!-- <p>&nbsp;Change zip code above if needed.</p> -->
+      </div>
+      <div  class="proData col-md-12"
+            *ngIf="!userLocation || !zipcode">
+              <p>Please enter your current zipcode to get started.</p>
+      </div>
+      <!-- <div  class="proData col-md-12" *ngIf="isEmptyStr">
+        <h6>Please enter a search term.</h6>
+      </div> -->
+      </div>
+    </div>
+    
+    <div class="col-12">
+      <div class="pro-banner-text">
+        <h1>Find Providers & Services</h1>
+        <h5>Find qualified Pros to help guide your wellness journey.
+        <span>Search by Pro category, service, problems treated.</span></h5>
+        <div class="find-pro-btns-wrapper">
+          <!-- <div class="btn-group text-end" role="group" aria-label="Viewing" btnRadioGroup [(ngModel)]="viewing">
+            <button (click)="viewing=='categories'" type="button" 
+              class="btn btn-outline-primary fs-px-16 find-pro-category-btn-wrapper" btnRadio="categories">
+              Pro Categories
+            </button>
+            <button (click)="viewing=='services'" type="button"
+              class="btn btn-outline-primary fs-px-16 find-pro-services-btn-wrapper" btnRadio="services">
+              Services
+            </button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="text-end">
+   <!--<label class="filter_toggle">
+       <p [ngClass]="{'active': selectedSearchType == 'Pro categories'}">Pro categories</p>
+      <div class="filter_toggle_switch">
+        <input type="checkbox" (change)="categoryChange()"/>
+        <span></span>
+      </div>
+      <p [ngClass]="{'active': selectedSearchType == 'Pro services'}">Pro services</p> 
+    </label>-->
+  </div>
+  <ng-container *ngIf="proAllDataCategory.length > 0 && this.viewing == 'categories'">
+    <div class="categories-list">
+      <ng-container *ngFor="let data of proAllDataCategory; let i = index">
+        <div class="row categories-row" >
+            <div [ngClass]="this.zipcode ? 'col-md-4' : 'col-12'">
+              <h5 class="text-secondary">{{ data.industry_name }}</h5>
+            </div>
+            <div class="white-space col-md-12 drag-slider-wrapper">
+              <drag-scroll
+                #dragScroll
+                (reachesRightBound)="reachesRightBound($event, data)"
+                (reachesLeftBound)="reachesLeftBound($event, data)"
+              >
+                <ng-container
+                  *ngFor="let item of data[this.viewing]; let j = index"
+                >
+                  <a
+                    class="col-md-2 card-item-wrapper"
+                    drag-scroll-item
+                  >
+                    <div
+                      appCheckLoginClick
+                      (click)="
+                        checkLogin(
+                          $event,
+                          viewing === 'categories' ? item._id : undefined,
+                          viewing === 'services' ? item._id : undefined,
+                          data.industry_name,
+                          viewing === 'services' ? item.name : ''
+                        )
+                      "
+                      class="card shadow-custom hover"
+                    >
+                      <div class="card-image">
+                        <img
+                          class="card-img-top"
+                          [src]="item.image_url ? item.image_url : 
+                            'https://picsum.photos/500/500?a=' + (i + 1) * (j + 2)
+                          "
+                          alt="Card image cap"
+                        />
+                      </div>
+                      <div class="card-body">
+                        <p
+                          class="card-text text-secondary item-name"
+                          [title]="item.name"
+                        >
+                          {{ item.name }}
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                </ng-container>
+  
+                <a
+                [ngClass]="{'disable-scroll' : data[this.viewing].length < 7 || proAllDataCategory[i].isReachesLeftBound}"
+                  href="javascript:void(0);"
+                  class="position-absolute slider-left-arrow"
+                  (click)="moveLeft(i)"
+                >
+                  <img src="assets/img/ellipse.svg" />
+                  <img
+                    class="position-absolute"
+                    style="
+                      top: 7px;
+                      left: 10px;
+                      -webkit-transform: rotate(180deg);
+                      -moz-transform: rotate(180deg);
+                      -ms-transform: rotate(180deg);
+                      -o-transform: rotate(180deg);
+                      transform: rotate(180deg);
+                    "
+                    src="assets/img/right-vector.svg"
+                  />
+                </a>
+                <a
+                  [ngClass]="{'disable-scroll' : data[this.viewing].length < 7 || proAllDataCategory[i].isReachesRightBound}"
+                  href="javascript:void(0);"
+                  class="position-absolute slider-right-arrow"
+                  (click)="moveRight(i)"
+                >
+                  <img src="assets/img/ellipse.svg" />
+                  <img
+                    class="position-absolute"
+                    style="top: 7px; right: 10px"
+                    src="assets/img/right-vector.svg"
+                  />
+                </a>
+              </drag-scroll>
+            </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="proAllDataService.length > 0 && this.viewing == 'services'">
+    <div class="categories-list">
+      <ng-container *ngFor="let data of proAllDataService; let i = index">
+        <div class="row categories-row" >
+            <div [ngClass]="this.zipcode ? 'col-md-4' : 'col-md-12'">
+              <h5 class="text-secondary">{{ data.industry_name }}</h5>
+            </div>
+            <div class="white-space col-md-12 drag-slider-wrapper">
+              <drag-scroll
+                #dragScroll
+                (reachesRightBound)="reachesRightBound($event, data)"
+                (reachesLeftBound)="reachesLeftBound($event, data)"
+              >
+                <ng-container
+                  *ngFor="let item of data.service_groups; let j = index"
+                >
+                  <a
+                    class="col-md-2 card-item-wrapper"
+                    drag-scroll-item
+                  >
+                    <div
+                      appCheckLoginClick
+                      (click)="
+                        checkLogin(
+                          $event,
+                          viewing === 'categories' ? item._id : undefined,
+                          viewing === 'services' ? item._id : undefined,
+                          data.industry_name,
+                          viewing === 'services' ? item.name : ''
+                        )
+                      "
+                      class="card shadow-custom hover"
+                    >
+                      <div class="card-image">
+                        <img
+                          class="card-img-top"
+                          [src]="item.image_url ? item.image_url :
+                            'https://picsum.photos/500/500?a=' + (i + 1) * (j + 2)
+                          "
+                          alt="Card image cap"
+                        />
+                      </div>
+                      <div class="card-body">
+                        <p
+                          class="card-text text-secondary item-name"
+                          [title]="item.name"
+                        >
+                          {{ item.name }}
+                        </p>
+                      </div>
+                    </div>
+                  </a>
+                </ng-container>
+                <a
+                  [ngClass]="{'disable-scroll' : data.service_groups.length < 7 || proAllDataService[i].isReachesLeftBound}"
+                  href="javascript:void(0);"
+                  class="position-absolute slider-left-arrow"
+                  (click)="moveLeft(i)"
+                >
+                  <img src="assets/img/ellipse.svg" />
+                  <img
+                    class="position-absolute"
+                    style="
+                      top: 7px;
+                      left: 10px;
+                      -webkit-transform: rotate(180deg);
+                      -moz-transform: rotate(180deg);
+                      -ms-transform: rotate(180deg);
+                      -o-transform: rotate(180deg);
+                      transform: rotate(180deg);
+                    "
+                    src="assets/img/right-vector.svg"
+                  />
+                </a>
+                <a
+                  [ngClass]="{'disable-scroll' : data.service_groups.length < 7 || proAllDataService[i].isReachesRightBound}"
+                  href="javascript:void(0);"
+                  class="position-absolute slider-right-arrow"
+                  (click)="moveRight(i)"
+                >
+                  <img src="assets/img/ellipse.svg" />
+                  <img
+                    class="position-absolute"
+                    style="top: 7px; right: 10px"
+                    src="assets/img/right-vector.svg"
+                  />
+                </a>
+              </drag-scroll>
+            </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="proCategoryListCount == 0 && viewing == 'categories'" >
+    <div class="text-center d-flex align-items-center justify-content-center" style="min-height: 150px;">
+      <div class="theme-loader"></div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="servicesListCount == 0 && viewing == 'services'">
+    <div class="text-center d-flex align-items-center justify-content-center" style="min-height: 150px;">
+      <div class="theme-loader"></div>
+    </div>
+  </ng-container>
+</div>

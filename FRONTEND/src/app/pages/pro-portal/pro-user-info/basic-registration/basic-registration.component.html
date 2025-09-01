@@ -1,0 +1,862 @@
+<div class="basic-registration bg-white" [ngClass]="{ 'rounded': newUser }">
+  <h1 class="pro-heading-title-wrap">
+    {{ addLocation? 'Register new location' : 'Basic Registration'}}
+  </h1>
+  <div class="row m-0">
+    <div [class.p-10]="newUser" class="col-sm-12 col-md-12 mx-auto pt-20"
+      [ngClass]="{ 'col-sm-12 col-md-12 px-md-10 pb-20 pr-10': editUser || addLocation }">
+      <ng-container *ngIf="newUser">
+        <form [formGroup]="lcForm" (ngSubmit)="onLCSubmit()" autocomplete="off">
+          <div class="row">
+            <div class="col-12">
+              <h4 class="form-heading-title">
+                Create your login credentials
+              </h4>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-7 col-sm-12">
+              <div class="form-group mb-4">
+                <label class="text-333 d-flex justify-content-between" for="businessEmail">
+                  <span>Business email address
+                    <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  <span class="text-danger" *ngIf="
+                      lcSubmitted &&
+                      lcF['email'].errors &&
+                      lcF['email'].errors['required']
+                    ">Please enter email.</span>
+                  <span class="text-danger" *ngIf="lcF['email'].dirty &&
+                      lcF['email'].errors &&
+                      lcF['email'].errors['pattern']
+                    ">
+                    Please enter valid email address.
+                  </span>
+                </label>
+                <div *ngIf="
+                    brF?.['email_verify']?.value || emailResponse === 'success'
+                  " class="form-control fs-px-14 disabled-input" readonly>
+                  {{ lcF["email"].value ? lcF["email"].value : "" }}
+                </div>
+                <input *ngIf="
+                    !brF?.['email_verify']?.value && emailResponse !== 'success'
+                  " type="email" class="form-control fs-px-14" id="businessEmail" formControlName="email" required
+                  [ngClass]="{
+                    'is-invalid': (lcSubmitted &&
+                      lcF['email'].errors && [
+                        lcF['email'].errors['required'] || lcF['email'].errors['email']
+                      ]) || (lcF['email'].dirty &&
+                      lcF['email'].errors &&
+                      lcF['email'].errors['pattern'])
+                  }" (change)="checkUserEmailExist(lcF['email'].value)" />
+              </div>
+              <div class="position-relative">
+                <div class="form-group mb-4">
+                  <label class="text-333 d-flex justify-content-between" for="enterPassword">
+                    <span>Enter Password
+                      <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                    <span class="text-danger" *ngIf="lcSubmitted &&
+                        lcF['password'].dirty &&
+                        lcF['password'].errors &&
+                        lcF['password'].errors['required']
+                      ">
+                      Please enter password.
+                    </span>
+                    <span class="text-danger" *ngIf="
+                        lcF['password'].dirty &&
+                        lcF['password'].errors &&
+                        lcF['password'].errors['pattern']
+                      ">
+                      Please enter valid password.
+                    </span>
+                  </label>
+                  <div *ngIf="
+                      brF?.['email_verify']?.value || emailResponse === 'success'
+                    " class="form-control fs-px-14 disabled-input lh-7" readonly>
+                    ******
+                  </div>
+                  <div class="password-container">
+                    <input 
+                      *ngIf="!brF?.['email_verify']?.value && emailResponse !== 'success'"                     
+                      autocomplete="new-password" 
+                      class="form-control fs-px-14" 
+                      id="enterPassword"
+                      formControlName="password" 
+                      [ngClass]="{
+                        'is-invalid': (lcSubmitted && lcF['password'].dirty &&
+                          lcF['password'].errors && [
+                            lcF['password'].errors['required'] ||
+                              lcF['password'].errors['pattern']
+                          ]) || (lcF['password'].dirty &&
+                          lcF['password'].errors &&
+                          lcF['password'].errors['pattern'])
+                      }" required
+                      [type]="passwordFieldType"
+                      [(ngModel)]="password" 
+                    />
+                    <button type="button" (click)="togglePasswordVisibility()">
+                      <i [ngClass]="passwordFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="tooltips-container" style="margin-left: 50px;">
+                  <div class="tooltips-head">Password Guidelines</div>
+                  <div class="tooltips-text">
+                    Select a password with six or more characters. Include at
+                    least one uppercase and one lower case character, one integer
+                    and one special character.
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-10">
+                <label class="text-333 d-flex justify-content-between" for="reEnterPassword">
+                  <span>Re-enter Password
+                    <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  <span class="text-danger" *ngIf="lcSubmitted &&
+                      lcF['confirm_password'].dirty &&
+                      lcF['confirm_password'].errors &&
+                      lcF['confirm_password'].errors['required']
+                    ">
+                    Please re-enter password.
+                  </span>
+                  <span class="text-danger" *ngIf="
+                      lcF['confirm_password'].dirty &&
+                      lcF['confirm_password'].errors &&
+                      lcF['confirm_password'].errors['mustMatch']
+                    ">
+                    Passwords entered do not match.
+                  </span>
+                </label>
+                <div *ngIf="
+                    brF?.['email_verify']?.value || emailResponse === 'success'
+                  " class="form-control fs-px-14 disabled-input lh-7" readonly>
+                  ******
+                </div>
+                <div class="password-container">
+                  <input 
+                    *ngIf="!brF?.['email_verify']?.value && emailResponse !== 'success'"                     
+                    autocomplete="new-password" 
+                    class="form-control fs-px-14" 
+                    id="reEnterPassword"
+                    placeholder="" [ngClass]="{
+                      'is-invalid': (lcSubmitted && lcF['confirm_password'].dirty &&
+                      lcF['confirm_password'].errors && [
+                        lcF['confirm_password'].errors['required'] ||
+                          lcF['confirm_password'].errors['pattern']
+                      ]) || (lcF['confirm_password'].dirty &&
+                      lcF['confirm_password'].errors &&
+                      lcF['confirm_password'].errors['mustMatch'])
+                    }" 
+                    formControlName="confirm_password" 
+                    required                   
+                    [type]="confirmPasswordFieldType"
+                    [(ngModel)]="confirmPassword"
+                  />
+                  <button type="button" (click)="togglePasswordVisibilityConfirm()">
+                    <i [ngClass]="confirmPasswordFieldType === 'password' ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-5 col-sm-12 hidesm"></div>
+          </div>
+          <div class="row" *ngIf="!brF?.['email_verify']?.value">
+            <div class="d-flex b-10">
+              <div class="d-flex flex-column flex-md-row align-items-center column-gap-4">
+                <div>
+                  <re-captcha formControlName="captcha"></re-captcha>
+                </div>
+                <div class="btn-mobile">
+                  <button *ngIf="brF?.['email_verify']?.value" class="btn btn-primary sendMail" disabled>
+                    Send email
+                  </button>
+                  <button *ngIf="!brF?.['email_verify']?.value && emailResponse !== 'success'" type="submit"
+                    class="btn btn-primary btn-hw sendMail" [disabled]="lcForm.invalid">
+                    Send email
+                  </button>
+                  <button *ngIf="!brF?.['email_verify']?.value && emailResponse === 'success'" type="button" (click)="resendEmail()"
+                    class="btn btn-primary btn-hw sendMail" [disabled]="lcForm.invalid">
+                    Resend email
+                  </button>
+                </div>
+              </div>              
+            </div>
+          </div>                  
+        </form>
+        <div id="email-auth-stepper" class="horizantal bs-stepper email-auth-process mt-2 mb-13">
+          <div id="email-auth-stepper-header" class="bs-stepper-header">
+            <div [ngClass]="{
+                active: brF?.['email_verify']?.value || emailResponse === 'success'
+              }" class="step" data-target="#email123">
+              <button class="step-trigger ps-0">
+                <span class="bs-stepper-circle ms-0"></span>
+                <span class="bs-stepper-label fs-px-16">Email {{ isEmailResend ? "resent" : "sent" }}</span>
+              </button>
+            </div>
+            <div [ngClass]="{
+                active: brF?.['email_verify']?.value || emailResponse === 'success'
+              }" class="step" data-target="#password">
+              <button class="step-trigger">
+                <span class="bs-stepper-circle"></span>
+                <span class="bs-stepper-label fs-px-16">Awaiting user</span>
+              </button>
+            </div>
+            <div [ngClass]="{ active: brF?.['email_verify']?.value }" class="step" data-target="#validate">
+              <button class="step-trigger">
+                <span class="bs-stepper-circle"></span>
+                <span class="bs-stepper-label fs-px-16">Email authenticated</span>
+              </button>
+            </div>
+          </div>
+          <div class="bs-stepper-text text-align-email">
+            Please find the email sent to your email address. If it is not in your Inbox, it may be in your Junk folder. Click on the link inside <br/> to complete authentication. The link expires in 1 hour. If it expires, or if you cannot find the email, you can request a resend.
+          </div>
+          <div class="bs-stepper-content">
+            <form>
+              <div id="email123" class="content"></div>
+              <div id="password" class="content"></div>
+              <div id="validate" class="content text-center"></div>
+            </form>
+          </div>
+        </div>
+      </ng-container>
+      <div class="text-primary fs-px-20 mb-2">
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <h4 *ngIf="!addLocation" class="form-heading-title">{{ editUser ? "Edit" : "Add" }} your business information</h4>
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm">
+              <!-- <p *ngIf="!currentUrl.includes('/pro/account')" class="info-text text-999 mb-2">
+                Your data will be autosaved periodically. Please use the <br> Pause button at the  bottom of this form if you want <br> to save your work and continue later.
+              </p> -->
+              <!-- <p *ngIf="currentUrl.includes('/pro/account')" class="info-text text-999 mb-2">
+                Your data will be autosaved periodically. Please use the Pause button at the  bottom of this form if you want to save your work and continue later.
+              </p> -->
+          </div>
+        </div>
+        <!-- <span *ngIf="!addLocation">{{ editUser ? "Edit" : "Add" }} your business information</span> -->
+        <span *ngIf="addLocation">Business information</span>
+      </div>
+      <form [formGroup]="brForm" (ngSubmit)="saveBR()" autocomplete="off">
+        <div class="row align-items-center">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-4" formGroupName="name">
+              <label class="text-333 d-flex justify-content-between" for="businessName">
+                <span>Business name
+                  <span *ngIf="newUser" class="text-999 fw-normal fs-px-14">(required)</span></span>
+              </label>
+              <!-- <input ngx-google-places-autocomplete [options]='options' placeholder="Start typing and select your business if displayed" class="form-control fs-px-14" #placesRef="ngx-places" (onAddressChange)="AddressChange($event)"/>
+              {{ mapsAddress }} -->
+              <div *ngIf="!brF?.['name']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                Business name
+              </div>
+              <!--                 ngx-google-places-autocomplete
+                [options]="options"
+                #placesRef="ngx-places"
+                  --> <input #businessName *ngIf="brF?.['name']?.value && newUser" [ngClass]="{
+                  'is-invalid': businessError ||
+                    brSubmitted &&
+                    (bName?.get('name')?.errors?.required ||
+                      bName?.get('name')?.errors?.cannotContainSpace)
+                }" type="text" class="form-control fs-px-14" id="businessName" autocomplete="off"
+                formControlName="name" maxlength="60"
+                (onAddressChange)="AddressChange($event)" (change)="checkBusinessNameExists(brF?.['name']?.value)" />
+              <div *ngIf="brF?.['email_verify']?.value && (editUser || addLocation)" class="form-control fs-px-14" readonly>
+                {{ business?.name?.name }}
+              </div>
+              <div *ngIf="newUser" class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{ brF['name'].value.name != undefined ? 60 - brF['name'].value.name.length : 60}} remaining
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12">
+            <p class="info-text text-999 mb-3">
+              Use the business name in your state registration.              
+            </p>
+          </div>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-4 position-relative typehead-input" formGroupName="tempCategory">
+              <div class="d-flex justify-content-between">
+                <label class="text-333" [attr.for]="'category'">Business category
+                  <span *ngIf="newUser" class="text-999 fw-normal fs-px-14 ps-1">(required)</span>
+                </label>
+                  <div>
+                    <a class="text-primary fs-px-14 fw-bold text-end mx-3" (click)="onAddNewCategory()" [ngClass]="[!tempbCatName?.get('name')?.value || !tempbCatName?.get('name')?.dirty || isExistCategory ? 'text-999 disabled' : 'text-primary']">{{ !catStatus ? 'Add new' : 'Adding...'}}</a>
+                  </div>
+              </div>
+              <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly></div>
+              <input *ngIf="brF?.['email_verify']?.value" type="text"
+                class="form-control fs-px-14 wdth long-and-truncated" [attr.id]="'category'" formControlName="name"
+                placeholder="Start typing here" typeaheadOptionField="name"
+                [typeahead]="editUser ? []:businessCategory$" [typeaheadAsync]="true" [typeaheadWaitMs]=500
+                [typeaheadMinLength]="0" [typeaheadScrollable]="true"
+                (keyup)="updateBusinessCatName($any($event))" (blur)="blurCategory()"
+                [tabindex]="isExistCategory ? -1 : 0"
+                (typeaheadOnSelect)="typeaheadOnSelect($event)" [readonly]="editUser" [ngClass]="{'is-invalid': categoryError ||
+                (showCategoryError && tempCategoryValue) ||
+                (brSubmitted && (tempbCatName?.get('name')?.errors?.required ||(!brForm.controls['category'].value['_id'] && !isNewCategory))), 
+              'disabled disable-bg': isExistCategory }" maxlength="50" />
+              
+              <!-- <ng-template #categoryField>
+                <input *ngIf="
+                  brF?.['email_verify']?.value &&
+                  editUser &&
+                  !business?.category?.name
+                " type="text" class="form-control fs-px-14 wdth long-and-truncated" [attr.id]="'category'"
+                  formControlName="name" placeholder="Start typing here" typeaheadOptionField="name" maxlength="50"
+                  [typeahead]="editUser ? []:businessCategory$" [typeaheadAsync]="true" typeaheadWaitMs="'500'"
+                  [typeaheadMinLength]="0" [typeaheadScrollable]="true" (keyup)="updateBusinessCatName($event.target.value)" [readonly]="editUser" [ngClass]="{
+                  'is-invalid': brSubmitted &&
+                  (bCatName?.get('name')?.errors?.required)
+                  
+                }" />
+              </ng-template> -->
+              <!--
+                <div
+                  *ngIf="
+                    brF?.email_verify?.value && (editUser || addLocation) else categoryField
+                  "
+                  class="form-control fs-px-14"
+                  readonly
+                >
+                  {{ business?.category?.name }}
+                </div>
+              -->
+              <div class="d-flex justify-content-between pt-1 text-999 fs-px-12"> 
+                <div class="text-danger fs-px-12">
+                  <span *ngIf="(brSubmitted && (!brForm.controls['category'].value['_id'] && !isNewCategory)) || showCategoryError && tempCategoryValue || categoryError ">
+                  Please choose a category or create a new one by clicking 'Add new'.</span>
+                </div>               
+                <div>{{ brF['tempCategory'].value.name != undefined ? 50 - brF['tempCategory'].value.name.length : 50 }} remaining</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12">
+            <p class="info-text text-999 mb-3">
+              Enter category. If no matches are displayed, click on 'Add new' (use plural terms only: e.g. surgeons).
+            </p>
+          </div>
+        </div>
+        <!-- <div class="row align-items-center">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-8 typehead-input position-relative" formGroupName="subcategory">
+              <label class="text-333" [attr.for]="'subcategory'">
+                Sub-category
+                <span *ngIf="newUser || editUser" class="text-999 fw-normal fs-px-14"
+                  style="letter-spacing: -0.05em">(optional)</span>
+              </label>
+              <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly></div>
+              <input *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14 wdth long-and-truncated"
+                [attr.id]="'subcategory'" formControlName="name" placeholder="Start typing here"
+                typeaheadOptionField="name" [typeahead]="editUser ? []:subcategories" [typeaheadAsync]="false"
+                typeaheadWaitMs="'500'" [typeaheadMinLength]="0" [typeaheadScrollable]="true" [readonly]="editUser"
+                (typeaheadOnSelect)="onBusinessSubCategorySelect($event)"
+                (keyup)="updateBusinessSubCatName($event.target.value);" />
+              <ng-select
+              *ngIf="brF?.email_verify?.value"
+              formControlName="subcategory"
+              class="text-secondary fs-px-14 sub-cat-dropdown-wrappper"
+              [items]="subcategories"
+              [closeOnSelect]="true"
+              [(ngModel)]="selectedSubCat"
+              [searchable]="true"
+              [addTag]="addCustomSubCat"
+              bindLabel="name"
+              placeholder="Select sub-category"
+              (click)="updateSubCatName($event);autoSave();basicFormSave()"
+            >
+            </ng-select>
+              <div
+                *ngIf="
+                  brF?.email_verify?.value &&
+                  (editUser || addLocation)
+                "
+                class="form-control fs-px-14"
+                readonly
+              >
+                {{ business?.subCategory?.name }}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12">
+            <p class="info-text text-999 mb-1">
+              Matches found will be displayed as you type. If you don’t find your category, you can create a new one.
+            </p>
+          </div>
+        </div> -->
+        <div class="row mt-3">
+          <div class="col-md-7 col-sm-12 lh-6">
+            <div class="form-group mb-0">
+              <label class="text-666 fw-500">
+                Business type
+                <!-- <span class="fs-px-14 text-999 font-weight-normal">(Choose the type which best describes your business)</span> -->
+              </label>
+              <div class="row" formArrayName="types">
+                <ng-container *ngFor="let bt of bTypes.controls; let i = index">
+                  <div class="col-sm-12 pe-0" [ngClass]="i % 2 == 0 ? 'col-md-7' : 'col-md-5 hidesm'">
+                    <div class="form-check pb-0 mt-3 d-inline-block align-top" *ngIf="!addLocation">
+                      <input *ngIf="!brF?.['email_verify']?.value && businessTypes[i]?.name === 'Service provider'"
+                        type="checkbox" class="form-check-input" checked />
+                      <!-- <input *ngIf="
+                          brF?.['email_verify']?.value &&
+                          businessTypes[i]?.name !== 'Service provider'
+                        " type="checkbox" class="form-check-input" disabled /> -->
+                      <input (change)="resetBtnName()" (click)="newUser ? $event.preventDefault() : ''" *ngIf="
+                          brF?.['email_verify']?.value &&
+                          businessTypes[i]?.name === 'Service provider'
+                        " type="checkbox" class="form-check-input" [formControlName]="i"
+                        [id]="businessTypes[i]?.name" />
+                      <label [for]="businessTypes[i]?.name" class="form-check-label fs-px-14 text-666 ps-0"
+                        *ngIf="businessTypes[i]?.name === 'Service provider'">{{
+                        businessTypes[i]?.name }}</label>
+                    </div>
+                    <!-- <div class="form-check pb-0 mt-3 d-inline-block align-top" *ngIf="addLocation">
+                      <input type="checkbox" class="form-check-input" [checked]="bt.value" disabled />
+                      <label [for]="businessTypes[i]?.name" class="form-check-label fs-px-14 text-666 ps-0">{{
+                        businessTypes[i]?.name }}</label>
+                    </div> -->
+                    <ng-select *ngIf="businessTypes[i]?.name == 'Service provider'" [clearable]="true"
+                      [ngClass]="{'is-invalid': brSubmitted && bTypes.controls[0]?.value && selectedOfficeType == null}"
+                      [(ngModel)]="selectedOfficeType" [ngModelOptions]="{standalone: true}"
+                      (change)="resetOfficeLocationType()"
+                      class="business-type-select mt-2 ng-select-container-wrapper text-secondary fs-px-14 basic-registration-state-dropdown custom-input-wrapper"
+                      [items]="types" [searchable]="false" bindValue="value" bindLabel="name" placeholder="Location">
+                    </ng-select>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12 hidesm"></div>
+        </div>
+        <h4 class="form-heading-title mt-6 mb-6">
+          <ng-container *ngIf="!addLocation">{{ editUser ? "Edit" : "Add" }} your contact information</ng-container>
+          <ng-container *ngIf="addLocation">Add new contact information</ng-container>
+        </h4>
+
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <div class="row">
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8 relative">
+                  <label class="text-333 d-flex justify-content-between" for="first_name">
+                    <span>First Name
+                      <span class="text-999 fw-normal fs-px-14">(required)</span>
+                    </span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                  </div>
+                  <input (keyup)="resetBtnName();" [ngClass]="{
+                      'is-invalid': brSubmitted &&
+                        brF['first_name'].errors && 
+                          (brF['first_name'].errors['required'] || brF['first_name'].errors['restrictedWord'])
+                    }" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="first_name"
+                    formControlName="first_name" />
+ 									<span class="error fs-px-14 text-danger" *ngIf="brSubmitted && brF['first_name'].errors?.['restrictedWord']">{{ brF['first_name'].value }} is a reserved name.</span>
+								
+                   </div>
+              </div>
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex justify-content-between" for="last_name">
+                    <span>Last Name
+                      <span class="text-999 fw-normal fs-px-14">(required)</span>
+                    </span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                  </div>
+                  <input (keyup)="resetBtnName();" [ngClass]="{
+                      'is-invalid': brSubmitted && brF['last_name'].errors && (brF['last_name'].errors['required'] || brF['last_name'].errors['restrictedWord'])
+                    }" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="last_name"
+                    formControlName="last_name" />
+                    <span class="error fs-px-14 text-danger" *ngIf="brSubmitted && brF['last_name'].errors?.['restrictedWord']">{{ brF['last_name'].value }} is a reserved name.</span>
+								
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <div class="row">
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex justify-content-between" for="job_type">
+                    <span>Select your role</span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                    Business owner</div>
+                  <ng-select (change)="resetBtnName();" [ngClass]="{
+                      'is-invalid dropdown': brSubmitted &&
+                        brF['job_type'].errors && [
+                          brF['job_type'].errors['required'] || brF['job_type'].errors['isInvalid']
+                        ]
+                      }" *ngIf="brF?.['email_verify']?.value"
+                    class="ng-select-container-wrapper text-secondary fs-px-14 basic-registration-state-dropdown custom-input-wrapper"
+                    formControlName="job_type" [items]="jobTypeArr" [closeOnSelect]="true" [searchable]="false"
+                    bindLabel="name" bindValue="value" placeholder="Choose role"
+                    (change)="onChangeJobType($event?.value)">
+                  </ng-select>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex justify-content-between" for="job_title">
+                    <span>If employee, specify title</span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly></div>
+                  <input [ngClass]="{
+                      'is-invalid': brSubmitted &&
+                        brF['job_title'].errors
+                    }" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="job_title"
+                    formControlName="job_title" [readonly]="disableJobTitle" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <div class="row">
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex justify-content-between">
+                    <span>Country
+                      <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  </label>
+                  <div class="form-control fs-px-14" readonly>
+                    USA
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex justify-content-between" for="zip">
+                    <span>Zip code
+                      <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  </label>
+                  <div class="zipcode-loader">
+                    <div class="theme-loader" *ngIf="showZipCodeSpinner"></div>
+                    <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly></div>
+                    <input (keyup)="resetBtnName();getZipCode($any($event.target).value)" [ngClass]="{
+                                        'is-invalid': brSubmitted &&
+                                          brF['zip'].errors && [
+                                            brF['zip'].errors['required'] ||
+                                              brF['zip'].errors['cannotContainSpace'] ||
+                                              brF['zip'].errors['pattern']
+                                          || isZipAvailable]
+                                      }" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="zip"
+                      formControlName="zip" />
+                  </div>
+
+                  <!-- ********* -->
+                  <div class="text-danger text-align-wrapper" style="font-size:12px !important; padding:4px;"
+                    *ngIf="!isZipAvailable">
+                    Please enter valid zipcode.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <div class="row">
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex justify-content-between" for="city">
+                    <span>City
+                      <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly> </div>
+                  <input readonly [ngClass]="{
+                      'is-invalid': brSubmitted &&
+                        brF['city'].errors && [
+                          brF['city'].errors['required'] ||
+                            brF['city'].errors['cannotContainSpace']
+                        ]
+                    }" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="city"
+                    formControlName="city" (keyup)="getZipCode($any($event).target.value,'city')" />
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333 d-flex flex-column justify-content-between" for="state">
+                    <span>State
+                      <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input disabled-input" readonly></div>
+                  <input readonly [ngClass]="{
+                      'is-invalid': brSubmitted &&
+                        brF['state'].errors && [
+                          brF['state'].errors['required'] ||
+                            brF['state'].errors['cannotContainSpace']
+                        ]
+                    }" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="state"
+                    formControlName="state" />
+                  <!--
+                    <ng-select
+                      [ngClass]="{
+                        'is-invalid dropdown': brSubmitted &&
+                          brF.state.errors && [
+                            brF.state.errors['required'] ||
+                              brF.state.errors['cannotContainSpace']
+                          ]
+                        }"
+                      *ngIf="brF?.email_verify?.value"
+                      formControlName="state"
+                      class="text-secondary fs-px-14 basic-registration-state-dropdown"
+                      [items]="statesArr"
+                      [closeOnSelect]="true"
+                      [searchable]="true"
+                      bindLabel="name"
+                      [(ngModel)]="selectedState"
+                      placeholder="Choose state"
+                      (change)="getZipCode($event.name,'state')">
+                    </ng-select>
+                  -->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm">
+            <!-- <p class="text-999 fs-px-14 mt-md-4 lh-5">
+              You can add more locations from the Pro portal later (Your Account/Profile tab).
+            </p> -->
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <div class="row">
+              <div class="col-md-9 col-sm-12 mb-8">
+                <div class="form-group">
+                  <div class="d-flex justify-content-between">
+                    <label class="d-flex justify-content-between text-333" for="address2">
+                      <span>Street
+                        <span class="text-999 fw-normal fs-px-14">(required)</span>
+                      </span>                    
+                    </label>
+                    <div class="d-flex align-items-center">
+                      <div class="form-check lh-6 mb-0">
+                        <input *ngIf="!brF?.['email_verify']?.value" type="checkbox" class="form-check-input" disabled />
+                        <input *ngIf="brF?.['email_verify']?.value" type="checkbox" class="form-check-input"
+                          formControlName="doNotDisplay" id="doNotDisplay" (change)="resetBtnName();"/>                      
+                      </div>
+                      <label class="form-check-label fs-px-14 text-666 mb-0 fw-normal" for="doNotDisplay">Do not display in profile & listings</label>
+                    </div>
+                  </div>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                    
+                  </div>
+                  <input (keyup)="resetBtnName();" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="address" [ngClass]="{
+                      'is-invalid': brSubmitted &&
+                        brF['address'].errors && [
+                          brF['address'].errors['required'] ||
+                            brF['address'].errors['cannotContainSpace']
+                        ]
+                    }" formControlName="address" placeholder="Street address"/>
+                </div>               
+              </div>
+              <div class="col-md-3 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333" for="address">
+                    Suite, Bldg
+                    <!-- <span class="text-999 fw-normal fs-px-14">(optional)</span> -->
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                    
+                  </div>
+                  <input (keyup)="resetBtnName();" *ngIf="brF?.['email_verify']?.value" type="text" class="form-control fs-px-14" id="address2"
+                    formControlName="address2" placeholder="" />
+                </div>
+              </div>              
+            </div>                      
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm"></div>          
+       </div>
+
+        <div class="row">
+          <div class="col-lg-7 col-sm-12">
+            <div class="row">
+              <div class="col-md-5 col-lg-4 col-sm-12">
+                <div class="form-group mb-8">
+                  <label class="text-333">
+                    <span>Country code
+                      <!-- <span class="text-999 fw-normal fs-px-14">(required)</span> -->
+                    </span>
+                  </label>
+                  <div class="form-control fs-px-14" readonly>
+                    United States (+1)
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-7 col-lg-8 col-sm-12">
+                <div class="form-group mb-8" [class.mb-4]="newUser">
+                  <label class="text-333">
+                    <span>Phone number
+                      <span class="text-999 fw-normal fs-px-14">(required)</span></span>
+                  </label>
+                  <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                    (000) 000-0000
+                  </div>
+                  <input (keyup)="resetBtnName();"  [ngClass]="{
+                      'is-invalid': brSubmitted && (brF?.['phone']?.errors?.['required'] || !!brF?.['phone']?.errors?.['mask'])
+                    }" formControlName="phone" *ngIf="brF?.['email_verify']?.value" type="text" mask="(000) 000 0000"
+                    class="form-control fs-px-14" placeholder="(000) 000-0000" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 col-sm-12 hidesm"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-12 col-lg-7">
+              <div class="form-group mb-0">
+                <label class="text-333 d-flex justify-content-between" for="website">
+                  <span>Website URL <span class="text-999 fw-normal fs-px-14">(optional)</span></span>
+                </label>
+                <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                  https://www.
+                </div>
+                <input (keyup)="resetBtnName();" *ngIf="brF?.['email_verify']?.value && !addLocation" type="text" class="form-control fs-px-14"
+                  id="website" [ngClass]="{ 'is-invalid': brF?.['website']?.errors?.['pattern'] }" formControlName="website"
+                  placeholder="https://www." (keyup)="linkPriviewWebsite.next($any($event).target.value);"
+                  maxlength="85" />
+                <div class="form-control fs-px-14 disabled-input" *ngIf="addLocation" readonly>
+                  {{
+                  proUser?.business?.link
+                  ? proUser?.business?.link
+                  : "https://www."
+                  }}
+                </div>
+                <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                  {{ brF["website"].value != undefined ? 85 - brF["website"].value.length : 85 }} remaining
+                </div>
+              </div>
+          </div> 
+          <div class="col-lg-5 col-sm-12 hidesm"></div>
+        </div>
+        
+        <!-- <div class="row">
+          <div class="col-md-7 col-sm-12">
+            <div class="form-group mb-0">
+              <label class="text-333 d-flex justify-content-between" for="website">
+                <span>Website URL <span class="text-999 fw-normal fs-px-14">(optional)</span></span>
+              </label>
+              <div *ngIf="!brF?.['email_verify']?.value" class="form-control fs-px-14 disabled-input" readonly>
+                https://www.
+              </div>
+              <input (keyup)="resetBtnName();" *ngIf="brF?.['email_verify']?.value && !addLocation" type="text" class="form-control fs-px-14"
+                id="website" [ngClass]="{ 'is-invalid': brF?.['website']?.errors?.pattern }" formControlName="website"
+                placeholder="https://www." (keyup)="linkPriviewWebsite.next($event.target.value);"
+                maxlength="85" />
+              <div class="form-control fs-px-14 disabled-input" *ngIf="addLocation" readonly>
+                {{
+                proUser?.business?.link
+                ? proUser?.business?.link
+                : "https://www."
+                }}
+              </div>
+              <div class="d-flex justify-content-end pt-1 text-999 fs-px-12">
+                {{ brF["website"].value != undefined ? 85 - brF["website"].value.length : 85 }} remaining
+              </div>
+            </div>
+          </div>
+          <div class="col-md-5 col-sm-12 adjustment"></div>
+        </div> -->
+
+        <div class="row" *ngIf="false">
+          <div class="pe-0 col-sm-12 col-md-12 my-5">
+            <div class="box-container" *ngIf="website && website.images && website.images.length > 0">
+              <img [src]="
+                  website && website.images && website.images.length > 0
+                    ? website?.images[0]
+                    : 'assets/img/link-preview-bg.svg'
+                " class="image-box" />
+              <span style="vertical-align: top" class="text-999 fs-px-14 lh-5 ms-2">If your site image is not displayed,
+                please check the URL
+                entered.</span>
+            </div>
+
+            <div *ngIf="
+                brF?.['website']?.value?.length &&
+                website &&
+                website?.title &&
+                !websiteError.length
+              " class="image-boxing px-2 py-2 fs-px-14 lh-4">
+              {{ website?.title }}
+            </div>
+            <div *ngIf="!brF && !brF?.['website']?.value?.length && !websiteError.length"
+              class="image-boxing px-2 py-2 fs-px-14 lh-4">
+              Title of website
+            </div>
+            <div *ngIf="websiteError.length" class="image-boxing px-2 py-2 fs-px-14 lh-4">
+              {{ websiteError }}
+            </div>
+          </div>
+        </div>
+        <ng-container *ngIf="editUser || addLocation">
+          <div class="row justify-content-end pt-10">
+            <div class="col-md-12 col-sm-12 text-end">
+              <button type="button" class="btn btn-outline-primary" [disabled]="brForm.pristine" (click)="updateBusinessTypesFA(); resetFormValue();">
+                Cancel
+              </button>
+
+              <button type="submit" class="btn btn-primary" [disabled]="formSaved || (brSubmitted && brForm.invalid) || !isZipAvailable">
+                {{ brF?.['btnName']?.value }}
+              </button>
+              <div *ngIf="brF?.['email_verify']?.value && brSubmitted && !brForm.valid"
+                class="fs-px-14 me-5 text-red mt-5">
+                If Save button is disabled, please check fields with red borders above
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="newUser">
+          <div class="row pt-10 d-flex justify-content-end">
+            <div class="col-md-12 col-sm-12 text-end">
+              <div>
+                <button type="button" class="btn btn-outline-primary"
+                [disabled]="!brF?.['email_verify']?.value || !bName?.get('name')?.value || !tempbCatName?.get('name')?.value"
+                (click)="brF?.['email_verify']?.value && saveEvent()"
+                  [ngClass]="{'status-faild':saveStatus === 'Save failed' , 'pointer-event': saveStatus === 'Saved'}">
+                  {{(isSaveClick ? saveStatus : 'Save')}}
+                </button>
+                <button type="button" class="btn btn-outline-primary"
+                  [disabled]="!brF?.['email_verify']?.value || !bName?.get('name')?.value || !tempbCatName?.get('name')?.value"
+                  (click)="brF?.['email_verify']?.value && pauseEvent()">
+                  Save & Exit
+                </button>
+                <button type="button"
+                  [disabled]="brSubmitted && (brForm.invalid || (!isZipAvailable || (brForm.value['types']?.[0] && selectedOfficeType == null ) || (!brForm.controls['category'].value['_id'] && !isNewCategory) ))"
+                  class="btn btn-primary" (click)="brF?.['email_verify']?.value && nextEvent()">
+                  Next
+                </button>
+              </div>
+              <div
+                *ngIf="(brF?.['email_verify']?.value && brSubmitted && (!brForm.valid || (brForm.value['types'][0] && selectedOfficeType == null ) || (!brForm.controls['category'].value['_id'] && !isNewCategory)))"
+                class="fs-px-14 me-5 text-red mt-5">
+                If {{lastSubmitBtnName}} button is disabled, please check fields with red borders above
+              </div>
+              <div class="justify-content-end text-999 fs-px-14 pt-4" style="margin-right: -13px">
+                Buttons will be enabled once email is authenticated.
+                <a [href]="WP_LINK + 'stories/article/trouble-with-receiving-emails/'" class="text-primary fw-bold">Click
+                  here</a>
+                if you don't receive an email after 3 tries.
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </form>
+    </div>
+  </div>
+</div>

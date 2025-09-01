@@ -1,0 +1,355 @@
+@-webkit-keyframes loader {
+  0% {
+    width: 0;
+  }
+  20% {
+    width: 10%;
+  }
+  25% {
+    width: 24%;
+  }
+  43% {
+    width: 41%;
+  }
+  56% {
+    width: 50%;
+  }
+  66% {
+    width: 52%;
+  }
+  71% {
+    width: 60%;
+  }
+  75% {
+    width: 76%;
+  }
+  94% {
+    width: 86%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes host-my-cmp_loader {
+  0% {
+    width: 0;
+  }
+  20% {
+    width: 10%;
+  }
+  25% {
+    width: 24%;
+  }
+  43% {
+    width: 41%;
+  }
+  56% {
+    width: 50%;
+  }
+  66% {
+    width: 52%;
+  }
+  71% {
+    width: 60%;
+  }
+  75% {
+    width: 76%;
+  }
+  94% {
+    width: 86%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+.progress-bar {
+  border-radius: 60px;
+  overflow: hidden;
+  width: 100%;
+}
+.progress-bar span {
+  display: block;
+}
+
+.bar {
+  background: rgba(0, 0, 0, 0.075);
+}
+.progress {
+  width: 100%;
+  height: 0.5rem !important;
+}
+.progress {
+  -webkit-animation: loader 8s ease infinite;
+  animation: loader 8s ease infinite;
+  background: #75b800;
+  color: #fff;
+  padding: 4px;
+  width: 0;
+}
+.row.opacity-progress {
+  background: #92929285;
+  border-radius: inherit;
+  height: 25%;
+  width: 100%;
+  margin-top: -3.2rem;
+  margin-left: 0rem;
+  display: block;
+}
+
+.progress-bar {
+  left: 50%;
+  max-width: 50%;
+  position: absolute;
+  top: 88%;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.user-photos {
+  position: relative;
+
+  .user-name {
+    color: #fff;
+    position: absolute;
+    bottom: 60px;
+    left: 300px;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 900;
+    font-size: 42px;
+  }
+
+  .cover {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+  }
+
+  button:hover {
+    opacity: 80%;
+  }
+  
+  // message btn enable by nishant on 21/09/2022.EWO-2017-NK
+  .user-follow-message{
+    height: 45px!important;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    width: 153px !important;
+    margin-top: -9%;
+    margin-right: 6%;
+  }
+  .btn {
+    padding: 10px;
+    min-width: 120px;
+    display: inline-block;
+    height: 34px;
+    text-align: center;
+    border-radius: 5px;
+    font-family: "Roboto", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    text-transform: capitalize;
+    color: #fff;
+    line-height: 12px;
+    &.btn-submit,
+    &.btn-cancel {
+      background: #3ba757;
+      border: 1px solid #3ba757;
+
+      &:hover {
+        background: #fff;
+        color: #3ba757;
+        border: 1px solid #3ba757;
+      }
+
+      &.outline {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 21px;
+        background: #fff;
+        color: #3ba757;
+        min-width: 120px;
+        border: 1px solid #3ba757;
+
+        &:hover {
+          color: #fff;
+          background: #3ba757;
+          border: 1px solid #3ba757;
+        }
+      }
+    }
+
+    &.btn-cancel {
+      margin-right: 10px;
+    }
+  }
+
+  .disabled{
+    background:#333333;
+    width: 153px !important;
+    height: 45px !important;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    margin-top: -9%;
+    margin-right: 6%;
+  }
+
+  .user-message{
+    width: 153px !important;
+    height: 45px !important;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    margin-top: -9%;
+    margin-right: 6%;
+  }
+
+  .btn-profile {
+    position: absolute;
+    top: 175px;
+    right: 10px;
+  }
+
+  .btn-cover-photo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    text-transform: none;
+    display: flex;
+    border: 0.5px solid #ffffff;
+    background: rgba(0, 0, 0, 0.4);
+    align-items: center;
+    padding: 0 10px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    img {
+      margin-right: 5px;
+    }
+  }
+  /* relevant styles */
+  .avatar-wrap {
+    border-radius: 99%;
+    position: absolute;
+    left: 3%;
+    border: 3px solid #fff;
+    top: 32%;
+    height: 200px;
+    width: 200px;
+    cursor: pointer;
+    overflow: hidden;
+
+    .avatar {
+      height: 200px;
+      width: 200px;
+      margin-top: -5px;
+    }
+
+    .avatar-img-description {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-flow: column;
+      position: absolute;
+      left: -2px;
+      top: -5px;
+      height: 200px;
+      width: 200px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.2s, visibility 0.2s;
+      cursor: pointer;
+
+      input {
+        display: none;
+      }
+    }
+    &:hover .avatar-img-description {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+.tabs-container {
+  border: 1px solid #eaedf4;
+  border-top: 0;
+  margin: -3px 0px;
+  border-radius: 0 0 5px 5px;
+  background-color: #fff;
+  .tabs {
+    position: relative;
+    display: inline-flex;
+    border-radius: 5px;
+    margin-bottom: 18px;
+    padding: 0;
+    font-size: 0;
+    margin-top: 18px;
+
+    li {
+      a {
+        font-family: Roboto, sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        color: #333333;
+        font-size: 16px;
+        line-height: 158.47%;
+        padding: 24px 21px 17px;
+        transition: none;
+        -webkit-transition: none;
+
+        &:hover {
+          color: #3aa757;
+          border-bottom: 5px solid transparent;
+          transition: none;
+          -webkit-transition: none;
+        }
+
+        &.active {
+          transition: none;
+          -webkit-transition: none;
+          border-bottom: 5px solid #3aa757;
+          color: #3aa757;
+        }
+      }
+    }
+  }
+  .tabs-nav {
+    overflow: hidden !important;
+    overflow-x: auto !important;
+  }
+}
+.cover-upload-wrapper{
+  min-height: 36px;
+}
+@media screen and (max-width: 600px) {
+  .tabs-container {
+    margin-left: -30px;
+    margin-top: 25px;
+  }
+  .user-name {
+    left: 215px;
+  }
+}
+@media screen and (max-width: 425px) {
+  .user-name {
+    left: 189px !important;
+  }
+  .avatar-wrap {
+    height: 140px!important;
+    width: 140px!important;
+    top: 48%;
+  }
+}
+.disable{
+  pointer-events: none !important;
+  color: #fff !important;
+  border-color: #b1b2b5 !important;
+  background-color: #b1b2b5 !important;
+  opacity: 1;
+}
+

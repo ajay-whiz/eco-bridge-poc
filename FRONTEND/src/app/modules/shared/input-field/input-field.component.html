@@ -1,0 +1,6 @@
+<div class="my-input" [ngClass]="{'state-my-input--active': isFocused || someValue}">
+  <div class="my-input__wrapper">
+    <label class="my-input__label">{{label}}</label>
+    <input type="text" class="my-input__input" (blur)="isFocused = false" (focus)="isFocused = true" [(ngModel)]="someValue">
+  </div>
+</div>

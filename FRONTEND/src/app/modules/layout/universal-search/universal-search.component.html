@@ -1,0 +1,545 @@
+<div class="search-backdrop"></div>
+<div class="searchSec" #hiddenLabel>
+  <div class="searchForm-main">
+    <div class="input" (clickOutside)="
+        showSearchList || showTrendingList ? onClickedOutside($event) : ''
+      ">
+      <!-- Universal search bar -->
+      <!-- <ng-container *ngIf="!isProvider"> -->
+      <ng-container>
+        <input type="text" [(ngModel)]="searchStr" placeholder="Search" class="search-field form-control"
+          id="searchResult" maxlength="55" autocomplete="off" (ngModelChange)="searchText.next($event)"
+          (click)="headercommonSearch($event)" style="position: absolute;" #universalSearch />
+        <input type="text" class="search_disabled" autocomplete="off" style="z-index: -1" />
+        <span class="searchicon"></span>
+        <span class="closeSearch"></span>
+        <!-- <button class="btn white btn--sm close-btn" (click)="showMenu = !showMenu; searchStr = ''">
+          <svg _ngcontent-c4="" fill="none" height="18" viewBox="0 0 8 18" width="8" xmlns="http://www.w3.org/2000/svg">
+            <path _ngcontent-c4=""
+              d="M5.49762 8.99952L0.209787 16.2635C0.0375192 16.5006 -0.0320058 16.7901 0.0136917 17.0787C0.0597867 17.3666 0.214864 17.6194 0.450012 17.7901C0.686337 17.9619 0.976572 18.0319 1.26367 17.9865C1.55195 17.9408 1.80546 17.7862 1.97772 17.5498L7.73313 9.64288C7.87024 9.4546 7.9429 9.23194 7.9429 8.99953C7.9429 8.76711 7.87025 8.54446 7.73313 8.35618L1.97774 0.449602C1.80547 0.213668 1.55196 0.0589875 1.26369 0.0132825C1.20626 0.0042975 1.14845 0 1.09142 0C0.861732 0 0.639079 0.0718725 0.450409 0.20976C0.214084 0.38124 0.0590067 0.634755 0.0136917 0.923032C-0.0320058 1.21132 0.0379167 1.50037 0.209787 1.73631L5.49762 8.99952Z"
+              fill="white"></path>
+          </svg>
+        </button> -->
+      </ng-container>
+      <!-- Find pros search bar -->
+      <ng-container *ngIf="false">
+        <div class="searchForm-main">
+          <form class="form-inline search-form-wrapper" [formGroup]="searchForm" autocomplete="off">
+            <div class="input-group" formGroupName="search">
+              <div class="input-group-append">
+                <div class="input-group-text bg-white border-right-0 rounded-left">
+                  <img src="assets/img/search-icon.svg" />
+                </div>
+              </div>
+              <ng-container formGroupName="name">
+                <input type="text" class="form-control widht-input" formControlName="name" [value]="searchStrFind"
+                  placeholder="{{
+                    isEmptyStr
+                      ? 'Please enter a search term.'
+                      : 'Search by Pro category, service or condition treated'
+                  }}" (keyup)="commonSearch($event)" (keypress)="charOnly($event)" (click)="commonSearch($event)"
+                  (keydown)="preventWhiteSpace($event)" />
+              </ng-container>
+              <div class="input-group-prepend rounded-right">
+                <input type="text" class="form-control zipcode-input" formControlName="zipcode" [value]="
+                    (currentUserLocation && currentUserLocation?.zip) ||
+                    (globalSearchParams && globalSearchParams.zip)
+                  " minlength="2" maxlength="5" required minlength="4" placeholder="Zipcode"
+                  (keypress)="numericOnly($event)" (keyup)="getCityName($event)" />
+                <button id="find-button" class="find-btn btn white btn--sm close-btn"
+                  (click)="showMenu = !showMenu; searchStr = ''">
+                  <svg _ngcontent-c4="" fill="none" height="18" viewBox="0 0 8 18" width="8"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path _ngcontent-c4=""
+                      d="M5.49762 8.99952L0.209787 16.2635C0.0375192 16.5006 -0.0320058 16.7901 0.0136917 17.0787C0.0597867 17.3666 0.214864 17.6194 0.450012 17.7901C0.686337 17.9619 0.976572 18.0319 1.26367 17.9865C1.55195 17.9408 1.80546 17.7862 1.97772 17.5498L7.73313 9.64288C7.87024 9.4546 7.9429 9.23194 7.9429 8.99953C7.9429 8.76711 7.87025 8.54446 7.73313 8.35618L1.97774 0.449602C1.80547 0.213668 1.55196 0.0589875 1.26369 0.0132825C1.20626 0.0042975 1.14845 0 1.09142 0C0.861732 0 0.639079 0.0718725 0.450409 0.20976C0.214084 0.38124 0.0590067 0.634755 0.0136917 0.923032C-0.0320058 1.21132 0.0379167 1.50037 0.209787 1.73631L5.49762 8.99952Z"
+                      fill="white"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+      <div class="searchForm-main" (clickOutside)="onClickedOutside($event)" *ngIf="(showSearchList || showTrendingList) && searchList.length > 0">
+        
+        <!-- Universal Search -->
+        <div class="search-results" [ngStyle]="{
+            display: showSearchList || showFindProsSearchList ? 'block' : 'none'
+          }" (clickOutside)="onClickedOutside($event)">
+          <div class="autosearch_2">
+            <div class="search_main_div_start">
+              <div class="trending_search flex_head d-flex justify-content-between">
+                <span *ngIf="
+                    !isSearchValueNull ||
+                    isSearchValueNull ||
+                    showFindProsSearchList
+                  " class="search-heading text-secondary ps-lg-10">Search results in 
+                  <label [ngClass]="{ routerActive: !isUniversal }" class="mb-0">Providers</label>
+                  <label [ngClass]="{ routerActive: isProvider }" class="mb-0">Content</label>
+                </span>
+                <div class="tb_head">
+                  <span class="btn viewBtn" [ngClass]="{ routerActive: !isUniversal, 'disabled-viewBtn' : searchTint?.results?.contentCount == 0 }"
+                    (click)="searchTint?.results?.contentCount == 0 ? '' : provider('content')">View Content</span>
+                  <span class="btn viewBtn view-pros-btn" [ngClass]="{ routerActive: isProvider, 'disabled-viewBtn' : searchTint?.results?.proCount == 0 }"
+                  (click)="!currentUser ? showRegisterNowModel : (searchTint?.results?.proCount == 0 ? '' : provider('provider'))">View
+                    Pros</span>
+                    <div class="results-count">
+                      <span [ngClass]="{ routerActive:  isProvider}" >Results: {{searchTint?.results?.proCount == 0 ? 'none' : searchTint?.results?.proCount <= 10 ? ' <10' : 'many' }}</span>
+                      <span [ngClass]="{ routerActive: !isUniversal }" >Results: {{searchTint?.results?.contentCount == 0 ? 'none' : searchTint?.results?.contentCount <= 10 ? '<10' : 'many'}}</span>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-list">
+            <!-- Universal preditive search -->
+            <ng-container *ngIf="
+                (!isSearchValueNull && !isFindProSearchList) || !isProvider
+              ">
+              <ng-container *ngFor="let item of searchList">
+                <div *ngIf="item.result && item.result.length > 0" class="result-data">
+                  <div class="d-flex align-items-center">
+                    <div class="category-title">
+                      <span class="icon me-3 {{ item.icon }}" aria-hidden="true"></span>
+                      <span class="keyword">{{ item.name }}</span>
+                    </div>
+                    <!-- view all enable by nishant on 3/10/2022.EWO-2774 -->
+                    <span class="see-more" *ngIf="
+                        item.name !== 'Local Providers' &&
+                        item.result?.length > 5
+                      " [ngClass]="item.result?.length > 5 ? 'see-more' : ''" (click)="
+                        searchData(
+                          searchStr,
+                          item.key,
+                          item.key == 'recent' ? 'Photos' : item.category,
+                          'search',
+                          item
+                        )
+                      ">
+                      <!-- viewall by nishant on 5/09/2022 -->
+                      View all
+                    </span>
+                  </div>
+                  <div class="listings ps-9">
+                    <ng-container *ngIf="item.result">
+                      <!-- title="{{
+                        rec?.search_key ||
+                          rec?.first_name ||
+                          rec?.pro_category ||
+                          rec?.name?.name +
+                            '(' +
+                            rec?.location?.city +
+                            ', ' +
+                            (rec?.location?.st || rec?.location?.state) +
+                            ')'
+                      }}" -->
+                      <a class="text-truncate content" [ngClass]="{'color-ligher':isTrendingSearch}"
+                        *ngFor="let rec of item.result | slice: 0:5" href="javascript:void(0);" (click)="
+                          openItemDetails(
+                            $event,
+                            rec.search_key ||
+                              rec?.first_name ||
+                              rec?.pro_category ||
+                              rec?.name?.name ||
+                              rec?.name,
+                            item.key,
+                            item.category,
+                            rec?.slug || rec?.user?.username,
+                            rec?.location?._id || rec?._id || rec?.slug,
+                            rec?.category || rec?.pro_category,
+                            rec
+                          )
+                        ">&nbsp;
+                        <span [innerHtml]="
+                            rec?.search_key ||
+                              rec?.first_name ||
+                              rec?.pro_category ||
+                              rec?.name ||
+                              rec?.name?.name +
+                                ' (' +
+                                rec?.location?.city +
+                                ', ' +
+                                (rec?.location?.st || rec?.location?.state) +
+                                ')' | boldText: searchStr
+                          "></span>&nbsp;
+                        <span *ngIf="
+                            (rec?.category || rec?.pro_category) &&
+                            (item.name === 'Provider categories' ||
+                              item.name === 'Local Providers')
+                          " class="text-9e9">
+                          in
+                          {{
+                          rec?.category ? rec?.category : rec?.pro_category
+                          }}
+                        </span>
+                      </a>
+                    </ng-container>
+                    <span *ngIf="!item.result?.length">No matches</span>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+            <!-- Find pros predictive search -->
+            <ng-container>
+              <div #popup *ngIf="showFindProsSearchList" [ngStyle]="{
+                  display: showFindProsSearchList ? 'block' : 'none'
+                }">
+                <div>
+                  <ng-container *ngIf="!isSearchValueNull || !isProvider">
+                    <ng-container *ngFor="let item of findProssearchList">
+                      <div *ngIf="item.result && item.result.length > 0" class="result-data">
+                        <div class="d-flex align-items-center">
+                          <div class="category-title">
+                            <span class="icon me-3 {{
+                                item.icon
+                              }}" aria-hidden="true"></span>
+                            <span class="keyword">{{ item.name }}</span>
+                          </div>
+                          <!-- <span
+                                  class="see-more"
+                                  *ngIf="
+                                    item.name !== 'Local Providers' &&
+                                    item.result?.length > 5
+                                  "
+                                  [ngClass]="item.result?.length > 5 ? 'see-more' : ''"
+                                  (click)="
+                                    searchData(
+                                      searchStr,
+                                      item.key,
+                                      item.key == 'recent' ? 'Photos' : item.category,
+                                      'search',
+                                      item
+                                    )
+                                  "
+                                  >See more</span
+                                > -->
+                                <!-- view all enable by nishant on 3/10/2022.EWO-2774 -->
+                          <span class="see-more" *ngIf="item.result?.length > 5" [ngClass]="
+                              item.result?.length > 5 ? 'see-more' : ''
+                            " (click)=" item.key == 'prosicon' ? 
+                            searchData(
+                              searchStr,
+                              item.key,
+                              $any(item)?.key == 'recent' ? 'recent' : item.category,
+                              'trending',
+                              item
+                            ) :
+                            goToFindProDetails($event, item.key)
+                          ">
+                            <!-- viewall by nishant on 5/09/2022 -->
+                            View all
+                          </span>
+                        </div>
+                        <div class="listings ps-9">
+                          <ng-container *ngIf="item.result">
+                            <!-- title="{{
+                              rec?.search_key ||
+                                rec?.first_name ||
+                                rec?.pro_category ||
+                                rec?.name?.name +
+                                  '(' +
+                                  rec?.location?.city +
+                                  ', ' +
+                                  (rec?.location?.st ||
+                                    rec?.location?.state) +
+                                  ')'
+                            }}" -->
+                            <a class="text-truncate content" [ngClass]="{'color-ligher':isTrendingSearch}"
+                              *ngFor="let rec of item.result | slice: 0:5" href="javascript:void(0);" (click)="
+                                openItemDetailsFindPros(
+                                  $event,
+                                  rec.search_key ||
+                                    rec?.first_name ||
+                                    rec?.pro_category ||
+                                    rec?.name?.name ||
+                                    rec?.name,
+                                  item.category,
+                                  rec?.slug || rec?.user?.username,
+                                  rec?.location?._id || rec?._id || rec?.slug,
+                                  rec
+                                )
+                              ">&nbsp;
+                              <span [innerHtml]="
+                                  rec?.search_key ||
+                                    rec?.first_name ||
+                                    rec?.pro_category ||
+                                    rec?.name ||
+                                    rec?.name?.name +
+                                      ' (' +
+                                      rec?.location?.city +
+                                      ', ' +
+                                      (rec?.location?.st ||
+                                        rec?.location?.state) +
+                                      ')' | boldText: searchStr || searchStrFind
+                                "></span>&nbsp;
+                              <span *ngIf="rec?.category || rec?.pro_category" class="text-9e9">
+                                in
+                                {{
+                                rec?.subcategory
+                                ? rec?.subcategory
+                                : (rec?.category || rec?.pro_category)
+                                }}
+                                <!-- {{
+                                  rec?.subcategory
+                                    ? rec?.subcategory
+                                    : (rec?.category || rec?.pro_category)
+                                }} -->
+                              </span>
+                            </a>
+                          </ng-container>
+                          <span *ngIf="!item.result?.length">No matches</span>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                  <!-- <ng-container *ngFor="let item of findProssearchList">
+                          <div
+                          *ngIf="item.result && item.result.length > 0"
+                            class="result-data ps-4"
+                          >
+                            <div class="d-flex align-items-center">
+                              <span class="icon me-6" aria-hidden="true">
+                                <i
+                                  class="fa text-666"
+                                  [ngClass]="searchListCodes[item.category].icon"
+                                  aria-hidden="true"
+                                ></i>
+                              </span>
+                              <div class="category-title">
+                                <span class="keyword">{{
+                                  searchListCodes[item.category].name
+                                }}</span>
+                              </div>
+                              <span
+                                *ngIf="item.result?.length > 2"
+                                class="see-more"
+                                (click)="goToFindProDetails($event)"
+                                >See more</span
+                              >
+                            </div>
+                            <div class="listings ps-10 pe-40 mt-3">
+                              <span
+                                title="{{ result.name }}"
+                                *ngFor="let result of item.result"
+                                class="text-truncate content"
+                                (click)="
+                                openItemDetailsFindPros(
+                                    $event,
+                                    result.name,
+                                    item.category,
+                                    result.slug,
+                                    result.param
+                                  )
+                                "
+                                >{{ result | json }}</span
+                              >
+                              <span *ngIf="!item.result.length">No Matches</span>
+                            </div>
+                          </div>
+                        </ng-container> -->
+                </div>
+              </div>
+            </ng-container>
+            <div *ngIf="(isNoResultContent && isSearchValueNull) || (isNoResultProvider && !isSearchValueNull)"
+              class="search-results-box px-4">
+              <div class="error-content">
+                <ng-container *ngIf="isNoResultContent && isSearchValueNull">
+                  <ul class="no-search">
+                    <li>
+                      <span>Nothing found. Try another search.</span>
+                    </li>
+
+                  </ul>
+                </ng-container>
+                <ng-container *ngIf="isNoResultProvider && !isSearchValueNull">
+                  <ul class="no-search">
+                    <li>
+                      <span>Nothing found. Try another search.</span>
+                    </li>
+                  </ul>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trending Search -->
+        <div class="search-results" *ngIf="trendingList.length > 0" [ngStyle]="{
+            display:
+              showTrendingList && (!showFindProsSearchList || isSearchValueNull)
+                ? 'block'
+                : 'none'
+          }" (clickOutside)="onClickedOutside($event)">
+          <div class="autosearch_2">
+            <div class="search_main_div_start" >
+              <div class="trending_search flex_head d-flex justify-content-between">
+                <span class="trending_heading">Trending searches
+                  <!--<label [ngClass]="{ routerActive: isProvider }">Content</label>
+                  <label [ngClass]="{ routerActive: !isUniversal }">Providers</label>-->
+                </span>
+                <div class="tb_head">
+                  <span class="btn viewBtn" [ngClass]="{ routerActive: !isUniversal }" 
+                  (click)="provider('content')">View Content</span>
+                  <span class="btn viewBtn view-pros-btn" [ngClass]="{ routerActive: isProvider }" 
+                  (click)="!currentUser ? showRegisterNowModel() : provider('provider')">View Pros</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-list">
+            <!-- Universal Trending -->
+            <ng-container *ngIf="
+                !isProvider && (!isFindProSearchList || isFindProSearchList)
+              ">
+              <ng-container *ngFor="let item of trendingList">
+                <div class="result-data view-pros-result-data" *ngIf="
+                    trendingSearchArr.includes(item.name) &&
+                    item.searches?.length
+                  ">
+                  <div class="d-flex align-items-center">
+                    <div class="category-title">
+                      <span class="icon me-3 {{ item.icon }}" aria-hidden="true"></span>
+                      <span class="keyword">{{ item.name }}</span>
+                    </div>
+                    <!-- view all enable by nishant on 3/10/2022.EWO-2774 -->
+                    <!-- view all hide EWO-4341 -->
+                    <!-- <span class="see-more" *ngIf="item.searches?.length > 5"
+                      [ngClass]="item.searches?.length > 5 ? 'see-more' : ''" (click)="
+                        searchData(
+                          searchStr,
+                          item.key,
+                          item.key == 'recent' ? 'recent' : item.category,
+                          'trending',
+                          item
+                        )
+                      ">
+                      View all
+                    </span> -->
+                  </div>
+                  <div class="listings ps-9">
+                    <!-- title="{{ search?.text }}" -->
+                    <a class="text-truncate content" [ngClass]="{'color-ligher':isTrendingSearch}"
+                      *ngFor="let search of item.searches | slice: 0:5" href="javascript:void(0);" (click)="
+                        openItemDetails(
+                          $event,
+                          $any(search)?.text,
+                          item.key,
+                          item.category,
+                          $any(search)?.slug,
+                          $any(search)?.param,
+                          $any(search)?.business_category,
+                          $any(search)
+                        )
+                      ">{{ $any(search)?.text }}&nbsp;
+                      <span *ngIf="$any(search)?.business && ($any(search)?.business?.subcategory || $any(search)?.business?.category)"
+                        class="text-9e9">
+                        in
+                        {{ $any(search)?.business?.subcategory ? $any(search)?.business?.subcategory?.name :
+                        $any(search)?.business?.category?.name }}
+                      </span></a>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+            <!-- Find pros Trending -->
+            <div #popup *ngIf="showFindProTrendingList && isProvider">
+              <div class="results-list">
+                <!-- <ng-container *ngFor="let item of findProtrendingList">
+                  <div
+                    *ngIf="item.category.length"
+                    class="result-data ps-4"
+                  >
+                    <div class="d-flex align-items-center">
+                      <span class="icon me-6" aria-hidden="true">
+                        <i
+                          class="fa text-666"
+                          [ngClass]="searchListCodes[item.category].icon"
+                          aria-hidden="true"
+                        ></i>
+                      </span>
+                      <div class="category-title">
+                        <span class="keyword">{{
+                          searchListCodes[item.category].name
+                        }}</span>
+                      </div>
+                    </div>
+                    <div class="listings ps-10 pe-40 mt-3">
+                      <span
+                        title="{{ search.text }}"
+                        *ngFor="let search of item.searches"
+                        class="text-truncate content"
+                        (click)="
+                        openItemDetailsFindPros(
+                            $event,
+                            search.text,
+                            item.category,
+                            search.slug,
+                            search.param
+                          )
+                        "
+                        >{{ search.text }}</span
+                      >
+                    </div>
+                  </div>
+                </ng-container> -->
+                <ng-container *ngFor="let item of findProtrendingList">
+                  <div class="result-data" *ngIf="!trendingSearchArr.includes(item.name) && item?.searches?.length > 0">
+                    <div class="d-flex align-items-center">
+                      <div class="category-title">
+                        <span class="icon me-3 {{ item.icon }}" aria-hidden="true"></span>
+                        <span class="keyword">{{ item.name }}</span>
+                      </div>
+                      <!-- <span
+                        class="see-more"
+                        *ngIf="item.searches?.length > 5"
+                        [ngClass]="item.searches?.length > 5 ? 'see-more' : ''"
+                        (click)="
+                          searchData(
+                            searchStr,
+                            item.key,
+                            item.key == 'recent' ? 'recent' : item.category,
+                            'trending',
+                            item
+                          )
+                        "
+                        >See more</span
+                      > -->
+                      <!-- view all enable by nishant on 3/10/2022.EWO-2774 -->
+                      <!-- View all remove on 26/07/2023 EWO-4341 -->
+                      <!-- <span class="see-more" *ngIf="item.searches?.length > 5"
+                        [ngClass]="item.searches?.length > 5 ? 'see-more' : ''" (click)="goToFindProDetails($event)">
+                        View all
+                      </span> -->
+                    </div>
+                    <div class="listings ps-9">
+                      <!-- title="{{ search?.text }}" -->
+                      <a class="text-truncate content" [ngClass]="{'color-ligher':isTrendingSearch}"
+                        *ngFor="let search of item.searches | slice: 0:5" href="javascript:void(0);" (click)="
+                          openItemDetailsFindPros(
+                            $event,
+                            $any(search)?.text,
+                            item.category,
+                            $any(search)?.slug,
+                            $any(search)?.param,
+                            $any(search)
+                          )
+                        ">{{ $any(search)?.text }}&nbsp;
+                        <span *ngIf="$any(search)?.business && ($any(search)?.business?.subcategory || $any(search)?.business?.category)"
+                          class="text-9e9">
+                          in
+                          {{ $any(search)?.business?.subcategory ? $any(search)?.business?.subcategory?.name :
+                          $any(search)?.business?.category?.name }}
+                        </span></a>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

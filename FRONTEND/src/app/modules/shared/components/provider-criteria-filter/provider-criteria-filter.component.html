@@ -1,0 +1,73 @@
+<div class="preference-bottom-wrapper">
+  <h6 class="search-text insurance-header-wrapper">Find Pros by language and gender</h6>
+  <div class="prefferd-language-content-wrapper row">
+    <div class="col-12">
+      <p class="language-area-text">Select your preferred language</p>
+      <div class="col6_sm-6_xs-6 text-start pb-0 language-textbox typehead-input">
+        <input type="text" [(ngModel)]="selectedLanguage" class="form-control preferred-language-input"
+          (keyup)="changeLanguage.emit($any($event).target.value)" placeholder="Enter language here"
+          [typeahead]="languagesList" typeaheadOptionField="name" [typeaheadScrollable]="true"
+          (typeaheadOnSelect)="onSelectLanguage($event)" />
+          <span class="location" *ngIf="!selectedLanguage">Default English</span>
+        </div>
+    </div>
+  </div>
+  <div class="provider-gender-wrapper">
+    <h6 class="search-area-text">What is your gender preference as regards the Pro?</h6>
+    <div class="preference-wrapper">
+      <label class="custom-checkbox" for="provider-male">
+        <input type="radio" class="check_active form-control"
+          (click)="emitGenderRadio('Male', 'provider')"
+          [ngClass]="{ active: providerGender === 'Male' }" id="provider-male" name="provider"
+          value="Male" />
+        <span class="custom-checkbox-label">
+          Male
+        </span>
+      </label>
+      <label class="custom-checkbox" for="provider-female">
+        <input type="radio" class="check_active form-control"
+          (click)="emitGenderRadio('Female', 'provider')"
+          [ngClass]="{ active: providerGender === 'Female' }" id="provider-female" name="provider"
+          value="Female" />
+        <span class="custom-checkbox-label">
+          Female
+        </span>
+      </label>
+      <label class="custom-checkbox" for="provider-other">
+        <input type="radio" class="check_active form-control"
+          (click)="emitGenderRadio('Other', 'provider')"
+          [ngClass]="{ active: providerGender === 'Other' }" id="provider-other" name="provider"
+          value="Other" />
+        <span class="custom-checkbox-label">
+          Other
+        </span>
+      </label>
+    </div>
+  </div>
+  <!-- <div class="provider-gender-wrapper">
+    <h6 class="search-area-text">Provider types </h6>
+    <div class="preference-wrapper">
+      <label class="custom-checkbox" for="provider-all">
+        <input type="radio" class="check_active form-control" id="provider-all" name="provider"
+          value="provider-all" />
+        <span class="custom-checkbox-label">
+          All Providers
+        </span>
+      </label>
+      <label class="custom-checkbox" for="provider-brick">
+        <input type="radio" class="check_active form-control" id="provider-brick" name="provider"
+          value="provider-brick" />
+        <span class="custom-checkbox-label">
+          Brick and Mortar Providers
+        </span>
+      </label>
+      <label class="custom-checkbox" for="provider-virtual">
+        <input type="radio" class="check_active form-control" id="provider-virtual"
+          value="provider-virtual" />
+        <span class="custom-checkbox-label">
+          Virtual Providers
+        </span>
+      </label>
+    </div>
+  </div> -->
+</div>

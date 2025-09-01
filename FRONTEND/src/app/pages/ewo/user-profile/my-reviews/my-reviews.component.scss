@@ -1,0 +1,144 @@
+.my-reviews {
+  .nav {
+    .nav-item {
+      display: block;
+      margin-bottom: 10px;
+      text-align: left;
+      a{
+        font-family: Roboto,sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 24px;
+        color: #333;
+        padding: 0;
+        &.active{
+          color: #3aa757;
+        }
+      }
+    }
+  }
+
+  .business-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 20%;
+
+    @media (max-width: 1023px) {
+      width: 100%;
+    }
+  }
+
+  .business-profile-link {
+    color: #333333;
+    font-size: 14px;
+  }
+
+  .business-profile-link:hover {
+    color: #3aa757;
+  }
+
+  .search-icon {
+    position: absolute;
+    top: 8px;
+    left: 7px;
+  }
+
+  .cursor-pointer {
+    cursor: pointer;
+  }
+}
+.d-flex.justify-content-center.py-10 {
+  color: #a9a9a9;
+  font-size: 24px;
+}
+.font-error {
+  font-family: Roboto, sans-serif;
+  font-size: 24px !important;
+  color: #999999 !important;
+  font-weight: 700 !important;
+
+  @media screen and (max-width: 767px) {
+    font-size: 16px !important;
+  }
+}
+select.form-control{
+  background: url(/assets/img/down-arrow.svg) right 8px center no-repeat;
+}
+.menu-notification {
+  background: #fff;
+  border-radius: 5px;
+  list-style: none;
+  padding: 20px;
+  margin: 10px 0 0;
+  li{
+    display: block;
+    padding: 0;
+    text-align: left;
+    &:first-child{
+      padding-top: 2px;
+    }
+    a{
+      font-family: Roboto,sans-serif;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 158%;
+      color: #333;
+      display: block;
+      &.active,&:hover{
+        font-weight: 500;
+        color: #3aa757;
+      }
+    }
+  }
+}
+
+::ng-deep .ng-select .ng-select-container,
+::ng-deep .ng-select.ng-select-single .ng-select-container {
+  height: 30px;
+  min-height: 30px;
+}
+
+::ng-deep .ng-dropdown-panel .ng-dropdown-panel-items .ng-option,
+::ng-deep .ng-select .ng-select-container .ng-value-container{
+  font-size: 14px;
+}
+
+::ng-deep .ng-select .ng-select-container .ng-arrow-wrapper .ng-arrow{
+  border-color: transparent!important;
+}
+
+::ng-deep .ng-select .ng-select-container .ng-arrow-wrapper {
+  background: url(/assets/img/down-arrow.svg) right no-repeat;
+  margin-right: 10px;
+}
+
+::ng-deep .ng-select.ng-select-single.ng-select-opened .ng-select-container{
+  border-color:#3AA757;
+}
+
+.wd-100{
+  width: 100px;
+}
+.w-200{
+  width: 200px;
+}
+.w-40{
+  width: 40%;
+}
+
+::ng-deep{
+  @media screen and (max-width: 767px) {
+    .w-200, .w-40{
+      width: 100% !important;
+      .input-search-container{
+        margin-top: 15px;
+      }
+    }
+    .fs-px-16 {
+      font-size: 14px !important;
+    }    
+  }
+}

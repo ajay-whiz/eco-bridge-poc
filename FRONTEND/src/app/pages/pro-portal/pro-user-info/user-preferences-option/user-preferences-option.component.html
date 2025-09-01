@@ -1,0 +1,396 @@
+<h1 class="pro-heading-title">Customer preferences</h1>
+
+<div class="user-preferrece-wrapper">
+  <div class="row preference-wrapper preference-bottom-border">
+    <div class="col-md-12">
+      <p class="customer-prefernce-tag-line">
+        Settings below allow customers to find you based on their requirements.
+      </p>
+    </div>
+    <div class="col-md-6">
+      <div class="customer-gender-wrapper pt-0">
+        <span class="customer-gender-header-wrapper"
+          >Customer’s gender
+          <span class="customer-gender-header-info--wrapper"
+            >(select all that apply)</span
+          ></span
+        >
+        <div class="">
+          <label class="custom-checkbox" for="customer-male">
+            <input
+              type="radio"
+              class="check_active form-control"
+              (click)="genderRadio('Male', 'customer')"
+              [ngClass]="{ active: getSelectedCustomerGender('Male') }"
+              id="customer-male"
+              name="customer"
+              value="customer-male"
+            />
+            <span class="custom-checkbox-label"> Male </span>
+          </label>
+          <label class="custom-checkbox" for="customer-female">
+            <input
+              type="radio"
+              class="check_active form-control"
+              (click)="genderRadio('Female', 'customer')"
+              [ngClass]="{ active: getSelectedCustomerGender('Female') }"
+              id="customer-female"
+              name="customer"
+              value="customer-female"
+            />
+            <span class="custom-checkbox-label"> Female </span>
+          </label>
+          <label class="custom-checkbox" for="customer-other">
+            <input
+              type="radio"
+              class="check_active form-control"
+              (click)="genderRadio('Other', 'customer')"
+              [ngClass]="{ active: getSelectedCustomerGender('Other') }"
+              id="customer-other"
+              name="customer"
+              value="customer-other"
+            />
+            <span class="custom-checkbox-label"> Other </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div>
+        <span class="provider-gender-header-wrapper"
+          >Options in your office<span
+            class="customer-gender-header-info--wrapper"
+          >
+            (select all that apply)</span
+          ></span
+        >
+        <div class="">
+          <div class="d-flex justify-content-between">
+            <label class="custom-checkbox" for="provider-male">
+              <input
+                type="radio"
+                class="check_active form-control"
+                (click)="genderRadio('Male', 'provider')"
+                [ngClass]="{ active: getSelectedProviderGender('Male') }"
+                id="provider-male"
+                name="provider"
+                value="provider-male"
+              />
+              <span class="custom-checkbox-label"> Male Provider </span>
+            </label>
+            <!-- <label class="custom-checkbox" for="provider-both">
+              <input
+                type="radio"
+                class="check_active form-control"
+                (click)="
+                  genderRadio('We serve male and female clients', 'provider')
+                "
+                [ngClass]="{
+                  active:
+                    selectedData.providerGender ==
+                    'We serve male and female clients'
+                }"
+                id="provider-both"
+                name="provider"
+                value="provider-both"
+              />
+              <span class="custom-checkbox-label">
+                We serve male and female clients
+              </span>
+            </label> -->
+          </div>
+
+          <label class="custom-checkbox" for="provider-female">
+            <input
+              type="radio"
+              class="check_active form-control"
+              (click)="genderRadio('Female', 'provider')"
+              [ngClass]="{ active: getSelectedProviderGender('Female') }"
+              id="provider-female"
+              name="provider"
+              value="provider-female"
+            />
+            <span class="custom-checkbox-label"> Female Provider </span>
+          </label>
+          <label class="custom-checkbox" for="provider-other">
+            <input
+              type="radio"
+              class="check_active form-control"
+              (click)="genderRadio('Other', 'provider')"
+              [ngClass]="{ active: getSelectedProviderGender('Other') }"
+              id="provider-other"
+              name="provider"
+              value="provider-other"
+            />
+            <span class="custom-checkbox-label"> Other </span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row preference-wrapper">
+    <div class="col-md-6">
+      <div class="customer-age-wrapper">
+        <span class="customer-age-header-wrapper"
+          >Age groups served
+          <span class="customer-gender-header-info--wrapper">
+            (select all that apply)</span
+          ></span
+        >
+        <div class="">
+          <label class="custom-checkbox" *ngFor="let type of ageTypes">
+            <input
+              type="radio"
+              class="check_active form-control"
+              (click)="ageRadio(type)"
+              [ngClass]="{ active: getAgeType(type) }"
+              id="type"
+              name="age"
+              value="type"
+            />
+            <span class="custom-checkbox-label">
+              {{ type.name }}
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="prefferd-language-content-wrapper row">
+        <div class="col-12">
+          <span class="preferred-language-header-wrapper mb-4 mt-4 mt-md-0"
+            >Languages<span class="customer-gender-header-info--wrapper">
+              (select upto 5 languages you support)</span
+            >
+          </span>
+          <form [formGroup]="languageSelectFrom" autocomplete="off">
+            <div class="add-language typehead-input" formGroupName="selectLang">
+              <input
+                type="text"
+                class="form-control preferred-language-input"
+                [attr.id]="'category'"
+                formControlName="languageName"
+                placeholder="Enter the desired language (default English)"
+                typeaheadOptionField="name"
+                [typeahead]="langList"
+                [typeaheadWaitMs]="100"
+                [typeaheadAsync]="true"
+                [typeaheadScrollable]="true"
+                (typeaheadOnSelect)="onLanguagesSelect($event)"
+                (keyup)="updateLanguagesName($any($event).target.value)"
+              />
+              <ng-template #categoryField>
+                <input
+                  type="text"
+                  class="form-control preferred-language-input"
+                  [attr.id]="'category'"
+                  formControlName="languageName"
+                  placeholder="Start typing the desired language"
+                  typeaheadOptionField="name"
+                  maxlength="50"
+                  [typeahead]="langList"
+                  [typeaheadWaitMs]="300"
+                  [typeaheadAsync]="true"
+                  [typeaheadScrollable]="true"
+                  (typeaheadOnSelect)="onLanguagesSelect($event)"
+                  (keyup)="updateLanguagesName($any($event).target.value)"
+                />
+              </ng-template>
+            </div>
+          </form>
+        </div>
+        <div class="col-md-12 preference-bottom-wrapper pb-0">
+          <div>
+            <p class="mb-4 mt-5">
+              Your current selections ( {{ selectedData.language?.length }} )
+            </p>
+            <ng-container *ngIf="selectedData.language?.length > 0">
+              <ul>
+                <li
+                  class="border-text"
+                  style="
+                    font-size: 14px;
+                    margin: 0 20px 20px 0;
+                    display: inline-block;
+                  "
+                  *ngFor="let language of selectedData.language"
+                >
+                  {{ language }}
+
+                  <span
+                    class="filter-remove-icon"
+                    *ngIf="selectedData.language?.length !== 1"
+                    (click)="removeSelectedLanguage(language)"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                        fill="#3AA757"
+                      />
+                    </svg>
+                  </span>
+                </li>
+              </ul>
+              <!-- <span
+                class="border-text"
+                *ngFor="let language of selectedData.language"
+              >
+                {{ language }}
+
+                <span
+                  class="filter-remove-icon"
+                  (click)="removeSelectedLanguage(language)"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                      fill="#3AA757"
+                    />
+                  </svg>
+                </span>
+              </span> -->
+            </ng-container>
+          </div>
+          <div class="language-label">
+            At least 1 language must be displayed above.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="preference-bottom-wrapper">
+    <div class="col-md-12">
+      <p class="bt mb-4">Your current selections</p>
+      <div class="filter d-flex"> -->
+  <!-- <span class="border-text">
+        <i class="fa fa-times-circle-o pe-1" aria-hidden="true"></i
+        >Chiropractos</span
+        > -->
+  <!-- <ng-container *ngIf="selectedData.customerGender?.length > 0">
+          <span
+            class="border-text"
+            *ngFor="let customerGender of selectedData.customerGender"
+          >
+            Customer gender: {{ customerGender }}
+            <span
+              class="filter-remove-icon"
+              (click)="removeGender('customer', customerGender)"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                  fill="#3AA757"
+                />
+              </svg>
+            </span>
+          </span>
+        </ng-container>
+        <span class="border-text" *ngIf="selectedData.providerGender">
+          Your gender: {{ selectedData.providerGender }}
+          <span class="filter-remove-icon" (click)="removeGender('provider')">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                fill="#3AA757"
+              />
+            </svg>
+          </span>
+        </span>
+
+        <ng-container *ngIf="selectedData.language?.length > 0">
+          <span
+            class="border-text"
+            *ngFor="let language of selectedData.language"
+          >
+            {{ language }}
+
+            <span
+              class="filter-remove-icon"
+              (click)="removeSelectedLanguage(language)"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                  fill="#3AA757"
+                />
+              </svg>
+            </span>
+          </span>
+        </ng-container>
+
+        <ng-container *ngIf="selectedData.ageType?.length > 0">
+          Age group served:&nbsp;
+          <span
+            class="border-text"
+            *ngFor="let type of selectedData.ageType; let i = index"
+          >
+            {{ type }}
+
+            <span class="filter-remove-icon" (click)="removeAgeType(type)">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 20C4.477 20 0 15.523 0 10C0 4.477 4.477 0 10 0C15.523 0 20 4.477 20 10C20 15.523 15.523 20 10 20ZM10 18C12.1217 18 14.1566 17.1571 15.6569 15.6569C17.1571 14.1566 18 12.1217 18 10C18 7.87827 17.1571 5.84344 15.6569 4.34315C14.1566 2.84285 12.1217 2 10 2C7.87827 2 5.84344 2.84285 4.34315 4.34315C2.84285 5.84344 2 7.87827 2 10C2 12.1217 2.84285 14.1566 4.34315 15.6569C5.84344 17.1571 7.87827 18 10 18ZM10 8.586L12.828 5.757L14.243 7.172L11.414 10L14.243 12.828L12.828 14.243L10 11.414L7.172 14.243L5.757 12.828L8.586 10L5.757 7.172L7.172 5.757L10 8.586Z"
+                  fill="#3AA757"
+                />
+              </svg>
+              {{ selectedData.ageType.length > i + 1 ? ", " : "" }}
+            </span>
+          </span>
+        </ng-container>
+      </div>
+      <p class="filter-length-label" *ngIf="isShowFilterAlertMessage">
+        Too many filters can result in very few choices. Select only the
+        necessary filters.
+      </p>
+    </div>
+  </div> -->
+  <!-- </div> -->
+
+
+  <div class="text-end">
+    <button type="submit" class="btn btn-outline-primary"
+      [disabled]="!isCancel || formSaved" (click)="cancel()">
+      Cancel
+    </button>
+    <button class="btn btn-primary" 
+      (click)="submit()" [disabled]="btnName != 'Save' || formSaved" type="submit">
+      {{ btnName }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,170 @@
+<% layout('layouts/admin1') %>
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">Edit Sub category</h4>
+            <ol class="breadcrumb">
+                <li><a href="/">ePam Home</a></li>
+                <li><a href="/category/dimension">Dimension</a></li>
+                <li class="active">Edit Sub category</li>
+            </ol>
+        </div>
+    </div>
+    <div class="row card-box">
+        <div class="col-sm-6">
+            <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+                <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+                <span id="errorMsg"></span>
+            </div>
+            <form method="put" role="form" enctype="multipart/form-data" id="addFeedbackForm" autocomplete="off">
+                    <div class="row form-group add_user_form">
+                        <div class="col-md-6 mb-2">
+                            <label for="business" class="text-333 fz-16 mb-1">Industry</label>
+                            <div class="text-333 fz-14"><%= data.category.industry.name %></div>
+                        </div> 
+                        <div class="col-md-6 mb-2">
+                            <label for="business" class="text-333 fz-16 mb-1">Category</label>
+                            <div class="text-333 fz-14"><%= data.category.name %>                </div>
+                        </div>                   
+                    </div>                                
+                    <div class="row form-group add_user_form">
+                        <div class="col-md-12 mb-2">
+                            <label for="business" class="text-333 fz-16 mb-1">Subcategory Name</label>
+                            <input type="text" id="name" class="form-control" value="<%= data.name %>">                       
+                        </div>                
+                    </div>
+                    <div class="row form-group add_user_form">
+                        <div class="col-md-12">
+                            <label for="business" class="text-333 fz-16 mb-1">Description</label>
+                            <textarea id="description" class="form-control"><%= data.description %></textarea>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-md-12 text-end">
+                            <button type="button" id="cancelBtn" class="btn btn-secondary me-3">Cancel</button>           
+                            <button type="button" onclick="submitForm()" class="btn btn-primary">Submit</button>  
+                        </div>
+                    </div>                    
+            </form>
+        </div>
+    </div>
+    </div>
+    <!-- /.delete-modal -->
+    <div id="cancelModalBox" class="modal fade notesModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i
+                                class="md md-close"></i></button>
+                        <h4 class="modal-title" id="myModalLabel">Alert </h4>
+                    </div>
+                    <div class="modal-body alert-text">
+                        Are you sure, you want to discard changes?
+                    </div>
+                    <div class="modal-footer">
+                        <div class="text-end">
+                            <button type="button" data-bs-dismiss="modal" class="btn btn-secondary modalBtns me-3">Cancel</button>
+                            <button type="button" data-bs-dismiss="modal" onclick="cancelChanges()" class="btn btn-primary modalBtns" id="cancel">Discard</button>
+                        </div>
+                    </div>
+                </div><!-- /.modal-content -->
+            </div>
+        </div>
+        <!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+    <script>
+        // Function to preview the selected image
+        function previewImage() {
+
+            var preview = document.getElementById('img-preview');
+            var fileInput = document.getElementById('image');
+            var file = fileInput.files[0];
+            var reader = new FileReader();
+
+            reader.onload = function () {
+                preview.src = reader.result;
+                preview.style.display = 'block';
+            }
+
+            if (file) {
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        }
+
+        // Function to submit the form
+        function submitForm() {
+            event.preventDefault();
+            var error_status = false;
+            $(".error-class").remove();
+            $("form :input").each(function (index, elm) {
+                // Add validation error message for mandatory fields
+                console.log('elm.name: ', elm.name);
+                console.log('elm.value: ', elm.value);
+                if (elm.value == '' && elm.name != '' && elm.name != 'description' && elm.name != 'tags' && elm.name != "seq_no") {
+                    $('input[name="' + elm.name + '"],select[name="' + elm.name + '"]').after("<span class='error-class'>This field is required</span>");
+                    error_status = true;
+                }
+            });
+            if (error_status === false) {
+                event.preventDefault();
+                $("#loaderImg").show();
+                 var name = document.getElementById('name').value;
+                var description = document.getElementById('description').value;
+                 // var status = document.getElementById('status').value;
+                // var search_status = document.getElementById('search_status').value;
+ 
+                var formData = new FormData();
+                formData.append('name', name);
+                 formData.append('description', description);
+                 // formData.append('status', status);
+                // formData.append('search_status', search_status);
+ 
+                var submitUrl = '/category/dimension/editsubcat/<%= data._id %>';
+
+                fetch(submitUrl, {
+                    method: 'PUT',
+                    body: formData
+                })
+                .then(response => {
+                        return response.json().then(data => ({
+                            status: response.status,
+                            ok: response.ok,
+                            body: data
+                        }));
+                    })
+                    .then(result => {
+                        if (result.ok) {
+
+                          
+
+                            window.location.href = `/category/dimension/`
+                        } else {
+                             $("#errorMsg").text(result.body.message || "An error occurred");
+                           
+                            $(".errorMessage").show();
+                             window.scroll(0, 0);
+                        }
+                        $("#loaderImg").hide();
+                    })
+                    .catch(error => {
+                        console.error('Request failed:', error);
+                        $("#loaderImg").hide();
+                    });
+            }
+        }
+
+        //cancel Btn 
+        $('#cancelBtn').on('click', function() {
+            console.log('Cancel button clicked');
+            $('#cancelModalBox').modal('show');
+        });
+        function cancelChanges() {
+           
+
+            window.location.href = `/category/dimension/`
+        }
+    </script>

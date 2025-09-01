@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0;" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">	
+<style>
+body,
+table,
+td,
+a {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+    background-color: #B1E6B3;
+}
+img {
+    max-width: 600px;
+    width: 100%;
+    display: block;
+}
+table {
+    border-spacing: 0;
+    border-collapse: collapse;
+}
+table td {
+    padding: 0;
+}
+@media only screen and (max-width: 600px) {
+    .container {
+        width: 100% !important;
+        margin: 0 auto !important;
+        max-width: 600px !important;
+    }
+    .content {
+        width: 100% !important;			
+        display: block !important;
+    }
+}
+</style>
+<title>EWO: Reset password</title>
+</head>
+<body width="100%" style="background-color: #B1E6B3; margin: 0;">
+  <table cellspacing="0" cellpadding="0" width="100%" style="width: 100%; background-color: #B1E6B3; margin:0 auto; border-collapse:collapse; border:0; font-family: Roboto, sans-serif;">
+    <tr>
+      <td style="padding: 15px; text-align: center;"> 
+        <center>
+          <!--[if mso]>
+            <table role="presentation" align="center" width="600" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;background-color: #fff;">							
+          <![endif]-->     
+          <table cellpadding="0" cellspacing="0" style="margin:0 auto; background-color: #ffffff;
+            max-width: 800px !important; width: 100% !important; border: 0px;">
+          <tbody>
+          <!-- Header -->
+          <tr>
+            <td style="padding:0px;">
+              <table style="width: 100%;">
+                <tbody>
+                  <tr>
+                    <td style="width: 100%; text-align: center; background-color: #fff;height: 75px; border-bottom: 1px solid #3aa757;">
+                      <p style="font-family: 'Roboto', sans-serif;font-style:normal;font-weight: 500 !important;font-size:22px;line-height:28px;color:#000;padding: 0px; margin:0px;">
+                        Reset password
+                      </p>	
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <!-- End Header -->
+          <!-- Middle Content-->
+          <tr>
+            <td style="font-family: Roboto, sans-serif; border-bottom: 1px solid #ccc;">
+              <table style="width: 100%; border: 0;">
+                <tr>
+                  <td colspan="3" style="height: 40px;"></td>
+                </tr>
+                <tr>
+                    <td style="width: 80px;"></td>
+                    <td>
+                      <table style="width: 100%;">
+                        <tr>
+                          <td style="padding: 0; text-align: left;">
+                            <p style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 19px; font-weight: 500; margin: 0 0 2px;color: #333333;">
+                                Hello <%= custom.name %>,
+                              </p>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="height: 10px;"></td>
+                        </tr>
+                        <tr>
+                          <td style="padding: 0; text-align: left;">
+                              <p style="font-family: Roboto, sans-serif;font-size: 14px; line-height: 21px; font-weight: 400; margin: 0 0 0px;color: #666666;">
+                                We received a request to reset the password for your EWO account. Select the button below to reset.
+                              </p>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="height: 10px;"></td>
+                        </tr>
+                        <tr>
+                          <td style="padding: 0; text-align: left;">
+                              <p style="font-family: Roboto, sans-serif;;font-size: 14px; line-height: 21px; font-weight: 400; margin: 0 0 0px;color: #666666;">
+                                If you didn't request a password reset, please ignore this email or contact us at <a href="mailto:support@ewo.com" style="color: #2179AA;text-decoration: underline;text-decoration-color: #2179AA;">support@ewo.com</a>
+                              </p>
+                          </td>
+                        </tr> 
+                        <tr>
+                          <td style="height: 40px;"></td>
+                        </tr>
+                        <tr>
+                          <td style="padding: 0;text-align: center;"> 
+                            <!--[if mso]>
+                              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="<%= custom.reset_link %>" style="height:40px;v-text-anchor:middle;width:198px;" arcsize="10%" stroke="#3AA757" fillcolor="#3AA757">
+                              <w:anchorlock/>
+                              <center>
+                            <![endif]-->
+                            <a href="<%= custom.reset_link %>"
+                              style="font-size: 14px; color: #fff;text-decoration: none; background-color: #3AA757; border-radius: 5px; padding: 10px 20px; margin-top: 10px; font-weight: 500;height: 40px; text-align: center;">
+                              Reset my password
+                            </a>
+                            <!--[if mso]>
+                              </center>
+                              </v:roundrect>
+                            <![endif]-->				                     
+                          </td>
+                        </tr>                                                                     
+                      </table>
+                    </td>
+                    <td style="width: 80px;"></td>
+                </tr>
+                <tr>
+                  <td colspan="3" style="height: 40px;"></td>
+                </tr>
+              </table> 
+            </td>
+          </tr>
+          <!-- End Middle Content-->
+        <!-- Footer -->                                                          
+          <tr>
+            <td>
+              <table style="width: 100%;">
+                <tbody>
+                    <tr>
+                      <td style="width: 25%; text-align: right; padding: 20px; text-align: right;">
+                        <a href="<%= angular_url %>" style="display:inline-block;">
+                            <img width="60" src="<%= email_logo %>" alt="<%= site_title %>" style="width:60px;" />
+                        </a>
+                      </td>
+                        <td style="width:50%; color: #999999; font-size: 12px; font-family: Roboto, sans-serif; line-height: 19px; padding: 10px 0; text-align: center;">
+                        <span style="color: #666666;">© <%= cYear %> EWO. All rights reserved.</span><br>
+                        <span class="center">
+                            <a href="<%= process.env.WP_API_URL + '/contact-us' %>"
+                            style="font-size: 12px; font-family: Roboto, sans-serif; line-height: 19px; color: #666666; text-decoration: none;">Contact
+                            us</a>
+                            | <a href="<%= process.env.WP_API_URL + '/privacy-policy' %>"
+                            style="font-size: 12px; font-family: Roboto, sans-serif; line-height: 19px; color: #666666; text-decoration: none;">Terms
+                            of use</a>
+                            | <a href="<%= process.env.WP_API_URL + '/privacy-policy' %>"
+                            style="font-size: 12px; font-family: Roboto, sans-serif; line-height: 19px; color: #666666; text-decoration: none;">Privacy
+                            policy</a>
+                        </span>
+                        </td>
+                        <td style="width: 25%;">&nbsp;</td>
+                    </tr>
+                  </tbody>
+              </table>
+            </td>                        
+          </tr> 
+        <!-- End Footer -->                  
+          </tbody>
+        </table>
+        <!--[if mso]>
+          </table>
+        <![endif]-->
+        </center>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

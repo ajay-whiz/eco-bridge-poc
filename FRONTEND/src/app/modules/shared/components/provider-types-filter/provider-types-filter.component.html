@@ -1,0 +1,30 @@
+<div class="provider-gender-wrapper">
+  <h6 class="search-area-text">Provider types </h6>
+  <div class="preference-wrapper">
+
+
+    <label *ngFor="let item of providerTypes" class="custom-checkbox" [for]="item.id" (click)="onChange(item)">
+      <input type="radio" class="check_active form-control" [id]="item.id" name="provider"
+      [ngClass]="{'active': selectedProviderType === item.value}"
+        [value]="item.value" />
+      <span class="custom-checkbox-label">
+       {{ item.placeholder }}
+      </span>
+    </label>
+
+    <!-- <label class="custom-checkbox" for="provider-brick">
+      <input type="radio" class="check_active form-control active" id="providerBrick" name="provider"
+        value="brick" />
+      <span class="custom-checkbox-label">
+        Brick and Mortar Providers
+      </span>
+    </label>
+    <label class="custom-checkbox" for="provider-virtual">
+      <input type="radio" class="check_active form-control active" id="providerVirtual"
+        value="virtual" />
+      <span class="custom-checkbox-label">
+        Virtual Providers
+      </span>
+    </label> -->
+  </div>
+</div>

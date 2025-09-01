@@ -1,0 +1,28 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">
+      <!-- {{data.data.role === 'pro-basic' ? 'Duplicate email address' : 'Email address in use'}} -->
+      Duplicate email address
+    </h4>
+  </div>
+  <div class="popup-body text-start">
+    <ng-container *ngIf="data.data.role === 'pro-basic'">
+      <p>The email address you entered cannot be used for a new account.</p>
+      <p>If you know the password, please login. If you have forgotten it, you can reset it. Click below to go to the Pro Login page for both options.</p>
+    </ng-container>
+    <!-- <p *ngIf="data.data.role !== 'pro-basic'">
+      Please login or reset your  password by clicking on Log in below.  
+    </p> -->
+  </div>
+  <div class="popup-footer text-end">
+    <ng-container *ngIf="data.data.role === 'pro-basic'">
+      <!-- <button type="button" class="btn btn-outline-primary" (click)="closeModal()">Cancel</button> -->
+      <button type="button" class="btn btn-primary" (click)="closeModal()" [routerLink]="data.data.role === 'pro-basic' ? '/signin/pro' : '/signin'">
+        Go to Pro login
+      </button>
+    </ng-container>
+    <!-- <ng-container *ngIf="data.data.role !== 'pro-basic'">
+      <button type="button" class="btn btn-primary" (click)="closeModal()">Close</button>
+    </ng-container> -->
+  </div>
+</div>

@@ -1,0 +1,169 @@
+<div class="pro-user-review-add-edit bg--white text-666">
+  <h5 class="text-center text-primary border-bottom border-primary py-5 mb-0 fs-px-16">Reviewing: {{business?.name?.name}}</h5>
+  <div class="row m-0">
+    <div class="col py-md-10 px-md-18 px-4 mt-3">
+      <form [formGroup]="writeAReviewForm" (ngSubmit)="writeAReviewSubmit()">
+        <!-- <div class="row mb-3">
+          <div class="col-12">
+                <div class="d-flex align-items-center">
+                  <div class="pe-5">Rank your experiences</div>
+                  <rating
+                    formControlName="rate"
+                    [max]="max"
+                    [customTemplate]="t"
+                    style="font-size: 30px; color: #ffc200"
+                    [readonly]="false"
+                  ></rating>
+                  <ng-template #t let-index="index" let-value="value">{{
+                    index < value ? "&#9733;" : "&#9734;"
+                  }}</ng-template>
+                  <div class="pe-5">Clear rankings</div>
+                </div>
+          </div>
+        </div>
+        <hr class="my-5" /> -->
+        <!-- <div class="instruction-wrapper">
+          <p class="fs-px-14 text-666 mb-0 d-inline" style="line-height: 21px;">Customer reviews are important feedback to Pros and the community. Thank you in advance for taking the time to contribute a thoughtful review.....</p>
+          <p class="text-end text-666 mb-0 fs-px-14 d-inline">(EWO Team)</p>
+        </div> -->
+        <div class="row">
+          <div class="col-md-12 col-sm-12">
+            <div class="rank-section w-75 mb-7">
+              <div class="d-flex align-items-center w-100">
+                <div class="rank-head fs-px-16 mb-2 w-75 text-666">Please rate your personal experiences<span
+                    class="text-999 fw-normal fs-px-14">&nbsp;(required)</span>
+                  <span class="text-danger fw-normal" *ngIf="wrSubmitted && !(ratings.RKEY0.value || ratings.RKEY1.value || ratings.RKEY2.value || ratings.RKEY3.value || ratings.RKEY4.value || ratings.RKEY5.value || ratings.RKEY6.value || ratings.RKEY7.value || ratings.RKEY8.value || ratings.RKEY9.value)">
+                    &nbsp;&nbsp;&nbsp; Please select ratings
+                  </span>
+                </div>
+                <div class="clear-ranks mb-4 mb-md-0 text-primary fs-px-14 w-25" (click)="clearRatings()">Clear ratings</div>
+              </div>
+              <div class="keyword-rank-main-wrappper">
+                <ng-container formGroupName="keywords">
+                  <ng-container *ngFor="let keyword of keywords; let i = index">
+                    <div class="keyword-rank fs-px-14">
+                      <span class="keyword-rank-text-wrapper">{{ keywords[i].text }}</span>
+                      <!-- <rating [formControlName]="keyword.key" [max]="max" [customTemplate]="t"
+                        style="font-size: 14px; color: #d3d3d3;" [readonly]="false"></rating>
+                      <ng-template #t let-index="index" let-value="value">{{
+                        index < value ? "&#9733;" : "&#9734;" }}</ng-template> -->
+                        <div class="review-rating">
+                          <ng-template #t let-fill="fill">
+                            <span class="star fs-px-12" [ngClass]="'me-'+ratingConfig.spacing" [class.full]="fill === 100" [style.font-size]="ratingConfig.fontSize">
+                              <span class="half" [style.width.%]="fill"><i class="fas fa-star"></i></span>
+                              <i class="fa-regular fa-star" [ngStyle]="starStyle"></i>
+                            </span>
+                          </ng-template>
+                          <ngb-rating [(rate)]="ratings[keyword.key].value" [starTemplate]="t" [readonly]="false" [max]="max"></ngb-rating>
+                        </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 col-sm-12">
+            <div class="return-section">
+              <span class="fs-px-14 fw-semi-bold text-666">I plan to return for future services</span>
+              <div class="row mt-1">
+                <div class="col-lg-8 col-md-12 col-sm-12">
+                  <div class="form-radio pt-1 pe-4">
+                    <label class="fs-px-14 mb-0">
+                      Yes
+                      <input type="radio" formControlName="commit" value="1" class="ms-1" />
+                    </label>
+                  </div>
+                  <div class="form-radio pt-1 pe-4">
+                    <label class="fs-px-14 mb-0">
+                      No
+                      <input type="radio" formControlName="commit" value="2" class="ms-1" />
+                    </label>
+                  </div>
+                  <div class="form-radio pt-1 pe-4">
+                    <label class="fs-px-14 mb-0">
+                      Maybe
+                      <input type="radio" formControlName="commit" value="3" class="ms-1" />
+                    </label>
+                  </div>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-12">
+            <div class="row mb-3">
+              <div class="col-md-8 col-sm-12">
+                <div class="form-group">
+                  <label class="text-666 d-flex justify-content-between" for="detailedReview">
+                    <span class="fs-px-16 fw-semi-bold text-666">Write a review
+                      <span class="text-999 fw-normal fs-px-14">(required)</span>
+                    </span>
+                    <span class="text-danger"
+                      *ngIf="wrSubmitted && f['details'].errors && [f['details'].errors['required'] || f['details'].errors['cannotContainSpace']]">
+                      Please enter detailed review.
+                    </span>
+                  </label>
+                  <textarea maxlength="1000" formControlName="details" class="form-control fs-px-14 resize-none review-textbox" placeholder="Enter review here" id="detailedReview"
+                    rows="5"
+                    [ngClass]="{'is-invalid': wrSubmitted && f['details'].errors && [f['details'].errors['required'] || f['details'].errors['cannotContainSpace']]}"></textarea>
+                    <p class="mb-0 fs-px-12 mt-2 text-end pe-3">Remaining chars: <span>{{1000 - f['details'].value.length}}</span></p>
+                </div>
+              </div>
+              <div class="col-sm-12 col-md-4 mt-6">
+                <div class="d-flex pt-1 text-666 fs-px-12 lh-5 mb-2">
+                  Describe your experience to the community (users and Pros). Pros can view and respond publicly to reviews.
+                </div>
+              </div>
+            </div>
+            <div class="row mb-10">
+              <div class="col-md-8 col-sm-12">
+                <div class="form-group pt-1">
+                  <label class="text-666 d-flex justify-content-between mt-2 mb-3" for="stateLicense">
+                    <span class="fs-px-16 fw-semi-bold">Add a title 
+                      <span class="text-999 fw-normal fs-px-14">(required)</span>
+                    </span>
+                    <span class="text-danger"
+                      *ngIf="wrSubmitted && f['title'].errors && [f['title'].errors['required'] || f['title'].errors['cannotContainSpace']]">
+                      Please enter title for your review.
+                    </span>
+                  </label>
+                  <input formControlName="title" type="text" class="form-control fs-px-14 review-textbox" id="stateLicense"
+                    [ngClass]="{'is-invalid': wrSubmitted && f['title'].errors && [f['title'].errors['required'] || f['title'].errors['cannotContainSpace']]}"
+                    placeholder="Summarize your review with a short title" />
+                </div>
+              </div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-md-12 col-sm-12">
+                <div class="form-group terms-section mb-0">
+                  <label class="terms-checkbox text-666 d-flex fs-px-12" for="terms">
+                    <input type="checkbox" formControlName="consent" name="terms" class="form-check me-2" />
+                    <span class="lh-5" style="max-width: 470px;">I attest I am a customer and have received services at this business within the last month. I have not received any compensation in cash or kind in exchange for this review.   </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="checkbox-waring-wrapper">
+          <div class="submit-review-warning-wrapper text-danger" *ngIf="wrSubmitted && f['consent'].errors && f['consent'].errors['required']">
+            Please check the checkbox first.</div>
+        </div>
+        <div class="row">
+          <div class="col-md-9 col-lg-8 text-end btn-row">
+            <button type="button" class="btn btn-outline-primary me-2" [ngClass]=""
+              [routerLink]="['/pro/user/' + username]" [queryParams]="{ locId: locationId }">Cancel</button>
+            <button type="submit" class="btn btn-primary"
+            [disabled]="writeAReviewForm.invalid">Submit</button>
+            <!-- wrSubmitted && -->
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,169 @@
+<% layout('layouts/list') %>
+<div class="row">
+    <div class="col-sm-6"> 
+        <h4 class="page-title">Image Gallery Listing</h4>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/">Dashboard</a>
+                <li><a href="/image">Image</a></li>
+            </li>
+            <li class="active">Image Gallery List</li>
+        </ol>
+    </div>
+    <div class="col-sm-6">  
+        <!-- <div class="btn-group pull-right m-t-15 form-group"> 
+            <a href="/gallery/add/<%= image_id %>" class="btn btn-primary dropdown-toggle waves-effect waves-light">Add Gallery Image <span class="m-l-5"><i class="fa fa-plus"></i></span></a>
+        </div> -->
+        <div class="btn-group pull-right m-t-15"  style="margin-right: 10px;">
+            <form method="post" id="bulk_img_form" role="form" enctype="multipart/form-data">
+                <input type="hidden" name="image_id" value="<%= image_id %>">
+                <input style="display:none" tabindex="13" type="file" id="picture" name="picture" multiple="multiple"/>
+            </form>
+            <a href="javascript:;" id="add_bulk_img"  class="btn btn-default dropdown-toggle waves-effect waves-light">Add Image(s) <span class="m-l-5"><i class="fa fa-plus"></i></span></a>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="card-box table-responsive1">
+        <h4 class="m-t-0 header-title m-b-30"><b>Image Gallery Listing</b></h4>
+        <table id="datatable-gallery-list" class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th width="20%">Order No.</th>
+                    <th>Title</th>
+                    <th>Tags</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <% data.forEach(function(value,key) {  %>
+                <tr>
+                    <td width="20%">
+                        <a href="javascript:;" data-id='<%= value._id %>' data-order='<%= value.order_no %>' class="change_order btn btn-link"><%= value.order_no %></a>
+                    </td>
+                    <td>
+                        <%= value.title %>
+                    </td>
+                    <td>
+                        <%= value.tags %>
+                    </td>
+                    <td>
+                        <a href="<%=process.env.IMAGE_URL+value.picture %>" title="Image" class="image-popup">  
+                            <img src="<%=process.env.IMAGE_URL+value.picture %>" style="width:60px;height:60px;" > 
+                        </a>
+                    </td>
+                    <td>
+                        <div class="button-list">
+                            <a href="/gallery/edit/<%=value._id %>" data-toggle="tooltip" title="Edit" class="btn btn-icon waves-effect btn-primary waves-light" data-id="<%=value._id %>"  ><i class="glyphicon glyphicon-edit"></i></a>
+
+                            <a href="/gallery/delete/<%=value._id %>" data-toggle="tooltip" title="Delete" class="btn btn-icon waves-effect btn-danger waves-light delete_button" data-id="<%=value._id %>"  ><i class="glyphicon glyphicon-trash"></i></a> 
+                        </div>
+                        
+                    </td>
+                    
+                </tr>
+                <% }
+				) %>
+                
+                
+            </tbody>
+
+        </table>       
+    </div>
+</div>
+<script> 
+    $(".change_order").click(function(){
+        $(".order_div").remove();
+        $(".change_order").show(); 
+        $(".change_order").removeClass('current_order'); 
+        var order = $(this).attr('data-order');
+        var gallery_id = $(this).attr('data-id');
+        $(this).hide();
+        $(this).addClass("current_order");
+        $(this).after('<div class="order_div"><input type="hidden" name="gallery_id" value="'+gallery_id+'" class="form-control"><input type="text" name="order" value="'+order+'" class="form-control"><button type="button" class="btn btn-success orderSubmit">Ok</button>&nbsp;<button type="button" class="btn btn-danger cancel_btn">Cancel</button></div>')
+    });
+
+    $(document).on('click','.cancel_btn',function(){ 
+        $(".order_div").remove();
+        $(".change_order").show(); 
+        $(".change_order").removeClass('current_order'); 
+    });
+
+    $(document).on('click','.orderSubmit',function(){  
+        var order_no = $("input[name='order']").val();
+        var gallery_id = $("input[name='gallery_id']").val();
+        if(order_no > 0){
+            $(".current_order").text(order_no); 
+            $(".current_order").attr('data-order',order_no); 
+            $(".order_div").remove();
+            $(".change_order").show(); 
+            $(".change_order").removeClass('current_order');
+            var url = '/gallery/change-order';
+            $.ajax(url, {
+                method: 'POST',
+                data: { gallery_id:gallery_id,order_no:order_no},
+                success: function (result) { 
+                },
+                error: function (result) { 
+                },
+                complete: function () { 
+                },
+            });
+        }
+
+    });
+
+    $("#add_bulk_img").click(function(){ 
+        $("#picture").trigger('click'); 
+    });
+
+    $("#picture").on('click', function (event) {
+        $(this).val('');
+    });
+
+    var _URL = window.URL || window.webkitURL;
+    $("#picture").on('change', function (event) { 
+        var files = event.target.files;
+        let isValid =  1;  
+        var file1, img; 
+        var key = 0;
+        var max_limit = "<%= process.env.MAX_UPLOAD_FILE_LIMIT %>";  
+        Object.keys(files).map((file) => {  
+            if(isValid === 1){  
+                if (files[file].type != 'image/jpeg' && files[file].type != 'image/png' && files[file].type != 'image/jpg') {
+                    alert('<%= DM.IMAGE_VALIDATION_ERROR %>');
+                    isValid = 0; 
+                    return false;
+                }/* else if(files[file].size>max_limit){
+                    alert('Maximum upload file size: 5 MB.');
+                    isValid = 0; 
+                    return false;
+                } */else if ((file1 = this.files[key])) { 
+                    
+                } 
+            }
+        }); 
+
+        var counter = 0;
+        var alert_data = 0;
+        for(var i = 0; i < this.files.length; i++) {
+            var file = this.files[i];
+            var img = new Image();
+            img.onload = function() { 
+                counter++; 
+                if(this.width < 1800 && alert_data === 0){
+                    alert( "Image width should be minimum 1800 px.");
+                    isValid = 0;
+                    alert_data++;
+                }  
+                if(files.length == counter && (isValid == 1)){ 
+                    $("#bulk_img_form").submit();
+                }
+            };
+            img.src = _URL.createObjectURL(file);
+        }
+        
+    });
+</script>

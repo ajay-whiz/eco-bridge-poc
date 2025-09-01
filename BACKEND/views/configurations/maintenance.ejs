@@ -1,0 +1,74 @@
+<% layout('layouts/admin1') %>
+<style>
+    .timepicker-hour{
+        font-size:20px;
+        padding-left:6px;
+    }
+    .timepicker-minute{
+        font-size:20px;
+        padding-left:9px;
+    }
+    .pst-timezone-label {
+        font-size: 12px;
+        color: #666;
+        font-weight: bold;
+        text-align:left;
+        margin-top: 10px;
+        padding-left:15px;
+    }
+</style>
+    <!-- Page-Title -->
+    <div class="row">
+        <div class="col-sm-12">
+            <h4 class="page-title">Schedule site maintenance</h4> 
+            <ol class="breadcrumb">
+                <li><a href="<%= admin_url %>">ePam Home</a></li>
+                <li class="active">Schedule site maintenance</li>
+            </ol>           
+        </div>
+    </div>
+    <div class="row card-box mt-3">
+        <form method="post" role="form">            
+        <input type="hidden" name="_id" value="<%= (data && data._id)?data._id:'' %>"> 
+            <div class="col-md-8">
+                <div class="row form-group"> 
+                    <div class="col-md-6"> 
+                        <label for="title" class="control-label"></label>                      
+                        <input type="checkbox" name="maintenance_mode" id="maintenance_mode" <% if (data.maintenance_mode){ %> checked="checked"; <% } %> > &nbsp;Select before entering future dates to schedule maintenance                      
+                    </div>                                          
+                </div>   
+                <div class="row form-group">
+                    <div class="col-md-6"> 
+                        <label for="start_date" class="control-label">Start Date</label> 
+                        <input type="text"  class="form-control datepicker_maintenance" name="start_date"  value="<%= (data && data.start_date)?data.start_date:'' %>" placeholder="select start date"> 
+                    </div>
+                    <div class="col-md-6"> 
+                        <label for="end-date" class="control-label">End date ( This date must be after start date) </label> 
+                        <input type="text" class="form-control datepicker_maintenance" name="end_date"  value="<%= (data && data.end_date)?data.end_date:'' %>" placeholder="select end date"> 
+                    </div>
+                </div> 
+            </div>                                                              
+            <div class="row form-group"> 
+                <div class="text-end"> 
+                    <button type="submit" id="submitButton" <% if (!data.maintenance_mode){ %> disabled="disabled" <% }    %>  class="btn <% if (data.maintenance_mode){ %> btn-primary <% } else{   %>btn-inverse <% }    %> waves-effect waves-light ladda-button" data-style="slide-left">Submit</button>
+                </div>
+            </div>   
+        </form>
+    </div>   
+     <script type="text/javascript">
+        jQuery(document).ready(function () { 
+            $("#maintenance_mode").change(function(){
+                if ($(this).is(':checked')) {
+                    $("#submitButton").removeClass('btn-inverse');
+                    $("#submitButton").addClass('btn-info');
+                    $("#submitButton").removeAttr("disabled");
+                  
+            } 
+            // else {
+            //     $("#submitButton").addClass('btn-inverse');
+            //         $("#submitButton").removeClass('btn-info');
+            //         $("#submitButton").prop("disabled", true);
+            // }
+            })
+        });
+     </script>

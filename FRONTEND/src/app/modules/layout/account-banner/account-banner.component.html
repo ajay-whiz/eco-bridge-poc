@@ -1,0 +1,260 @@
+<div class="account-banner">
+  <div
+    class="row banner-cover mx-0"
+    [ngStyle]="{
+      background:
+        'linear-gradient(180deg, rgba(196, 196, 196, 0) 0%, rgba(0, 0, 0, 0.8) 105.61%), url(\'' +
+        (user?.cover_picture_url && !user.cover_picture_url.includes('noImage')
+          ? user?.cover_picture_url
+          : 'assets/img/cover-img-gallery/6.jpg') +
+        '\')'
+    }"
+  >
+    <div *ngIf="isSignUp" class="business-name">
+      <h1
+        class="mb-0"
+        [ngClass]="business?.name?.name.length > 40 ? 'isExceedLimit' : ''"
+        *ngIf="business?.name?.name"
+      >
+        {{ business?.name?.name }}
+      </h1>
+    </div>
+    <ng-container *ngIf="!isSignUp">
+      <div class="col-xl-2 col-md-3 col-sm-6 col-4 hidesm">
+        <div
+          class="avatar position-absolute"
+          [ngStyle]="{
+            'background-image':
+              'url(\'' +
+              (user?.picture_url
+                ? user?.picture_url
+                : 'assets/img/avatar.jpg') +
+              '\')'
+          }"
+        >        
+      </div>
+      </div>
+      <div class="col-xl-10 col-md-9 col-sm-6 col-12 username-container account-banner">
+        <div class="d-flex flex-column h-100">
+          <div class="topheight mb-3 ms-4"></div>
+          <div class="d-flex flex-column ms-md-4 h-100">
+            <div class="user-details overflow-hidden">
+              <h1 class="user-name m-0 pb-2" *ngIf="business?.name?.name">
+                {{ business?.name?.name }}
+              </h1>                                       
+            </div>
+            <div class="d-flex flex-column mt-0 mt-md-1">
+              <h1
+                class="user-location fs-px-16 p-0 mb-2 fw-semiBold"
+                *ngIf="business?.category?.name"
+              >
+                {{ business?.category?.name }} <span *ngIf="business?.subcategory?.name" > | {{ business?.subcategory?.name }} </span>
+              </h1>
+              <h1
+                class="user-location fs-px-14 fw-normal p-0 pt-md-3 ps-0 mb-3 mb-md-0"
+                *ngIf="location?.locFormat1"
+              >
+                {{ location?.locFormat1 }}
+              </h1> 
+            </div>         
+            <div class="d-flex w-100 mt-md-auto mt-3">
+              <div class="d-flex flex-column flex-md-row justify-content-md-end align-items-md-center w-100 ms-2 ms-md-4">                  
+                <div class="d-flex justify-content-md-center hidesm">
+                  <div class="d-flex flex-column flex-md-row align-items-md-center">
+                    <ng-container *ngIf="!isNumberShown">
+                      <a
+                        href="javascript:void(0);"
+                        class="text-white me-5 d-flex align-items-md-center mb-2 mb-md-0"
+                        (click)="displayNumber()"
+                        *ngIf="location?.phone?.num"
+                      >
+                        <img class="me-2" src="assets/img/phone.svg" /><span
+                          >Display number</span
+                        >
+                      </a>
+                    </ng-container>
+                    <a
+                      href="javascript:void(0);"
+                      class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+                      *ngIf="!location?.phone?.num"
+                    >
+                      <img class="me-2" src="assets/img/phone.svg" /><span
+                        >Phone</span
+                      >
+                    </a>
+                    <a
+                      [href]="'tel:' + location?.phone?.num"
+                      class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+                      *ngIf="location?.phone?.num && isNumberShown"
+                    >
+                      <img class="me-2" src="assets/img/phone.svg" />
+                      <span>{{
+                        location?.phone?.num | mask : "(000) 000 0000"
+                      }}</span>
+                    </a>
+                    <a
+                      class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+                      [href]="business?.link"
+                      [target]="'_blank'"
+                      *ngIf="business?.link"
+                      ><img class="me-2" src="assets/img/web.svg" /><span
+                        >Web</span
+                      >
+                    </a
+                    >
+                    <a
+                      class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+                      href="javascript:void(0);"
+                      *ngIf="!business?.link"
+                    >
+                      <img class="me-2" src="assets/img/web.svg" /><span
+                        >Web</span
+                      >
+                    </a
+                    >
+                  </div>
+                </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="col-12 hidemd">
+        <div
+          class="avatar position-absolute"
+          [ngStyle]="{
+            'background-image':
+              'url(\'' +
+              (user?.picture_url
+                ? user?.picture_url
+                : 'assets/img/avatar.jpg') +
+              '\')'
+          }"
+        >        
+      </div>
+      <div class="d-flex justify-content-md-center telephone">
+        <div class="d-flex flex-column flex-md-row align-items-md-center">
+          <ng-container *ngIf="!isNumberShown">
+            <a
+              href="javascript:void(0);"
+              class="text-white me-5 d-flex align-items-md-center mb-2 mb-md-0"
+              (click)="displayNumber()"
+              *ngIf="location?.phone?.num"
+            >
+              <img class="me-2" src="assets/img/phone.svg" /><span
+                >Display number</span
+              >
+            </a>
+          </ng-container>
+          <a
+            href="javascript:void(0);"
+            class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+            *ngIf="!location?.phone?.num"
+          >
+            <img class="me-2" src="assets/img/phone.svg" /><span
+              >Phone</span
+            >
+          </a>
+          <a
+            [href]="'tel:' + location?.phone?.num"
+            class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+            *ngIf="location?.phone?.num && isNumberShown"
+          >
+            <img class="me-2" src="assets/img/phone.svg" />
+            <span>{{
+              location?.phone?.num | mask : "(000) 000 0000"
+            }}</span>
+          </a>
+          <a
+            class="text-white me-5 d-flex align-items-md-center mb-3 mb-md-0 smallicon"
+            [href]="business?.link"
+            [target]="'_blank'"
+            *ngIf="business?.link"
+            ><img class="me-2" src="assets/img/web.svg" /><span
+              >Web</span
+            >
+          </a
+          >
+          <a
+            class="text-white me-5 d-flex align-items-md-center mb-0 smallicon"
+            href="javascript:void(0);"
+            *ngIf="!business?.link"
+          >
+            <img class="me-2" src="assets/img/web.svg" /><span
+              >Web</span
+            >
+          </a
+          >
+        </div>
+      </div>
+      </div>
+    </ng-container>
+  </div>
+  <ng-container *ngIf="!isSignUp">
+    <div class="row border border-top-0 rounded mx-0 overflow-hidden">
+      <div class="col-md-4 col-lg-4 col-xl-3 col-sm-12 bg-white hidesm"></div>
+      <div class="col-md-8 col-lg-8 col-xl-9 col-sm-12 bg-white">
+        <div class="col-12 bg-white profile-nav">
+          <ul class="nav py-7" *ngIf="router.url == '/pro/account'"></ul>
+          <ul class="navtab pb-1 pb-lg-0" *ngIf="router.url != '/pro/account'">
+            <li class="nav-item">
+              <a
+                [routerLink]="['/pro/user/' + username]"
+                [queryParams]="{ locId: locationId }"
+                [class.active]="
+                  router.url.split('?')[0] === '/pro/user/' + username ||
+                  router.url.includes('/edit-profile')
+                "
+                class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 py-lg-3"
+              >
+                Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                [routerLink]="['/pro/user/' + username + '/review']"
+                [queryParams]="{ locId: locationId }"
+                [class.active]="
+                  router.url.split('?')[0] ===
+                    '/pro/user/' + username + '/review' ||
+                  router.url.includes('/review/add')
+                "
+                class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 py-lg-3"
+              >
+                Reviews</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                [routerLink]="['/pro/user/' + username + '/mediabooks']"
+                [routerLinkActive]="['active']"
+                [ngClass]="router.url.includes('/pro/manage-media') ? 'active': ''"
+                class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 py-lg-3"
+                >Mediabooks</a
+              >
+            </li>
+            <li class="nav-item" *ngIf="currentUser?.username === username">
+              <a
+                [routerLink]="['/pro/user/' + username + '/message-chat']"
+                [routerLinkActive]="['active']"
+                class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 py-lg-3"
+                >Messages</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                [href]="communityUrl"
+                [ngClass]="
+                  router.url.includes('/conversations') ? 'active' : ' '
+                "
+                class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 py-lg-3"
+              >
+                Community
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

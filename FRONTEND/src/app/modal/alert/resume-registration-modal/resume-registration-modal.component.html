@@ -1,0 +1,13 @@
+<div class="alert-popup resume-registration-modal">
+  <div class="popup-header">
+    <h4 class="popup-title">Registration incomplete</h4>
+  </div>
+  <div class="popup-body">
+    <p>Please complete registration so you can use all our features.</p>
+  </div>
+  <div class="popup-footer text-end">
+    <button class="btn btn-outline-primary" (click)="closeDialog()">Cancel</button>
+    <button class="btn btn-primary" [routerLink]="['/pro/resume-registration']" (click)="closeDialog()">Resume
+      registration</button>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<div class="registered-email-popup alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">
+      Duplicate email address
+    </h4>
+  </div>
+  <div class="popup-body text-start">
+    <p>The email address you entered cannot be used for a new account.</p>
+    <p>If you know the password, please login. If you have forgotten it, you can reset it. Click below to go to the Login page for both options.</p>
+  </div>
+  <div class="popup-footer">
+    <a class="btn btn-primary" [routerLink]="['/signin']" (click)="closeDialog()">Go to login </a>
+  </div>
+</div>

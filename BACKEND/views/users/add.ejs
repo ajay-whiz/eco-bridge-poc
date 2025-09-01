@@ -1,0 +1,255 @@
+<% layout('layouts/admin1') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">View/Add User</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li><a href="/user">Users</a></li>
+            <li class="active">Support requests</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <form method="post" role="form" enctype="multipart/form-data" id="addUserForm" autocomplete="off">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+                    <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+                    <span id="errorMsg"></span>
+                </div>
+                
+
+                <!-- <input type="hidden" id="role" value="customer" class="form-control" required name="role" /> -->
+                    <div class="row form-group add_user_form">                
+                        <!-- <div class="col-md-6" id="role-list-div">
+                            <label for="role" class="control-label">Select Role<span class="text-danger">*</span></label>
+                            <select id="role" tabindex="1" name="role" class="form-control select2 role-list" required="required">
+                                <option value="access">Select Role</option>
+                            </select>
+                        </div> -->                
+                        <div class="col-md-6">
+                            <label for="field-1" class="control-label">First Name<span class="text-danger">*</span></label>
+                            <input type="text" tabindex="1" class="form-control" required name="first_name" placeholder="" maxlength="30">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="field-1" class="control-label">Last Name<span class="text-danger">*</span></label>
+                            <input type="text" tabindex="2" class="form-control" required name="last_name" placeholder="" maxlength="30">
+                        </div>                        
+                    </div>
+
+                    <div class="row form-group add_user_form">            
+                        <div class="col-md-6">
+                            <label for="field-2" class="control-label">Email<span class="text-danger">*</span></label>
+                            <input type="email" tabindex="3" id="txtEmail" autocomplete="new-password" class="form-control" required name="email" placeholder="">
+                        </div> 
+                        <div class="col-md-6 country-code-div">
+                            <label for="field-1" class="control-label">Contact Number</label>
+                            <div class="row">
+                                <!-- <div class="col-md-6">
+                                    <select tabindex="4" id="country_code" name="country_code" required="required" class="form-control">
+                                        <%- getCountryCodes() %>
+                                    </select>
+                                </div> -->
+                                <div class="col-md-12">
+                                    <input type="number" tabindex="5" class="form-control" maxlength="10" name="mobile"
+                                        placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>            
+                    <div class="row form-group add_user_form">            
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Password<span class="text-danger">*</span></label> 
+                                <input class="form-control" placeholder=""  autocomplete="new-password" type="password" pattern=".{6,}" tabindex="6"  required title="6 characters minimum" name="password" autocomplete="off"> 
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label">Confirm Password<span class="text-danger">*</span></label> 
+                                <input class="form-control" placeholder="" type="password" tabindex="7"  pattern=".{6,}" required title="6 characters minimum" name="confirm_password" autocomplete="off"> 
+                            </div>
+                        </div>             
+                    </div>
+                    <div class="row form-group add_user_form"> 
+
+                        <!-- <div class="col-md-6">
+                            <label for="field-2" class="control-label">Date Of Birth<span class="text-danger">*</span></label>
+                            <div class="has-feedback">
+                                <input type="text" tabindex="7" class="form-control datepicker" required name="birth_date"
+                                    placeholder="Date Of Birth">
+                                <i class="fa fa-calendar-check-o form-control-feedback l-h-34"></i>
+                            </div>
+                        </div> -->
+
+                        
+                        <!-- <div class="col-md-6"> 
+                            <label for="field-1" class="control-label">Country<span class="text-danger">*</span></label> 
+                            <select tabindex="8" id="country" name="country" required="required" class="form-control" >
+                                <% var country_selected = data.country %>
+                                <%- getCountryName('en',country_selected) %>
+                            </select>
+                        </div> --> 
+                        <div class="col-md-6">
+                            <label for="field-2" class="control-label">City<span class="text-danger">*</span></label>
+                            <input tabindex="11" type="text" id="city" class="form-control" required name="city" placeholder="">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="field-1" class="control-label">State<span class="text-danger">*</span></label>
+                            <select tabindex="10" id="state" name="state" class="form-control" required>
+                                <option value="">Select State</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row form-group add_user_form">                           
+                        <div class="col-md-6" id="role-list-div">
+                            <label for="role" class="control-label">Select Role<span class="text-danger">*</span></label>
+                            <select id="role" tabindex="13" name="role" class="form-control " required="required">
+                                <!-- <option value="">Select Role</option> -->
+                                <% var roleDataA = data.roleData; 
+                                for(var i=0; i < roleDataA.length; i++) { 
+                                    if(roleDataA[i].slug != 'access') {
+                                        if(roleDataA[i].slug == 'author') {
+                                            %>
+                                                        <option value="contributor"  >Author-Contributor</option>
+                                                        <option value="staff"  >Author-Staff</option>
+                                            <%
+                                                    }
+                                                    else {
+                                            %>
+                                            <option value="<%= roleDataA[i].slug %>"><%= roleDataA[i].name %></option>
+                                            <%
+                                                    }
+                                    
+                                    }
+                                } %>
+                            </select>
+                        </div>
+                        <div class="col-md-6"> 
+                            <label for="field-1" class="control-label">Status<span class="text-danger">*</span></label>
+                            <select tabindex="2" id="state" name="status" required="required" class="form-control" >
+                                <option value="true">Active</option>
+                                <option value="false">Deactivate</option>
+                            </select>
+                        </div>
+                    </div>                                                
+            </div>
+            <div class="col-md-6 ps-5">
+                <div class="form-group">
+                    <label for="field-1" class="control-label">Gender<span class="text-danger">*</span></label><br>
+                    <label class="radio-inline"><input tabindex="8" type="radio" value=1 name="gender" checked>Male</label>
+                    <label class="radio-inline"><input tabindex="9" type="radio" value=2 name="gender">Female</label>
+                </div>
+                <div class="form-group add_user_form"> 
+                    <div class="py-3"> 
+                        <div style="display: flex; align-items: center;">
+                            <label for="field-2" class="control-label pe-3">User photo</label>
+                            <div style="position: relative; width: 150px; height: 36px;">
+                                <input type="file" id="profile"  name="picture" style="opacity: 0; width: 100%; height: 100%;">
+                                <label for="profile" class="btn btn-outline-secondary" style="width:100%; height:100%; position: absolute; top: 0; left: 0; z-index:99; cursor: pointer;line-height: 24px;background-color: #666; color: #fff;">Add Photo</label>
+                            </div>
+                        </div>     
+                        <!-- <label for="picture" class="control-label pe-3">Add User photo</label>                         -->
+                        <!-- <input tabindex="12" type="file" required id="profile" name="picture"> -->
+                        <!-- <label for="profile" style="width:122px; height:34px; position: absolute; top: 24px; z-index:99"></label> -->
+                        <span class="file_name"></span><br/>
+                        <img id="blah" src="#" alt="your image" width="150px" style="display:none;"/>                                                
+                    </div>                               
+                </div>  
+            </div>
+        </div>
+        <div class="row form-group add_user_form justify-content-end">
+            <button tabindex="14" type="button" id="buttonSubmit" class="btn btn-info waves-effect waves-light ladda-button">Submit</button>
+        </div>
+    </form>
+</div>
+<script>
+ 
+ $(document).ready(function(){
+    getStates('United States','Washington');
+ });
+ 
+$("#profile").on('change', function (event) { 
+    $('#blah').hide();
+    var file = event.target.files[0];  
+    $(".file_name").text(file.name);
+    var max_limit = '<%= process.env.MAX_UPLOAD_FILE_LIMIT %>';
+    var span_id = this.id+'_error_msg';
+    $('#'+span_id).remove();
+    if (file.type != 'image/jpeg' && file.type != 'image/png' && file.type != 'image/jpg') {
+        $("#profile").after("<span class='error-class' id='picture_error_msg'><%= DM.IMAGE_VALIDATION_ERROR %></span>");
+        $('button[type="button"]').attr('disabled', 'disabled');
+        
+    }else if(file.size>max_limit){
+        $(this).after("<span class='error-class' id='picture_error_msg'>Maximum upload file size: 5 MB.</span>");
+        $('button[type="button"]').attr('disabled', 'disabled');   
+       
+    }else {
+        $("#profile").next(".error-class").remove();
+        $('button[type="button"]').attr('disabled', false);
+        readURL(this);
+    }
+});
+function readURL(input) {
+  if (input.files && input.files[0]) {
+    var reader = new FileReader();
+    
+    reader.onload = function(e) {
+      $('#blah').attr('src', e.target.result);
+      $('#blah').show();
+    }
+    
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+
+
+$('#buttonSubmit').on('click', function (event) {
+    event.preventDefault();
+        var error_status = false;
+        $(".error-class").remove();
+        $("form :input").each(function(index, elm){
+            // Add validation error message for mandatory fields
+            if(elm.value == '' && elm.name != '' && elm.name != 'mobile' && elm.name != 'picture') {
+                $('input[name="'+elm.name+'"],select[name="'+elm.name+'"]').after("<span class='error-class'>This field is required</span>");
+                error_status = true;
+            }
+        });
+        
+        if(error_status === false) {
+            event.preventDefault();
+            $("#loaderImg").show(); 
+            var submitUrl = '/user/add/';
+            var formData = new FormData($("form#addUserForm")[0]);
+            if($( '#profile' )[0].files[0]){
+                formData.append( 'picture', $( '#profile' )[0].files[0] ); 
+            }
+            $.ajax({
+                url: submitUrl,
+                data: formData,
+                cache: false,
+                contentType: false,
+                processData: false,
+                type: 'POST',
+                success: function ( data ) {
+                    if (data.status == "success") {
+                        window.location.href    =   "/user"
+                    } else {
+                        if (data.status == "error" && data.messages.length > 0) {
+                            data.messages.forEach(element => {
+                                $('input[name="'+element.name+'"]').after("<span class='error-class'>"+element.message+"</span>");
+                            });
+                        }else{
+                            $("#errorMsg").text(data.fmessage);
+                            $(".errorMessage").show();
+                        }
+                        window.scroll(0,0);
+                    }
+                    $("#loaderImg").hide(); 
+                }
+            }) 
+        }
+});
+</script>

@@ -1,0 +1,32 @@
+<div id="graphComparePopup" class="modal fade "  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel"> </h4>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs graph_tab">
+                        <li class="active"><a data-toggle="tab" href="#home">Views</a></li>
+                        <li><a data-toggle="tab" href="#menu1">Clicks</a></li>
+                    </ul>
+                
+                    <div class="tab-content">
+                        <div id="home" class="tab-pane fade in active">
+                            <div id="graphCompareInfo" class="graphinfo"></div>
+                        </div>
+                        <div id="menu1" class="tab-pane fade">
+                            <div id="clickGraphInfo" class="graphinfo"></div>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div><!-- /.modal -->
+<style>
+    ul.nav.nav-tabs.graph_tab li a {
+        height: 20px;
+    }
+</style>

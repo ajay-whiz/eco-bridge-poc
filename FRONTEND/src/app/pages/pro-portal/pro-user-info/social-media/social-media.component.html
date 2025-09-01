@@ -1,0 +1,155 @@
+<div class="social-media">
+  <form
+    class="social-media bg-white"
+    [formGroup]="socialMediaForm"
+    (ngSubmit)="saveSMS()"
+    [ngClass]="{ 'rounded': newUser }"
+  >
+    <h1 class="pro-heading-title">
+      Social Media Accounts
+    </h1>
+    <div class="row m-0">
+      <div class="col-sm-12 p-10 pt-20 pb-15" [ngClass]="{'col-md-10 mx-auto': newUser}">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="d-flex">
+              <div class="col-md-7 text-secondary fs-px-16 mb-8 ps-0">
+                Add upto 6 social media accounts to your profile
+                <span class="grey-color">(optional)</span>
+              </div>              
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group mb-8">
+                  <label class="text-666">Account #1</label>
+                  <div class="d-flex">
+                    <input formControlName="link1" type="url" (change)="matchAccountUrl($any($event).target.value, 1)"  (keyup)="resetBtnName()" class="form-control input-height" placeholder="Paste URL for your social media account. If correct, the logo will be displayed." />                   
+                    <div class="circal-align">                     
+                      <!-- <i class="fa fa-check-circle gray" aria-hidden="true" *ngIf="firstAccountConfirm == ''" ></i> -->
+                      <!-- <span *ngIf="firstAccountConfirm == ''">Enter URL (optional)</span> -->                       
+                      <i aria-hidden="true" *ngIf="firstAccountConfirm != '' && firstAccount && !firstAccountDuplicate" class={{firstAccountConfirm}}></i>                                            
+                      <!-- <span *ngIf="firstAccount && !firstAccountDuplicate">{{firstAccountConfirm}}</span> -->
+                      <span *ngIf="firstAccountConfirm != '' && !firstAccount" class="text-red">Invalid entry</span>
+                      <span *ngIf="firstAccountConfirm != '' && firstAccountDuplicate" class="text-red">Duplicate URL detected. Please enter another URL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group mb-8">
+                  <label class="text-666">Account #2</label>
+                  <div class="d-flex">
+                    <input formControlName="link2" type="url" (change)="matchAccountUrl($any($event).target.value, 2)" (keyup)="resetBtnName()" type="url" class="form-control input-height" placeholder="Paste URL for your social media account. If correct, the logo will be displayed."/>                   
+                    <div class="circal-align">                      
+                      <!-- <i class="fa fa-check-circle gray" aria-hidden="true" *ngIf="secondAccountConfirm == ''"></i> -->
+                      <!-- <span *ngIf="secondAccountConfirm == ''">Enter URL (optional)</span> -->
+                      <i aria-hidden="true" *ngIf="secondAccountConfirm != '' && secondAccount && !secondAccountDuplicate" class={{secondAccountConfirm}}></i>
+                      <!-- <span *ngIf="secondAccount && !secondAccountDuplicate">{{secondAccountConfirm}}</span> -->
+                      <span *ngIf="secondAccountConfirm != '' && !secondAccount" class="text-red">Invalid entry</span>
+                      <span *ngIf="secondAccountConfirm != '' && secondAccountDuplicate" class="text-red">Duplicate URL detected. Please enter another URL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group mb-8">
+                  <label class="text-666">Account #3</label>
+                  <div class="d-flex">
+                    <input formControlName="link3" type="url" (change)="matchAccountUrl($any($event).target.value, 3)" (keyup)="resetBtnName()" type="url" class="form-control input-height" placeholder="Paste URL for your social media account. If correct, the logo will be displayed." />                    
+                    <div class="circal-align">                      
+                      <!-- <i class="fa fa-check-circle gray" aria-hidden="true" *ngIf="thirdAccountConfirm == ''"></i> -->
+                      <!-- <span *ngIf="thirdAccountConfirm == ''">Enter URL (optional)</span> -->
+                      <i aria-hidden="true" *ngIf="thirdAccountConfirm != '' && thirdAccount && !thirdAccounntDuplicate" class={{thirdAccountConfirm}}></i>
+                      <!-- <span *ngIf="thirdAccount && !thirdAccounntDuplicate">{{thirdAccountConfirm}}</span> -->
+                      <span *ngIf="thirdAccountConfirm != '' && !thirdAccount" class="text-red">Invalid entry</span>
+                      <span *ngIf="thirdAccountConfirm != '' && thirdAccounntDuplicate" class="text-red">Duplicate URL detected. Please enter another URL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group mb-8">
+                  <label class="text-666">Account #4</label>
+                  <div class="d-flex">
+                    <input formControlName="link4" type="url" (change)="matchAccountUrl($any($event).target.value, 4)" (keyup)="resetBtnName()" type="url" class="form-control input-height" placeholder="Paste URL for your social media account. If correct, the logo will be displayed." />                   
+                    <div class="circal-align">                      
+                      <!-- <i class="fa fa-check-circle gray" aria-hidden="true" *ngIf="fourthAccountConfirm == ''"></i> -->
+                      <!-- <span *ngIf="fourthAccountConfirm == ''">Enter URL (optional)</span> -->
+                      <i aria-hidden="true" *ngIf="fourthAccountConfirm != '' && fourthAccount && !fourthAccountDuplicate" class={{fourthAccountConfirm}}></i>
+                      <!-- <span *ngIf="fourthAccount && !fourthAccountDuplicate">{{fourthAccountConfirm}}</span> -->
+                      <span *ngIf="fourthAccountConfirm != '' && !fourthAccount" class="text-red">Invalid entry</span>
+                      <span *ngIf="fourthAccountConfirm != '' && fourthAccountDuplicate" class="text-red">Duplicate URL detected. Please enter another URL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group mb-8">
+                  <label class="text-666">Account #5</label>
+                  <div class="d-flex">
+                    <input formControlName="link5" type="url" (change)="matchAccountUrl($any($event).target.value, 5)" (keyup)="resetBtnName()" type="url" class="form-control input-height" placeholder="Paste URL for your social media account. If correct, the logo will be displayed." />                    
+                    <div class="circal-align">                      
+                      <!-- <i class="fa fa-check-circle gray" aria-hidden="true" *ngIf="fifthAccountConfirm == ''"></i> -->
+                      <!-- <span *ngIf="fifthAccountConfirm == ''">Enter URL (optional)</span> -->
+                      <i aria-hidden="true" *ngIf="fifthAccountConfirm != '' && fifthAccount && !fifthAccountDuplicate" class={{fifthAccountConfirm}}></i>
+                      <!-- <span *ngIf="fifthAccount && !fifthAccountDuplicate">{{fifthAccountConfirm}}</span> -->
+                      <span *ngIf="fifthAccountConfirm != '' && !fifthAccount" class="text-red">Invalid entry</span>
+                      <span *ngIf="fifthAccountConfirm != '' && fifthAccountDuplicate" class="text-red">Duplicate URL detected. Please enter another URL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="form-group mb-5">
+                  <label class="text-666">Account #6</label>
+                  <div class="d-flex">
+                    <input formControlName="link6" type="url" (change)="matchAccountUrl($any($event).target.value, 6)" (keyup)="resetBtnName()" type="url" class="form-control input-height" placeholder="Paste URL for your social media account. If correct, the logo will be displayed." />                    
+                    <div class="circal-align">                      
+                      <!-- <i class="fa fa-check-circle gray" aria-hidden="true" *ngIf="sixthAccountConfirm == ''"></i> -->
+                      <!-- <span *ngIf="sixthAccountConfirm == ''">Enter URL (optional)</span> -->
+                      <i aria-hidden="true" *ngIf="sixthAccountConfirm != '' && sixthAccount && !sixthAccounntDuplicate" class={{sixthAccountConfirm}}></i>
+                      <!-- <span *ngIf="sixthAccount && !sixthAccounntDuplicate">{{sixthAccountConfirm}}</span> -->
+                      <span *ngIf="sixthAccountConfirm != '' && !sixthAccount" class="text-red">Invalid entry</span>
+                      <span *ngIf="sixthAccountConfirm != '' && sixthAccounntDuplicate" class="text-red">Duplicate URL detected. Please enter another URL</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <div class="mt-lg-8 d-flex flex-column flex-xl-row w-100">
+                  <div style="width: 100%; max-width: 57%; flex: 0 0 57%;" class="mw-100 mb-4 mb-lg-0">
+                    <p class="text-666 p-0 fs-px-14 lh-5 mb-0" style="max-width: 90%;">
+                      <span style="font-weight: 600;">URLs accepted</span>: Facebook, X (Twitter), LinkedIn, WhatsApp, Telegram, Redditt, Instagram, Threads and Pinterest.
+                    </p>
+                  </div>
+                  <div class="d-flex justify-content-end mobile-btn">
+                    <ng-container>
+                      <div class="text-end">
+                        <button *ngIf="newUser" [disabled]="formIsInvalid" type="button" class="btn btn-outline-primary" (click)="previousEvent()">
+                          Back
+                        </button>
+                        <button *ngIf="newUser" [disabled]="formIsInvalid" type="button" class="btn btn-outline-primary" (click)="saveEvent()" [ngClass]="{'status-faild':saveStatus === 'Save failed'}">
+                          {{(isSaveClick ? saveStatus : 'Save')}}
+                        </button>
+                        <button [disabled]="formIsInvalid" *ngIf="newUser" (click)="pauseEvent()" type="button" class="btn btn-outline-primary">
+                          Save & Exit
+                        </button>
+                        <button *ngIf="editUser" type="button" class="btn btn-outline-primary" (click)="clearForm()">
+                          Next
+                        </button>
+                        <button *ngIf="!editUser ? true : (editUser)" type="button" class="btn btn-primary"
+                          (click)="nextEvent()" [disabled]="formIsInvalid || (editUser ? ((f?.['btnName'].value !== 'Save') || formSaved) : false)">
+                          {{ editUser? f?.['btnName']?.value: 'Next'}}
+                        </button>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>                
+              </div>
+            </div>
+          </div>          
+        </div>       
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,175 @@
+<% layout('layouts/admin1') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Edit Profile</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li>
+                <a href="/user">Users</a>
+            </li>
+            <li class="active">Edit profile</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <form  method="post" role="form" enctype="multipart/form-data" id="addUserForm">
+    <input type="hidden" class="form-control" name="role" value="<%= data.role %>"> 
+        <div class="col-md-8">                
+            <div class="alert alert-success" style="display:none"></div>
+            <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+                <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+                <span id="errorMsg"></span>
+            </div>
+    
+            <div class="row form-group"> 
+                <div class="col-md-4"> 
+                    <label for="first_name" class="control-label">First Name<span class="text-danger">*</span></label> 
+                    <input type="text" id="first_name" class="form-control" required name="first_name" placeholder="First Name" value="<%= data.first_name %>" maxlength="30"> 
+                </div> 
+                <div class="col-md-4"> 
+                    <label for="last_name" class="control-label">Last Name<span class="text-danger">*</span></label> 
+                    <input type="text" id="last_name" class="form-control" required name="last_name" placeholder="Last Name" value="<%= data.last_name %>" maxlength="30"> 
+                </div>
+                <div class="col-md-4 ps-5"> 
+                    <label for="field-1" class="control-label">Gender<span class="text-danger">*</span></label><br>
+                    <label class="radio-inline"><input type="radio" <%= (data.gender==1) ? 'checked="checked"' : '' %>  value=1 name="gender">Male</label>
+                    <label class="radio-inline"><input  <%= (data.gender==2) ? 'checked="checked"' : '' %> type="radio" value=2 name="gender">Female</label>
+                </div>
+            </div>
+
+            <div class="row form-group">     
+                <div class="col-md-4"> 
+                    <label for="txtEmail" class="control-label">Email<span class="text-danger">*</span></label> 
+                    <input type="email" id="txtEmail" class="form-control" required name="email" placeholder="Email" value="<%= data.email %>" > 
+                </div>
+                <div class="col-md-4"> 
+                    <label for="mobile" class="control-label">Contact Number<span class="text-danger">*</span></label> 
+                    <input type="text" id="mobile" class="form-control" pattern="[0-9]{7,10}" required name="mobile" placeholder="Contact Number" value="<%= data.mobile %>"> 
+                </div> 
+            </div>
+
+            <div class="row form-group"> 
+                <!-- <div class="col-md-6"> 
+                    <label for="birth_date" class="control-label">Date Of Birth<span class="text-danger">*</span></label> 
+                    <div class="has-feedback">
+                        <input type="text" class="form-control datepicker" required id="birth_date" name="birth_date" value="<%= data.birth_date %>" placeholder="Date Of Birth">
+                        <i class="fa fa-calendar-check-o form-control-feedback l-h-34"></i>
+                    </div>
+                </div> -->                  
+
+                <div class="col-md-12">
+                    <div class="py-3">  
+                        <div style="display: flex; align-items: center;">
+                            <label for="field-2" class="control-label pe-3">User photo</label>
+                            <div style="position: relative; width: 150px; height: 36px;">
+                                <input type="file" id="profile"  name="picture" style="opacity: 0; width: 100%; height: 100%;">
+                                <label for="profile" class="btn btn-outline-secondary" style="width:100%; height:100%; position: absolute; top: 0; left: 0; z-index:99; cursor: pointer;line-height: 24px;background-color: #666; color: #fff;">Add Image</label>
+                            </div>
+                        </div>
+
+                        <!-- <label for="profile" class="control-label">Add user photo</label> 
+                        <input type="file" id="profile"  name="picture">
+                        <label for="profile" style="width:122px; height:34px; position: absolute; top: 24px; z-index:99"></label> -->
+                        <span class="file_name"> 
+                        </span><br/>
+                            <!-- <span class="evtsinfo">
+                            <%= DM.IMAGE_SIZE_VALIDATION %> 
+                        </span> -->
+                        <div class="m-t-15">
+                            <a href="<%= data.picture_url %>" title="User Photo" class="image-popup1"> 
+                                <img id="output" src="<%= data.picture_url %>" style="width: 260px; height: 170px;">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group justify-content-end"> 
+            <button id="buttonSubmit" class="btn btn-primary waves-effect waves-light ladda-button">Submit</button>
+        </div>    
+    </form>
+</div>
+<script>
+    $(document).ready(function(){
+        getStates('United States',$('#state_selected').val());
+        $('a.image-popup1').magnificPopup({delegate: 'img' , type: 'image', gallery:{enabled:false},
+            callbacks: {
+                elementParse: function(item) {
+                item.src = null;
+                item.src = item.el.attr('src');
+                }
+            }
+        });
+    });
+    
+    $("#profile").on('change', function (event) {
+        
+        var file = event.target.files[0];  
+        var output = document.getElementById('output'); 
+        
+        $(".file_name").text(file.name);
+        var max_limit = '<%= process.env.MAX_UPLOAD_FILE_LIMIT %>';
+        var span_id = this.id+'_error_msg';
+        $('#'+span_id).remove();
+        if (file.type != 'image/jpeg' && file.type != 'image/png' && file.type != 'image/jpg') {
+            $("#profile").after("<span class='error-class' id='picture_error_msg'><%= DM.IMAGE_VALIDATION_ERROR %></span>");
+            $('button[type="submit"]').attr('disabled', 'disabled');
+        }else if(file.size>max_limit){
+            $(this).after("<span class='error-class' id='picture_error_msg'>Maximum upload file size: 5 MB.</span>");
+            $('button[type="submit"]').attr('disabled', 'disabled');   
+        }else {
+            output.src = URL.createObjectURL(file);
+            $("#profile").next(".error-class").remove();
+            $('button[type="submit"]').attr('disabled', false);
+        }
+    });
+            
+    $('#buttonSubmit').on('click', function (event) {
+            event.preventDefault();
+                var error_status = false;
+                $(".error-class").remove();
+                $("form :input").each(function(index, elm){
+                    if(elm.value == '' && elm.name != '' && elm.name != 'picture' && elm.name != 'last_name') {
+                        $('input[name="'+elm.name+'"]').after("<span class='error-class'>This field is required</span>");
+                        error_status = true;
+                    }
+                });
+                
+                if(error_status === false) {
+                    event.preventDefault();
+                    $("#loaderImg").show(); 
+                    var submitUrl = '/user/edit/'+"<%= data._id %>";
+                    var formData = new FormData($("form#addUserForm")[0]);
+                    formData.append( 'picture', $( '#profile' )[0].files[0] ); 
+                    $.ajax({
+                        url: submitUrl,
+                        data: formData,
+                        cache: false,
+                        contentType: false,
+                        processData: false,
+                        type: 'POST',
+                        success: function ( data ) {
+                            if (data.status == "success") {
+                               location.reload();
+                               /* $('.alert-success').text(data.message).show();
+                               setTimeout(function() { 
+                                    $('.alert-success').fadeOut(); 
+                                    window.location.reload();
+                                }, 300); */
+                            } else {
+                                if (data.status == "error" && data.messages.length > 0) {
+                                    data.messages.forEach(element => {
+                                        $('input[name="'+element.name+'"]').after("<span class='error-class'>"+element.message+"</span>");
+                                    });
+                                }else{
+                                    $("#errorMsg").text(data.fmessage);
+                                    $(".errorMessage").show();
+                                }
+                            }
+                            window.scroll(0,0);
+                            $("#loaderImg").hide(); 
+                        }
+                    }) 
+                }
+        });            
+</script>

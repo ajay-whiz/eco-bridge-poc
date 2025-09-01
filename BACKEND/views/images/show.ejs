@@ -1,0 +1,117 @@
+<% layout('layouts/list1') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">User Profile</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li>
+                <a href="/user">User</a>
+            </li>
+            <li class="active">User profile</li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="card-box">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-sm-3">
+                    <img src="<%= user.picture_url %>" style="width:100%;">
+                </div>
+                <div class="col-sm-9">
+                    <div class="row form-group">
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Full Name</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= user.first_name %> <%= user.last_name %>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Email </b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= user.email?user.email:'NA' %> (<%if(user.email_verify){%><%=DM.VERIFIED%><% }else{%><%=DM.NOT_VERIFIED%><%}%>)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Contact Number</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                (<%= user.country_code%>) <%= user.mobile%>
+                            </div>
+
+                        </div>
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Date Of Birth </b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= user.birth_date %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Status</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <% if(user.status) { %>  <%= DM.ACTIVE %> <%  } else { %> <%= DM.IN_ACTIVE %> <% } %>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Gender</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <% if(user.gender==1) { %> Male <%  } else { %> Female <% } %>
+                            </div>
+                        </div>
+                       
+                    </div>
+
+                    <div class="row form-group">
+                        
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Country</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= user.country %>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>State</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= user.state %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-group">
+                        
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>City</b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= user.city %>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 margin-10">
+                            <div class="col-sm-4"><b>Registration Date </b></div>
+                            <div class="col-sm-1">:</div>
+                            <div class="col-sm-5">
+                                <%= reg_Date %>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  

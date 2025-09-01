@@ -1,0 +1,4 @@
+#!/bin/bash
+APP_HOME="/var/www"
+cd $APP_HOME/epam/
+npm i

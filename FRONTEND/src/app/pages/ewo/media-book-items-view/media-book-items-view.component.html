@@ -1,0 +1,102 @@
+<div class="container" detect-scroll (onScroll)="scrollHandler($event)" [bottomOffset]="500">
+  <div class="mb-items main_content mb-items-view bg-white border rounded">
+    <div class="row">
+      <div class="col-md-7">
+        <h5 class="fs-px-20 fw-light mb-0 mediaBookNewClass" *ngIf="!router.url.includes('mb-sequence')">
+          <div class="row mediabook-row-align-wrapper">
+            <div class="col-12">
+              <a *ngIf="mediaBookObj" class="fw-normal fs-px-14 align-middle d-inline-block" href="javascript:void(0);"
+                [routerLink]="'/pro/manage-media/' + user?.username + '/mediabooks'">
+                <i class="fa fa-angle-left left text-primary"></i>
+              </a>
+              <span *ngIf="mediaBookObj" class="mediabook-header text-999 align-middle">Shared:
+                <span class="text-666 fw-normal">{{mediaBookObj?.name}}</span>
+              </span>
+              <span class="media-book-status-wrapper text-666 fs-px-16 fw-light align-middle" *ngIf="mediaBookItems">
+                ({{mediaBookItems && mediaBookItems.length}})
+              </span>
+            </div>
+          </div>
+        </h5>
+        <div class="mediabook-description description" *ngIf="mediaBookObj?.desc">
+          <span class="boldDesp text-666">Description</span>
+          <span class="d-block media-show-desc">{{ mediaBookObj?.desc }}</span>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="owner_right_wrapper" *ngIf="mediaBookObj && mbOwnerDetails">
+          <h6>Mediabook owner: </h6>
+          <div class="owner_detail">
+            <img src="{{mbOwnerDetails?.picture_url}}" alt="img">
+            <a href="javascript:void(0);" *ngIf="mediaBookObj?.display_name" [routerLink]="['/' + navigationUrl]">
+              <h4>{{ mediaBookObj?.display_name }}<span *ngIf="proUserRoles.includes(mediaBookObj?.created_by?.role)" class="pro-tag pro-badge">Pro</span></h4>
+            </a>
+            <p><span class="text-333 fw-bold ps-1">{{proUserRoles.includes(mediaBookObj?.created_by?.role) ? 'Category' : 'Occupation'}}:</span> <span class="fw-normal">{{mbOwnerDetails?.mbOwnerCategory}} </span></p>
+            <p><span class="text-333 fw-bold ps-1">Location:</span><span class="fw-normal">{{mbOwnerDetails?.mbOwnerLocation}} </span></p>
+            <div class="">
+              <p class="mb-0 fw-bold text-333 ps-1">Followers:<span class="fw-normal text-666">{{mbOwnerDetails.mbOwnerFollowersCount}}</span> 
+                &nbsp;&nbsp;|&nbsp;&nbsp;<span class="fw-bold text-333 ps-1">Following:</span><span
+                  class="fw-normal text-666">{{mbOwnerDetails?.mbOwnerFollowingCount}}</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mediabook-filter">
+      <ng-container *ngIf="mediaBookObj">
+        <div class="filter-wrapper">
+          <span>Show:</span>
+          <ng-select class="show-filter-dropdown custom-grey filter-dropdown-wrapper action-dd show z-index-500"
+            [items]="filterByArr" [closeOnSelect]="true" [clearable]="false" [searchable]="false" bindLabel="name"
+            bindValue="value" placeholder="All types" [(ngModel)]="selectedFilterBy" (change)="changeFilterBy()">
+          </ng-select>
+        </div>
+        <ng-select class="action-dropdown-wrap actionMediaBook ng-select-down" [items]="actions"
+          [closeOnSelect]="true" [clearable]="false" dropdownPosition="bottom" [searchable]="false" bindLabel="name" groupBy="groupByVal" placeholder="Actions"
+          [(ngModel)]="selectedAction" (change)="actionChange()" (click)="actionsDropdownOpen($event)">
+        </ng-select>
+        
+        <button [disabled]="true" (click)="shareMediabook()" type="button"
+          class="btn btn-primary border-0 py-1 px-3 me-3">
+          Share
+        </button>
+        <span class="mediabook-header ownerMediaStatus"> Mediabook is <span
+          class="public-private-status-wrapper">{{ mediaBookObj.private ? 'Private' : 'Public' }}</span> </span>
+      </ng-container>
+    </div>
+    <div class="section">
+      <div class="mb-items-grid">
+        <ng-container *ngIf="mediaBookItems && !mediaBookItems.length">
+          <div class="col12 col12_sm-12_xs-12 empty-mediabook">
+            <div class="header">This mediabook is empty.</div>
+          </div>
+        </ng-container>
+        <div class="row mt-10 mx-2 px-1">
+          <ng-container *ngFor="let mbi of mediaBookItems;let i = index">
+            <div class="listitemClass col-md-3 position-relative mb-image-container p-2"
+              [style.z-index]="499-i" [attr.id]="'imageNo'+ i" *ngIf="mbi.status != 'Staging' ">
+              <a [href]="getRedirectURL(mbi)">
+                <img class="image" (click)="clickCount(mbi.ref_id)" [src]="mbi.image_url" /></a>
+              <div class="promotionName">
+                <a target="_blank">{{ getMediaBookItemType(mbi.type) | titlecase }}</a>
+              </div>
+              <div class="mediabook-info position-relative">
+                <div class="header">
+                  <div class="title cursor-pointer text-666 text-truncate">
+                    <ng-container *ngFor="let type of containType">
+                      <span *ngIf="mbi.type === type.type"><img [src]="type.value" alt="logo"></span>
+                    </ng-container>
+                    <a href="javascript:void(0)" title="{{mbi?.subject ? mbi?.subject : mbi?.title}}">
+                      {{ mbi?.subject ? mbi?.subject : mbi?.title }}
+                    </a>
+                  </div>
+                  <p class="description multi-truncate" *ngIf="mbi?.desc">{{mbi?.desc}}</p>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

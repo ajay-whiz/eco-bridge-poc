@@ -1,0 +1,1318 @@
+<% layout('layouts/list1');%>
+<!-- <script src="<%= admin_url %>plugins/highcharts/highcharts.js"></script>
+<script src="<%= admin_url %>plugins/highcharts/series-label.js"></script>
+<script src="<%= admin_url %>plugins/highcharts/exporting.js"></script>
+<script src="<%= admin_url %>plugins/highcharts/export-data.js"></script> -->
+
+<!-- <script src="https://code.highcharts.com/stock/highstock.js"></script>
+<script src="https://code.highcharts.com/stock/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/stock/modules/export-data.js"></script> -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/export-data.js"></script>
+
+<script src="<%= admin_url %>javascripts/imagechart.js"></script>
+<!-- custom scrollbar stylesheet -->
+<!-- <link rel="stylesheet" href="<%= admin_url %>stylesheets/jquery.mCustomScrollbar.css"> -->
+    <link rel="stylesheet" href="https://blueimp.github.io/Gallery/css/blueimp-gallery.min.css" />
+    <!-- CSS to style the file input field as button and adjust the Bootstrap progress bars -->
+    <link rel="stylesheet" href="/plugins/file-upload/css/jquery.fileupload.css" />
+    <link rel="stylesheet" href="/plugins/file-upload/css/jquery.fileupload-ui.css" />
+    <!-- CSS adjustments for browsers with JavaScript disabled -->
+    <noscript
+      ><link rel="stylesheet" href="/plugins/file-upload/css/jquery.fileupload-noscript.css"
+    /></noscript>
+    <noscript
+      ><link rel="stylesheet" href="/plugins/file-upload/css/jquery.fileupload-ui-noscript.css"
+    /></noscript>
+
+    <style type="text/css">
+        .fixed-table-container thead th .th-inner {
+            line-height: 15px;
+        }
+        .fixed-table-container .bs-checkbox .th-inner, .fixed-table-container thead th .th-inner {
+            padding: 9px 12px;
+        }
+        .checkbox label::after {
+            padding-left: 1px;
+        }
+        .sequencetable .checkbox label::after {
+            padding-left: 3px;
+        }
+        .checkbox {
+            padding-left: 0;
+        }
+        .sequencetable .checkbox {
+            padding-left: 20px;
+        }
+        .editTagsModal .bootstrap-tagsinput {
+            width: 100%;
+        }
+        .DTFC_LeftBodyLiner{
+            overflow: hidden !important;
+        }  
+        /* Absolute Center Spinner */
+    .loading {
+    position: fixed;
+    z-index: 999;
+    height: 2em;
+    width: 2em;
+    overflow: visible;
+    margin: auto;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    }
+
+    /* Transparent Overlay */
+    .loading:before {
+    content: '';
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.3);
+    }
+
+    /* :not(:required) hides these rules from IE9 and below */
+    .loading:not(:required) {
+    /* hide "loading..." text */
+    font: 0/0 a;
+    color: transparent;
+    text-shadow: none;
+    background-color: transparent;
+    border: 0;
+    }
+
+    .loading:not(:required):after {
+    content: '';
+    display: block;
+    font-size: 10px;
+    width: 1em;
+    height: 1em;
+    margin-top: -0.5em;
+    -webkit-animation: spinner 1500ms infinite linear;
+    -moz-animation: spinner 1500ms infinite linear;
+    -ms-animation: spinner 1500ms infinite linear;
+    -o-animation: spinner 1500ms infinite linear;
+    animation: spinner 1500ms infinite linear;
+    border-radius: 0.5em;
+    -webkit-box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.5) -1.5em 0 0 0, rgba(0, 0, 0, 0.5) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+    box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) -1.5em 0 0 0, rgba(0, 0, 0, 0.75) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+    }
+
+    /* Animation */
+
+    @-webkit-keyframes spinner {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+    }
+    @-moz-keyframes spinner {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+    }
+    @-o-keyframes spinner {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+    }
+    @keyframes spinner {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+    }    
+    </style>
+
+<!-- <div class="loading hide" id="spinner">Loading&#8230;</div> -->
+<div class="row">
+    <div class="col-sm-6"> 
+        <div class="d-flex justify-content-between align-items-center">
+        <h4 class="page-title text-uppercase">Experiences</h4>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/">ePam Home</a>
+            </li>
+            <li class="active">Experiences</li>
+        </ol>
+    </div>
+    
+  
+
+</div>
+<div class="col-sm-6"> 
+        <div class="d-flex flex-row align-items-center justify-content-end" style="gap: 10px;">                     
+            <small class="small_note">Click any column heading to sort contents.</small>        
+        </div>  
+        </div>
+
+</div>
+
+
+
+
+<div class="row mT30">
+    <div class="col-sm-12">                
+        <div>
+            <table class="table imagetableHeader no-border">
+                <thead>
+                    <tr>                        
+                        <!-- <th data-field="id" data-switchable="false" style="width: 110px;">
+                            <div class="btn-group">
+                                <div class="dropdown text-center dropdown_view_filter">
+                                    <a id="dLabel" type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown">
+                                        <span class="filterName">Views</span>
+                                        <span class="caret"></span>
+                                    </a>                                                                        
+                                    <ul class="dropdown-menu multi-level " role="menu" aria-labelledby="dropdownMenu">
+                                        <li><a href="javascript:void(0);" id="viewsFilterAll">All (default)</a></li>                                        
+                                        <li><a href="javascript:void(0);" id="viewsFilterStaging">Images - staging</a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterBanner"> Banners </a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterUsrImg" data-bs-toggle="modal" data-bs-target="#comingSoonPop" id="viewsFilterPro"> User images </a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterWithoutTitle">Images without Title</a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterXP"> XPs </a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterOrganic"> Organic images </a></li>
+                                        <li><a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#comingSoonPop" id="viewsFilterPro"> Pro Images  </a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterAdActive"> Active Ads </a></li>
+                                        <li><a href="javascript:void(0);" id="viewsFilterSplOffer" data-bs-toggle="modal" data-bs-target="#comingSoonPop" id="viewsFilterPro"> Special Offers (Pros) </a></li>                                        
+                                    </ul>
+                                </div>
+                            </div>  
+                        </th> -->
+                        <th style="width: 110px;">
+                            <div class="btn-group">
+                                <div class="dropdown text-center dropdown_view_filter">
+                                    <a id="dLabel" role="button" data-bs-toggle="dropdown" class="headerDropdown btn btn-success dropdown-toggle" data-bs-target="#" href="javascript:void(0);">
+                                        <span class="filterName">Bulk Actions</span>
+                                        <span class="caret"></span>
+                                    </a>
+                                    <ul class="dropdown-menu multi-level bulk_action" role="menu" aria-labelledby="dropdownMenu">                                 
+                                        <li class="px-2"> 
+                                            <ul class="bulk_action bulk_action_cate">
+                                              
+                                                <li><a class="editTags" href="javascript:void(0);" data-bs-target="#editTagsModal">Edit Internal Tags</a></li>
+                                                <li><a class="editExtTags" href="javascript:void(0);">Edit External Tags</a></li>
+                                                <li><a class="editIndustry" href="javascript:void(0);">Edit Industry</a></li>
+                                                <li><a class="editLabels" href="javascript:void(0);">Edit Labels</a></li>
+                                                <!-- <li><a class="editImageForm" href="javascript:void(0);">Edit Image Form</a></li> -->
+                                                <li><a class="setStatus" href="javascript:void(0);">Edit Image Status </a></li>
+                                                <li><a class="setAlerts" href="javascript:void(0);">Flag/Unflag Alerts </a></li>
+                                                <li><a class="deleteImages" href="javascript:void(0);">Delete Images</a></li>
+                                                <!-- <li><a class="imagesWithIssues" href="javascript:void(0);">Detect Issues</a></li> -->
+                                            </ul>
+                                        </li>
+                                        <!-- <li><a class="" href="javascript:void(0);"><b>Gallery</b></a>
+                                            <ul class="bulk_action bulk_action_cate">
+                                            <li><a href="/image/add">Add Images</a></li>
+                                            <li><a href="#createGallery" data-bs-toggle="modal" data-bs-target="#createGallery">Create Gallery </a></li>
+                                            </ul>
+                                        </li>   <li><a class="" href="javascript:void(0);"><b>Experience</b></a>
+                                            <ul class="bulk_action bulk_action_cate">
+                                                <li><a class="createExperience" href="#">Create Experience </a></li>
+                                                <li><a class="deleteExperience" href="#">Delete Experience </a></li>
+                                            </ul>
+                                        </li> -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </th>
+                        <th style="width: 110px;">
+                            <div class="btn-group">
+                                <div class="dropdown text-center dropdown_view_filter">
+                                    <a id="Usertype" role="button" data-bs-toggle="dropdown" class="headerDropdown btn btn-success dropdown-toggle" data-bs-target="#" href="javascript:void(0);">
+                                        <span class="filterName">User type</span>
+                                        <span class="caret"></span>
+                                    </a>                            
+                                    <ul class="dropdown-menu multi-level user-type" id="userType" role="menu" aria-labelledby="dropdownMenu">
+                                        <li><a href="#" class="dropdown-option active" data-value="all" >All</a></li>
+                                        <li><a href="#" class="dropdown-option" data-value="pros">Pros</a></li>
+                                        <li><a href="#" class="dropdown-option" data-value="users">Users</a></li>
+                                        <li><a href="#" class="dropdown-option" data-value="ops">Ops team</a></li>                                        
+                                    </ul>
+                                </div>  
+                            </div>                      
+                        </th>
+                        <th style="width: 110px;">
+                            <div class="btn-group">
+                                <div class="dropdown text-center dropdown_view_filter">
+                                    <a id="imagestatus" role="button" data-bs-toggle="dropdown" class="headerDropdown btn btn-success dropdown-toggle" data-bs-target="#" href="javascript:void(0);">
+                                        <span class="filterName">Image type</span>
+                                        <span class="caret"></span>
+                                    </a>                            
+                                    <ul class="dropdown-menu multi-level image-type" id="img_status" role="menu" aria-labelledby="dropdownMenu">
+                                        <li><a href="#" class="dropdown-option active" data-value="all">All</a></li>
+                                        <li><a href="#" class="dropdown-option" data-value="Staging">Staging</a></li>
+                                        <li><a href="#" class="dropdown-option" data-value="Published">Final</a></li>
+                                    </ul>
+                                </div>  
+                            </div>                      
+                        </th>
+                        <th style="width: 150px;">
+                            <div class="btn-group">
+                                <div class="dropdown text-center dropdown_view_filter">
+                                    <a id="imageaspectratio" role="button" data-bs-toggle="dropdown" class="headerDropdown btn btn-success dropdown-toggle" data-bs-target="#" href="javascript:void(0);">
+                                        <span class="filterName">Image aspect ratio</span>
+                                        <span class="caret"></span>
+                                    </a>                            
+                                    <ul class="dropdown-menu multi-level image-ratio" id="is_banner" role="menu" aria-labelledby="dropdownMenu">
+                                        <li><a href="#"  class="dropdown-option active" data-value="all">All</a></li>
+                                        <li><a href="#"  class="dropdown-option " data-value="2">Standard</a></li>
+                                        <li><a href="#"  class="dropdown-option " data-value="1">Banners</a></li>
+                                        <li class="text-999 px-1"> Vertical </li>
+                                    </ul>
+                                </div>  
+                            </div>                      
+                        </th>                        
+                        <!--<th data-ftname="space" class="ft_hideshow">&nbsp;</th>
+                        <th data-ftname="controls" class="ft_hideshow">&nbsp;</th>
+                        <th data-ftname="metrics" class="ft_hideshow">
+                            <div class="dropdown">
+                                <a id="dLabel" role="button" data-bs-toggle="dropdown" class="headerDropdown" data-bs-target="#" href="javascript:void(0);"  >
+                                    Metrics <span class="caret"></span>
+                                </a>
+                                <ul class="dropdown-menu multi-level" role="menu" aria-labelledby="dropdownMenu">
+                                    <li class="dropdown-submenu">
+                                        <a tabindex="-1" href="#">Data</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a tabindex="-1" href="javascript:void(0)" class="Last24HrsData">Last 24 Hours
+                                                </a></li>
+                                            <li class="dropdown-submenu">
+                                                <a href="#">Custom</a>
+                                                <ul class="dropdown-menu dtpickr_ul" style="padding: 0;" >
+                                                    <li>
+                                                        <div class="input-group">
+                                                          <div id="datepicker-inline">  
+                                                            <div id="daterangepicker-inline">
+                                                                <input type="text" name="date_range" id="date_range">
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                </ul>
+                                            </li>
+                                        
+                                        </ul>
+                                    </li> 
+                                    <li>                                        
+                                        <a href="javascript:void(0)"  onclick="showSeriesGraph()">Graph</a>
+                                    </li>                                    
+                                </ul>
+                            </div>
+                        </th>
+                        <th data-ftname="experience" class="ft_hideshow text-center">Experience</th> -->
+                        <th style="width: 130px;" data-ftname="" class="ft_create_all_filter text-center">
+                            <a class="btn btn-secondary">Reset</a> 
+                        </th>
+                        <!-- <th data-ftname="" class="ft_create_all_filter text-center">Reset </th> -->
+                        <th class="text-right" style="padding: 0 5px !important;">
+                            <div class="searchbox">
+                                <button class="searchBtn" id="searchBox1"><i class="icon-magnifier"></i></button>
+                                <input type="text" name="searchBox" id="searchBox" class="form-control rounded-4" placeholder="Search...">                                
+                            </div>
+                        </th>                        
+                        <th style="width: 100px;padding: 0 !important;" class="text-right" style="background-color: #fff">
+                            <!-- <span>Scope of Search</span> -->
+                            <select class="" id="multi-select-demo" multiple="multiple">                                
+                                <option value="all" selected>All (fields)</option>
+                              <!--  <option value="title" selected>Title</option>-->
+                                <option value="subject" selected>Subject</option>
+                                   <!--<option value="file_name" selected>File Name</option>-->
+                                <option value="tags" selected>Internal-Tags</option>
+                                <option value="tag_external" selected>External-Tags</option>
+                                  <!-- <option value="labels" selected>Labels</option>
+                                <option value="author" selected>Author</option>-->
+                                <option value="description" selected>Description</option>
+                               <!-- <option value="comments" selected>Comments</option>   -->
+                                <option value="notes" selected style="min-width: 150px;">Notes</option>
+                                <option value="image_id" selected>Image ID</option>
+                                <option value="industry" selected>Industry</option>
+                                <option value="pro_category" selected>Pro category</option>
+                                <option value="pro_sub_category" selected>Pro sub-category</option>
+                                <option value="pro_business_name" selected>Pro business name</option>                                
+                            </select>                            
+                        </th>
+                        <th style="width: 130px; padding: 0 5px !important;">
+                            <a class="btn btn-dark" href="">Reset filters</a> 
+                        </th>
+                    </tr>
+                    <tr style="border-color:white;">
+                        <td> <label style="font-size: 12px;">Selected: <span class="img_count">0</span></label> </td>
+                        <td>
+                            <label style="font-size: 12px;"><span id="userValue"></span></label>
+                        </td>
+                        <td>
+                            <label style="font-size: 12px;"><span id="imageValue"></span></label>
+                        </td>
+                        <td>
+                            <label style="font-size: 12px;"><span id="ratioValue"></span></label>
+                        </td>
+                        <td> </td>
+                        <td></td>
+                        <td> </td>
+                        <td> </td>
+                    </tr>
+                </thead>
+
+            </table>
+          
+            <div class="table-responsive1 images-table imagexpsTable" id="scroll-div2">
+                <table id="datatable-images-list" data-page-size="10" class=" table table-striped table-bordered table-images-list" data-userid='<%= user_id %>' data-isgallery='<%= isgallery %>'>
+                <!-- <table id="datatable-images-list" data-bs-toggle="table" data-page-size="10" class=" dataTable slimscrollX display" data-userid='<%= user_id %>' data-isgallery='<%= isgallery %>'> -->
+                    <thead>
+                        <tr>
+                            <!-- <th>S.No</th> -->
+                            <th width="50" class="bs-checkbox " data-field="0" tabindex="0" style="text-align:center;" >
+                                <input id="ckbCheckAll" name="checkAll" type="checkbox" class="checkAllCls checkAll">
+                                <!-- <div class="dropdown dropdown-arrow">
+                                    <a id="dLabel" role="button" data-bs-toggle="dropdown" class="headerDropdown checkbox_type_caret" data-bs-target="#" href="javascript:void(0);"  >
+                                        <span class="caret"></span>
+                                    </a>
+                                    <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu">
+                                        <li><a href="javascript:void(0);" class="checkbox_type" data-val="all">All</a></li>
+                                        <li><a href="javascript:void(0);" class="checkbox_type" data-val="none"> None </a></li>
+                                        <li><a href="javascript:void(0);" class="checkbox_type" data-val="selected"> Selected </a></li>
+                                    </ul>
+                                </div> -->
+                            </th>
+                            <th width="60">Edit</th>
+                            <th width="120">Image</th>
+                            <th width="130" style="text-align: left;">Image ID</th>                            
+                            <th width="130" class="text-left">Copy URL</th> 
+                            <th width="130">
+                                <select id="status_drop_head">
+                                    <option value="">Status</option>
+                                    <option value="Staging">Staging</option>
+                                    <option value="Published" <% if(is_gallery_add) { %> selected <% } %>>Published</option>
+                                    <option value="Archived">Archived</option>
+                                 </select>
+                            </th> 
+                            <th width="300" class="text-left" style="min-width: 300px;">Subject</th>
+                            <th width="350" class="text-left" style="min-width: 450px;">Description</th>  
+                            <th width="100" class="text-center">Alert</th>   
+                            <th width="300" class="text-left" style="min-width: 300px;">Notes</th>    
+                            <th width="125" class="text-left" style="min-width: 100px;">Type</th>                
+                            <th width="200" class="text-left" style="min-width: 200px;">Pro Name</th>
+                           <!--- th class="text-left wth-125">Pro Type</th>-->
+                            <th width="125" class="text-left" style="min-width: 180px;">Industry</th>
+                            <th width="125" class="text-left" style="min-width: 180px;">Category</th>
+                            <th width="125" class="text-left" style="min-width: 180px;">Subcategory</th>                           
+                            <th width="125" class="text-left" style="min-width: 180px;">User ID</th>
+                            <th width="125" class="text-left">User name</th>                                                        
+                            <th width="125" class="text-left">Tags-Internal</th>
+                            <th width="125" class="text-left">Tags-External</th>
+                            <th width="125">Banner</th>
+                            <th width="125" style="min-width: 180px;">Added (PST)</th>                             
+                            <th width="125" class="text-left">Type</th>
+                            <th width="125" class="text-left">Size (MB)</th>                                                    
+                            <!-- <th>Image Status</th> -->                                                       
+                            <th width="125" class="text-center">Ad Campaign</th>                                                       
+                        </tr>
+                    </thead>
+                    <tbody> 
+                    </tbody>
+                </table>       
+            </div>      
+
+            <input type="hidden" name="gallery_title" id="gallery_title" value="">
+            <input type="hidden" name="is_banner" id="is_banner" value="">
+            <input type="hidden" name="is_xp" id="is_xp" value="<%= is_xp %>">
+            <input type="hidden" name="is_organic" id="is_organic" value="">
+            <input type="hidden" name="is_adactive" id="is_adactive" value="">
+            <input type="hidden" name="start_date" id="start_date" value="">
+            <input type="hidden" name="end_date" id="end_date" value="">
+            <input type="hidden" name="is_last_day" id="is_last_day" value="">
+            <input type="hidden" name="is_gallery_add" id="is_gallery_add" value="<%= is_gallery_add%>">
+            <input type="hidden" name="gallery_id" id="gallery_id" value="<%= gallery_id%>">
+
+            <div class="gallerySteps" id="gallerySteps2" style="display: none;">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <button type="button" class="btn btn-outline-secondary modalBtns waves-effect waves-light backStep2">Back</button>
+                        </div>
+                        <div class="col-xs-6 text-center gallerySliderTitlefoot"></div>
+                        <div class="col-xs-3">
+                            <div class="text-right">
+                                <button type="button" class="btn btn-primary modalBtns waves-effect waves-light createGalleryNext2">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <%
+            if(is_gallery_add) {
+            %>
+
+            <div class="gallerySteps" id="gallerySteps2">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <a href="/gallery/edit/<%= gallery_id%>" type="button" class="btn btn-outline-secondary modalBtns waves-effect waves-light">Back</a>
+                        </div>
+                        <div class="col-xs-6 text-center gallerySliderTitlefoot">
+                            <p>Add More Images<p> 
+                        </div>
+                        <div class="col-xs-3">
+                            <div class="text-right">
+                                <button type="button" class="btn btn-primary modalBtns waves-effect waves-light addImagesToGallery">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <%
+            }
+            %>
+        </div>        
+        <div class="gallerySteps" id="gallerySteps3" style="display: none;">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xs-3">
+                        <button type="button" class="btn btn-outline-secondary modalBtns waves-effect waves-light backStep3">Back</button>
+                    </div>
+                    <div class="col-xs-6 text-center">
+                        <p>Use checkboxes to include/exclude images. Drag and drop to re-sequence them: Step 3 of 4</p>  
+                    </div>
+                    <div class="col-xs-3">
+                        <div class="text-right">
+                            <!-- <button type="button" data-bs-toggle="modal" data-bs-target="#viewGallery"  class="btn modalBtns waves-effect waves-light m-r-15">View Gallery</button> -->
+                            <button type="button"  class="btn btn-primary modalBtns waves-effect waves-light m-r-15 showGallery" >View Gallery</button>
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#sequenceImg" class="btn btn-primary modalBtns waves-effect waves-light save-gallery">save</button>                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>  
+</div>
+
+<div id="editTagsModal" class="modal fade notesModal editTagsModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Edit internal tags </h4>
+                </div>
+                <div class="modal-body">
+                    <label>Tags</label>
+                    <div class="form-group">
+                        <input id="tagPlaces" type="text" class="form-control" required name="tags" data-role="tagsinput" placeholder="Tags" >
+                        <span class="error_span">Please add some tags!</span>
+                    </div> 
+                </div>
+                <div class="modal-footer">
+                    <div class="text-right">
+                        <button type="button" class="btn btn-secondary modalBtns waves-effect savetagsCancel me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary waves-effect waves-light savetagsSubmit">Submit</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="editExtTagsModal" class="modal fade notesModal editTagsModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Edit external tags </h4>
+                </div>
+                <div class="modal-body">
+                    <label>Tags</label>
+                    <div class="form-group"> 
+                        <input id="tagExtPlaces" type="text" class="form-control" required name="tags" data-role="tagsinput" placeholder="Tags" >
+                        <span class="error_span">Please add some tags!</span>
+                    </div> 
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect savetagsCancel me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light saveExtTagsSubmit">Submit</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="editLabelsModal" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Edit Labels </h4>
+                </div>
+                <div class="modal-body">
+                    <label>Label</label>
+                    <div class="form-group">
+                        <input id="labels" type="text" class="form-control" required name="labels" placeholder="Label" >
+                        <span class="error_span">Please add label!</span>
+                    </div> 
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect savelabelsCancel me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light savelabelsSubmit" >Submit</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="deleteImagesPop" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Delete Images </h4>
+                </div>
+                <div class="modal-body">
+                    Are you sure, you want to delete selected images?
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light deleteNow">Delete</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="resetImagesPop" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Set/Reset Alert </h4>
+                </div>
+                <div class="modal-body">
+                    
+                    <div class="form-group">
+                        <label>Select new setting:</label>
+                        <div class="form-group">
+                            <select class="form-select" data-style="btn-white" id="flag_val" name="flag_val">
+                                    <option value="Y">On</option>
+                                    <option value="N">Off</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect me-3" data-bs-dismiss="modal" >Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light resetNow">Submit</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="editIndustryPop" class="modal fade notesModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Edit Industry </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Industry</label>
+                        <div class="form-group">
+                            <select class="form-select" data-style="btn-white" id="edit_industry_pop" name="edit_industry_pop">
+                                <option value="">Select Industry</option>
+                                <option value="Beauty & Anti-aging">Beauty & Anti-aging</option>
+                                <option value="Healthy Eating, Nutrition & Weight Loss">Healthy Eating, Nutrition & Weight Loss</option>
+                                <option value="Wellness Tourism (spa and wellness)">Wellness Tourism (spa and wellness)</option> 
+                                <option value="Fitness & Mind-Body">Fitness & Mind-Body</option> 
+                                <option value="Preventative & Personalized Medicine and Public Health">Preventative & Personalized Medicine and Public Health</option> 
+                                <option value="Alternative & Complementary Medicine">Alternative & Complementary Medicine</option> 
+                                <option value="Wellness Lifestyle Real Estate">Wellness Lifestyle Real Estate</option> 
+                                <option value="Spa Industry">Spa Industry</option> 
+                                <option value="Thermal/Mineral Springs">Thermal/Mineral Springs</option> 
+                                <option value="Workplace Wellness">Workplace Wellness</option> 
+                            </select>
+                            <span class="error_span">Please select industry!</span>
+                        </div>
+                    </div>  
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect me-3" data-bs-dismiss="modal" >Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light updateIndustry" >Update</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+<!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="statusImagesPop" class="modal fade notesModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Change Status </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Image Status</label>
+                        <div class="form-group">
+                            <select class="form-select" data-style="btn-white" id="imgage_status_pop" name="imgage_status_pop">
+                                <option value="" >Select Status</option>
+                                <option value="Staging" >Staging</option>
+                                <option value="Published" >Published</option>
+                                <option value="Archived" >Archived</option>
+                                <option value="Hidden" >Hidden</option>
+                            </select>
+                            <span class="error_span">Please select status!</span>
+                        </div>
+                    </div>  
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light statusChangeNow">Update</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+<!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="saveGallSuccess" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Success </h4>
+                </div>
+                <div class="modal-body">
+                    Gallery Saved successfully!
+                </div>
+                <div class="modal-footer">
+                    <div class="text-center">
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light" data-bs-dismiss="modal">Okay</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+    
+<div id="createGallery" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">New Gallery: Step 1 of 4 </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="text" id="gallery_title_pop" name="gallery_title_pop" placeholder="Type Gallery Name here..." required class="form-control">
+                        <span class="error_span">Please add gallery Name!</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="text-right">
+                        <button type="button" class="btn btn-secondary modalBtns waves-effect cancelCreateGallery me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary modalBtns waves-effect waves-light createGalleryNext1">Next</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="sequenceImg" class="modal fade notesModal sequenceModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <table class="table sequencetable dataTable">
+                        <thead>
+                            <tr> 
+                                <th>
+                                    <div class="checkbox checkbox-custom">
+                                        <input id="ckbCheckAll2" class="checkAll2" name="checkAll2" type="checkbox" checked="checked">
+                                        <label for="ckbCheckAll2">
+                                        </label>
+                                    </div>
+                                </th> 
+                                <th>
+                                    Image
+                                </th> 
+                                <th>Sequence</th> 
+                                <th> &nbsp; </th> 
+                            </tr>
+                        </thead>
+                        <tbody class="sequenceImgTBody">
+                            <!-- <tr> 
+                                <td>
+                                    <div class="checkbox checkbox-custom">
+                                        <input id="checkbox11" type="checkbox" checked="">
+                                        <label for="checkbox11">
+                                        
+                                        </label>
+                                    </div>
+
+                                </td> 
+                                <td>
+                                    <img src="assets/images/gallery.png" alt="">
+                                </td> 
+                                <td>1 of 5</td> 
+                                <td>Header</td> 
+                            </tr>...
+                             -->
+                        </tbody>
+                    </table>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="viewGallery" class="modal fade notesModal viewgalleryModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header gallerySliderTitle">
+                Gallery [Title]
+            </div>  
+            <div class="modal-body">
+                <!-- START carousel-->
+                <div id="carousel-example-captions" data-bs-ride="carousel" class="carousel slide">
+                    <div role="listbox" class="carousel-inner gallerySlider">
+                        <div class="item active">
+                            <img src="/images/gallery-large.png" alt="First slide image"  width="100%">
+                        </div>
+                        <div class="item">
+                            <img src="/images/gallery-large-1.png" alt="Second slide image"  width="100%">
+                        </div>
+                    </div>
+                    <a href="#carousel-example-captions" role="button" data-bs-slide="prev" class="left carousel-control"> <span aria-hidden="true" class="icon-arrow-left"></span> <span class="sr-only">Previous</span> </a>
+                    <a href="#carousel-example-captions" role="button" data-bs-slide="next" class="right carousel-control"> <span aria-hidden="true" class="icon-arrow-right"></span> <span class="sr-only">Next</span> </a>
+                </div>
+                <!-- END carousel-->
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="editExperienceModal" class="modal fade notesModal"  tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" id="myModalLabel">Create Experience </h4>
+                </div>
+                <div class="modal-body">
+                    <label>Subject</label>
+                    <div class="form-group">
+                        <input id="subject" type="text" class="form-control" required name="subject" placeholder="Subject">
+                        <span class="error_span subject" >The subject field is required.</span>
+                    </div> 
+                    <label>Description</label>
+                    <div class="form-group">
+                            <textarea placeholder="Descriptions" class="form-control" required id="description" name="description"></textarea>
+                        <span class="error_span description" >The description field is required.</span>
+                    </div> 
+                </div>
+                <div class="modal-footer">
+                    <div class="text-end">
+                        <button type="button" class="btn modalBtns btn-secondary waves-effect savelabelsCancel me-3" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light saveExpSubmit">Submit</button>
+                    </div>
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<div id="addImagesModal" class="modal fade"  tabindex="-1" role="dialog"  aria-hidden="true">
+    <div class="">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close addImageDone" data-bs-dismiss="modal" aria-hidden="true"><i class="md md-close"></i></button>
+                    <h4 class="modal-title" >Upload Images </h4>
+                </div>
+                <div class="modal-body">
+                    <!-- The file upload form used as target for the file upload widget -->
+                    <form
+                    id="fileupload"
+                    action="https://jquery-file-upload.appspot.com/"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    >
+                    <!-- Redirect browsers with JavaScript disabled to the origin page -->
+                    <noscript
+                        ><input
+                        type="hidden"
+                        name="redirect"
+                        value="https://blueimp.github.io/jQuery-File-Upload/"
+                    /></noscript>
+                    <!-- The fileupload-buttonbar contains buttons to add/delete files and start/cancel the upload -->
+                    <div class="row fileupload-buttonbar">
+                        <div class="col-lg-12">
+                        <!-- The fileinput-button span is used to style the file input field as button -->
+                        <span class="btn btn-success fileinput-button">
+                            <i class="glyphicon glyphicon-plus"></i>
+                            <span>Add files...</span>
+                            <input type="file" id="picture_image_input" name="files[]" multiple />
+                        </span>
+                        <button type="submit" class="btn btn-primary start fileinput-Supload">
+                            <i class="glyphicon glyphicon-upload"></i>
+                            <span>Start upload</span>
+                        </button>
+                        <button type="reset" class="btn btn-warning cancel">
+                            <i class="glyphicon glyphicon-ban-circle"></i>
+                            <span>Cancel upload</span>
+                        </button>
+                        
+                        
+                        <!-- The global file processing state -->
+                        <span class="fileupload-process"></span>
+                        </div>
+                        <!-- The global progress state -->
+                        <div class="col-lg-12 fileupload-progress fade">
+                        <!-- The global progress bar -->
+                        <div
+                            class="progress progress-striped active"
+                            role="progressbar"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                        >
+                            <div
+                            class="progress-bar progress-bar-success"
+                            style="width:0%;"
+                            ></div>
+                        </div>
+                        <!-- The extended global progress state -->
+                        <div class="progress-extended">&nbsp;</div>
+                        </div>
+                    </div>
+                    <!-- The table listing the files available for upload/download -->
+                    <table role="presentation" class="table table-striped">
+                        <tbody class="files addImageTbody"></tbody>
+                    </table>
+                    </form>
+                    
+                    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js" integrity="sha384-xBuQ/xzmlsLoJpyjoggmTEz8OWUFM0/RC5BsqQBDX2v5cMvDHcMakNTNrHIW2I5f" crossorigin="anonymous" ></script> -->
+                </div>
+                <div class="modal-footer">
+                    <!-- <div class="text-center"> -->
+                        <button type="button" class="btn modalBtns btn-primary waves-effect waves-light addImageDone" data-bs-dismiss="modal" >Done</button>
+                    <!-- </div> -->
+                </div>
+            </div><!-- /.modal-content -->
+        </div>
+    </div>
+    <!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- custom scrollbar plugin -->
+<!-- <script src="<%= admin_url %>javascripts/jquery.mCustomScrollbar.concat.min.js"></script> 
+-->
+
+
+
+<script src="/plugins/file-upload/js/vendor/jquery.ui.widget.js"></script>
+<!-- The Templates plugin is included to render the upload/download listings -->
+<script src="https://blueimp.github.io/JavaScript-Templates/js/tmpl.min.js"></script>
+<!-- The Load Image plugin is included for the preview images and image resizing functionality -->
+<script src="https://blueimp.github.io/JavaScript-Load-Image/js/load-image.all.min.js"></script>
+<!-- The Canvas to Blob plugin is included for image resizing functionality -->
+<script src="https://blueimp.github.io/JavaScript-Canvas-to-Blob/js/canvas-to-blob.min.js"></script>
+
+<!-- blueimp Gallery script -->
+<script src="https://blueimp.github.io/Gallery/js/jquery.blueimp-gallery.min.js"></script>
+<!-- The Iframe Transport is required for browsers without support for XHR file uploads -->
+<script src="/plugins/file-upload/js/jquery.iframe-transport.js"></script>
+<!-- The basic File Upload plugin -->
+<script src="/plugins/file-upload/js/jquery.fileupload.js"></script>
+<!-- The File Upload processing plugin -->
+<script src="/plugins/file-upload/js/jquery.fileupload-process.js"></script>
+<!-- The File Upload image preview & resize plugin -->
+<script src="/plugins/file-upload/js/jquery.fileupload-image.js"></script> 
+<!-- The File Upload validation plugin -->
+<script src="/plugins/file-upload/js/jquery.fileupload-validate.js"></script>
+<!-- The File Upload user interface plugin -->
+<script src="/plugins/file-upload/js/jquery.fileupload-ui.js"></script>
+<!-- The main application script -->
+<script src="/plugins/file-upload/js/demo.js"></script>
+
+<!-- The blueimp Gallery widget -->
+<div
+    id="blueimp-gallery"
+    class="blueimp-gallery blueimp-gallery-controls"
+    data-filter=":even"
+>
+    <div class="slides"></div>
+    <h3 class="title"></h3>
+    <a class="prev">‹</a>
+    <a class="next">›</a>
+    <a class="close">×</a>
+    <a class="play-pause"></a>
+    <ol class="indicator"></ol>
+</div>
+<!-- The template to display files available for upload -->
+<script id="template-upload" type="text/x-tmpl">
+    {% for (var i=0, file; file=o.files[i]; i++) { %}
+        <tr class="template-upload fade">
+            <td>
+                <span class="preview"></span>
+            </td>
+            <td style="width:45%">
+                {% if (window.innerWidth > 480 || !o.options.loadImageFileTypes.test(file.type)) { %}
+                    <p class="name">{%=file.name%}</p>
+                {% } %}
+                <strong class="error text-danger"></strong>
+            </td>
+            <td style="width:20%">
+                <p class="size">Processing...</p>
+                <div class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar progress-bar-success" style="width:0%;"></div></div>
+            </td>
+            <td>
+                {% if (!o.options.autoUpload && o.options.edit && o.options.loadImageFileTypes.test(file.type)) { %}
+                <button class="btn btn-success edit" data-index="{%=i%}" disabled>
+                    <i class="glyphicon glyphicon-edit"></i>
+                    <span>Edit</span>
+                </button>
+                {% } %}
+                {% if (!i && !o.options.autoUpload) { %}
+                    <button class="btn btn-primary start"  style="display:none"  disabled>
+                        <i class="glyphicon glyphicon-upload"></i>
+                        <span>Start</span>
+                    </button>
+                {% } %}
+                {% if (!i) { %}
+                    <button class="btn btn-warning cancel">
+                        <i class="glyphicon glyphicon-ban-circle"></i>
+                        <span>Cancel</span>
+                    </button>
+                {% } %}
+            </td>
+        </tr>
+    {% } %}
+</script>
+
+<!-- The template to display files available for download -->
+<script id="template-download" type="text/x-tmpl">
+    {% for (var i=0, file; file=o.files[i]; i++) { %}
+        <tr class="template-download fade">
+            <td>
+                <span class="preview">
+                    {% if (file.thumbnailUrl) { %}
+                        <a href="{%=file.url%}" title="{%=file.name%}" download="{%=file.name%}" ><img src="{%=file.thumbnailUrl%}" width="100"></a>
+                    {% } %}
+                </span>
+            </td>
+            <td style="width:45%">
+                {% if (window.innerWidth > 480 || !file.thumbnailUrl) { %}
+                    <p class="name">
+                        {% if (file.url) { %}
+                            <a href="{%=file.url%}" title="{%=file.name%}" download="{%=file.name%}" {%=file.thumbnailUrl?'data-gallery':''%}>{%=file.name%}</a>
+                        {% } else { %}
+                            <span>{%=file.name%}</span>
+                        {% } %}
+                    </p>
+                {% } %}
+                {% if (file.error) { %}
+                    <div><span class="label label-danger">Error</span> {%=file.error%}</div>
+                {% } %}
+            </td>
+            <td style="width:20%">
+                <span class="size">{%=o.formatFileSize(file.size)%}</span>
+            </td>
+            <td>
+                
+            </td>
+        </tr>
+    {% } %}
+</script>
+
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#multi-select-demo').multiselect({ allSelectedText: 'Search fields',
+        buttonText: function (options) {
+            if (options.length == 10) {
+             return 'Search fields (10)';
+         }else{
+            
+             var selected = 0;
+             options.each(function () {
+                 selected += 1;
+                });
+                if(selected==10)
+                return '10 selected';
+                else
+                return selected==0?'Select filters':'Filters: '+((selected===9?(selected-1):selected));
+            }
+        }
+        
+    });
+      /*for speed abid
+	  var ft_hideshow_local = localStorage.getItem("ft_hideshow_local");
+        if(ft_hideshow_local) {
+            $('.ft_hideshow').each(function(){
+                var ftname = $(this).attr('data-ftname');
+                if(ft_hideshow_local == ftname) {
+                    $(this).addClass('activate');
+                } 
+            });
+        }*/
+    });
+    $(document).on('change', '.multiselect-container :checkbox:first', function() {
+        $('#multi-select-demo').multiselect(this.checked ? 'selectAll' : 'deselectAll').multiselect('refresh');
+    });
+    $(document).on('change', '.multiselect-container :checkbox', function() {
+        if(this.checked) {
+            if($('.multiselect-container :checkbox:checked').length  == ($('.multiselect-container :checkbox').length - 1)) {
+                if(!$('.multiselect-container :checkbox:first').checked) {
+                    $('.multiselect-container :checkbox:first').prop("checked",true);
+                    $('.multiselect-selected-text').html('Filters: 12');
+                    var dataid = 'all';
+                    var selectArr = $('#multi-select-demo').val();
+                    var idx = $.inArray(dataid, selectArr);
+                    if (idx == -1) {
+                        selectArr.push(dataid);
+                    } 
+                    $('#multi-select-demo').val(selectArr);
+                }
+            }
+        } else {
+            $('.multiselect-container :checkbox:first').prop("checked",false);
+            
+            var dataid = 'all';
+            var selectArr = $('#multi-select-demo').val();
+            var idx = $.inArray(dataid, selectArr);
+            if (idx == -1) {
+              // selectArr.push(dataid);
+            } else {
+              selectArr.splice(idx, 1);
+            }
+            $('#multi-select-demo').val(selectArr);
+            
+        }
+    });
+</script>
+
+<script type="text/javascript">
+
+$(function() {
+
+
+    window.onbeforeunload = function() {
+        var selected_checkboxs = $('.checkBoxClass:checked').map(function(){
+            return $(this).val();
+        });
+        var checkIds = selected_checkboxs.get();
+        if(checkIds.length > 0) {
+            if(($('.modal').hasClass('in') || $('#gallerySteps2').is(':visible')) && ($('#alertPop').is(':visible') == false) ) {
+                return "Changes you made have not been saved. Are you sure you want to Cancel?";
+            } else {
+                return void (0); 
+            }
+        } else if($('#gallerySteps2').is(':visible')){
+            return "Changes you made have not been saved. Are you sure you want to Cancel?";
+        } else {
+            return void (0);
+        }
+    };
+    
+    // $("#date_range").daterangepicker({ }, function(start, end, label) {
+        
+    //     var start_date = start.format('YYYY-MM-DD');
+    //     var end_date = end.format('YYYY-MM-DD');
+    //     $('#start_date').val(start_date);
+    //     $('#end_date').val(end_date);
+    //     var clicks = $('#clicks_filter').val();
+    //     var views = $('#views_filter').val();
+    //     var qryStr = '';
+    //     if( $('#is_banner').val() == '1' ) {
+    //         qryStr = qryStr + '&is_banner=1';
+    //     } 
+    //     if( $('#is_organic').val() == '1' ) {
+    //         qryStr = qryStr + '&is_organic=1';
+    //     } 
+    //     if( $('#is_adactive').val() == '1' ) {
+    //         qryStr = qryStr + '&is_adactive=1';
+    //     } 
+    //     var searchString = $('#searchBox').val();
+    //     if(searchString != '') {
+    //         var search_criteria = $('#multi-select-demo').val();
+    //         var search_criteria = search_criteria.join('_');
+    //         qryStr = qryStr + '&search_criteria='+search_criteria+'&search_string='+searchString;
+    //     }
+    //     $('#is_last_day').val('');
+    //     $('#datatable-images-list').DataTable().ajax.url("/image/imagesajax?user_id="+$("#datatable-images-list").attr('data-userid')+'&is_gallery='+$("#datatable-images-list").attr('data-isgallery')+'&start_date='+start_date+'&end_date='+end_date+qryStr).load();
+    // });
+
+    // code for drag and drop for image sequence while create gallery
+    var fixHelperModified = function(e, tr) {
+        var $originals = tr.children();
+        var $helper = tr.clone();
+        $helper.children().each(function(index) {
+            $(this).width($originals.eq(index).width())
+        });
+        return $helper;
+    },
+    updateIndex = function(e, ui) {
+        var count = $('td.td_counts_seq', ui.item.parent()).length;
+        $('td.td_counts_seq', ui.item.parent()).each(function (i) {
+            var current_count = i+1;
+            $(this).html(current_count + ' of ' + count);
+        });
+        $(".td_header_img").text('');
+        $(".td_header_img").first().text('Header');
+    };
+
+    // $("tbody.sequenceImgTBody").sortable({
+    //     items: " tr",
+    //     appendTo: "parent",
+    //     helper: fixHelperModified,
+    //     stop: updateIndex
+    // }).disableSelection();
+
+});
+$( document ).ready(function() {
+
+    /* if($('#is_gallery_add').val() == "true") {
+        $('.checkBoxClass').map(function(){
+            var selected_status = $(this).closest('tr').find('td>div.img_status_td').text();
+            if(selected_status && selected_status != 'Published') {
+                $(this).prop("checked", false);
+                $(this).prop("disabled", true);
+            }
+        });
+    }
+    */
+
+    /* $("#scroll-div2").mCustomScrollbar({
+        axis:"yx",
+        scrollButtons:{enable:true},
+        theme:"3d",
+        scrollbarPosition:"outside",
+        autoExpandScrollbar:true        
+    });
+ */
+});
+$(document).on("click",".image-popup",function(e){
+    e.preventDefault();
+    var img = $(this).attr('href'); 
+    $.magnificPopup.open({ 
+        type: 'image',
+        closeOnContentClick: true,
+        mainClass: 'mfp-fade',
+        items:{
+            src: img
+        },
+        gallery: {
+            enabled: false,
+            navigateByImgClick: true,
+            preload: [0, 1]
+        }
+    });
+});
+$(document).on("click",".addImageDone",function(){
+    $.ajax({
+        url:'/image/remove-temp-image',
+        type:'POST', 
+        data:{}, 
+        success:function(response){
+            location.reload();
+        }
+    });
+    location.reload();
+});
+function copyUrl(obj) {
+    var ele = obj.closest(".view-dropdown");
+    ele.classList.add("show-tooltip");
+    setTimeout(() => {
+        ele.classList.remove("show-tooltip");
+    }, 1000);
+  var element = event.target;
+  var imageUrl = element.getAttribute("value");
+  var tempTextarea = document.createElement("textarea");
+  tempTextarea.value = imageUrl;
+  document.body.appendChild(tempTextarea);
+  tempTextarea.select();
+  document.execCommand("copy");
+  document.body.removeChild(tempTextarea);
+}
+</script>

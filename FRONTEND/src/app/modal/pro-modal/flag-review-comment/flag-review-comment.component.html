@@ -1,0 +1,25 @@
+<div class="alert-popup report-inapp-modal">
+  <div class="popup-header">
+    <h4 class="popup-title">Report Inappropriate Content</h4>
+  </div>
+  <div class="popup-body text-start">
+    <p>Use 'Spam' and 'Offensive' to tag the message. Select 'Enter text' to type in a description.</p>
+    <div class="flag_wrapper">
+      <ul class="flag-tab">
+        <li *ngFor="let item of flagTab" [ngClass]="{'active': item.value === currentItem}" class="pointer-events">
+          <a (click)="getItem(item.value)" (mouseover)="currentItem = item.value">{{item.lable}}</a>
+        </li>
+      </ul>
+      <div id="enter_text_area">
+        <form [formGroup]="flagForm">
+          <textarea class="form-control flag_textarea" rows="3" placeholder="Reason for reporting this content" id="flag_textArea"
+            formControlName="complainText" [ngClass]="{'disabled': currentItem !== 'custom'}" ></textarea>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="popup-footer text-end">
+    <button class="btn btn-outline-primary" (click)="closeDialog(false)">Cancel</button>
+    <button class="btn btn-primary" (click)="onSubmitReport()" [disabled]="currentItem !== 'custom' || !this.flagForm.value.complainText">Submit Report</button>
+  </div>
+</div>

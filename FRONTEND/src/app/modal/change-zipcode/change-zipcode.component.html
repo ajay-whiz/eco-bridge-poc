@@ -1,0 +1,60 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <!-- <button type="button" class="btn-close " value="Cancel" (click)="closeDialog(false)">
+      <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="9.5" cy="9.27427" rx="9.5" ry="9.27427" fill="#EAEAEA"/>
+        <rect width="1.0868" height="8.26505" rx="0.543398" transform="matrix(0.715557 0.698554 -0.715557 0.698554 12.0684 6.00977)" fill="#C4C4C4"/>
+        <rect width="1.0868" height="8.26505" rx="0.543398" transform="matrix(-0.715557 0.698554 -0.715557 -0.698554 12.8486 11.7812)" fill="#C4C4C4"/>
+        </svg>
+    </button> -->
+    <h4 class="popup-title">
+      Enter zipcode
+    </h4>
+  </div>
+  <div class="popup-body">
+    <form class="form" [formGroup]="companyContactRegdForm">
+      <div class="zipcode-text mx-0" [ngClass]="{'text-danger': errorMessage == 'Zipcode does not exist. Please try again.'}">
+        {{ errorMessage }}
+        <ng-container *ngIf="findPros">
+          <p><u><a href="{{findProsLink}}?page_limit=12&radius=10&zipcode={{companyContactRegdForm.get('zipcode').value}}">details</a></u>.</p>
+        </ng-container>
+      </div>
+      <div class="input-lable-box">
+        <div class="label-of-zipcode">
+          <label>Zipcode</label>
+          <label>City, State</label>
+        </div>
+        <div class="input-box">
+          <div class="grid">
+            <div class="col6_sm-6_xs-6 text-start p-0">
+              <input formControlName="zipcode" maxlength="5"
+                [ngClass]="{'text-danger': errorMessage !== 'Please enter a valid 5-digit zipcode.'}"
+                class="ng-untouched ng-pristine ng-invalid hide-border" (keyup)="onKeypressEvent($event)"
+                placeholder="Enter zipcode" type="text" required="">
+            </div>
+            <!-- TODO: Added maxlenght 5, as per ACR comment(EWO-3708) on 04/03/2023  -->
+            <div class="col6_sm-6_xs-6 text-end p-0">
+              <span class="location">{{ city }}{{ st ? ', '+st : '' }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="remember-box">
+          <div class="checkbox rememberDiv" tabindex="3">
+            <input type="checkbox" class="checkbox__input" id="cb_default" formControlName="remember_me" value="1" />
+            <label for="cb_default" class="checkbox__label text">
+              <span class="checkbox__button"></span>
+              Remember changes
+            </label>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="popup-footer text-end">
+    <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog(false)">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary" value="Submit" [disabled]="!isButtonEnabled"
+      (click)="saveZipcode()">Done</button>
+  </div>
+</div>

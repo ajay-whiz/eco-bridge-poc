@@ -1,0 +1,558 @@
+<div [ngClass]="{ 'container shared-email' : isSharedViaEmail === true}" >
+<div class="mb-items bg-white border rounded mT10 mB10 pb-10" detect-scroll (onScroll)="scrollHandler($event)" >
+  <!-- [bottomOffset]="500" temp comment -->
+  <div class="row">
+      <div class="col-md-7">
+          <h5 class="fs-px-20 fw-light mb-0 mediaBookNewClass" *ngIf="!router.url.includes('mb-sequence')">
+            <div class="row mediabook-row-align-wrapper">
+              <div class="col-12">
+                <div class="d-flex align-items-center">
+                  <a class="fw-normal fs-px-14 align-middle mt-1" href="javascript:void(0);"
+                    [routerLink]="'/pro/manage-media/' + user?.username + '/mediabooks'"><i
+                      class="fa fa-angle-left left text-primary"></i>
+                  </a>
+                  <div class="edit-name-wrap">
+                    <span class="mediabook-header text-999 align-middle">{{isSharedViaEmail ? 'Shared' :'Mediabook'}}:
+                      <span *ngIf="!showTitleEdit" class="text-666 fw-normal">{{ mediaBookObj?.name }}</span>
+                    </span>
+                    <span *ngIf="showTitleEdit && !mediaBookObj?.default">
+                      <input (keyup)="changeInTitle()" [size]="titleText.value.length" #titleText type="text" [(ngModel)]="mediaBookObj.name">
+                    </span>
+                  </div>
+                  <span class="media-book-status-wrapper text-666 fs-px-18 fw-light align-bottom"
+                    *ngIf="mediaBookItems?.length">
+                    ({{ mediaBookItems?.length }})
+                  </span>
+                  <div class="name-action-wrap">
+                    <a class="ms-2 edit-icon"
+                      (click)="showTitleEdit = !showTitleEdit; titleFormChange=false"
+                      *ngIf="!mediaBookObj?.default && (!showTitleEdit && mediaBookCreatorId?._id == currentUser?._id || (mediaBookCreatorId?._id !== user?._id && !!mediaBookSharing?.length && mediaBookSharing[0].access == 1))"
+                      href="javascript:void(0);">
+                    </a>
+                    <!-- <button *ngIf="showTitleEdit" [disabled]="titleFormBtnName != 'Save' || !titleFormChange" class="ms-2 btn btn-primary btn-small cursor-pointer"  (click)="updateTitle()">
+                      {{titleFormBtnName}}
+                    </button> -->
+                    <span *ngIf="showTitleEdit" class="ms-2 py-1 d-inline-flex align-itemns-center">
+                      <a class="close-icon mx-1 cursor-pointer" (click)="cancel()"></a>
+                      <a class="save-icon mx-1 cursor-pointer" (click)="updateTitle()"></a>
+                    </span>
+                    <!-- <a *ngIf="showTitleEdit" class="ms-2 " (click)="cancel()" [ngClass]="{'disabled':!titleFormChange}"></a> -->
+                  </div>
+                </div>
+                <!-- input Field for title -->
+              </div>
+            </div>
+          </h5>
+          <h5 class="text-primary text-center fs-px-20 fw-bold py-6 border-bottom border-primary mb-0"
+          *ngIf="proUserRoles.indexOf(currentUser?.role) > -1 && router.url.includes('mb-sequence')">
+            <div class="row">
+              <div class="col-2">
+                <a class="float-left ps-9 pt-1 text-dark fw-normal fs-px-14 back-button-link-wrappper"
+                  href="javascript:void(0);" [routerLink]="'/pro/manage-media/' + user?.username + '/mediabooks'"><i
+                    class="fa fa-angle-left left fs-px-18"></i>Back</a>
+              </div>
+              <div class="col">
+              <span class="mediabook-header">Mediabook: <span style="color: #666 !important;">{{ mediaBookObj?.name
+                  }}</span>
+                <span class="media-book-status-wrapper text-999" *ngIf="mediaBookItems?.length">
+                  ({{ mediaBookItems?.length }})
+                </span>
+                <a class="ms-2 edit-icon" style="vertical-align: -2px;"
+                  *ngIf="mediaBookCreatorId?._id == currentUser?._id || (mediaBookCreatorId?._id !== user?._id && !!mediaBookSharing?.length && mediaBookSharing[0].access == 1)"
+                  href="javascript:void(0);" (click)="updateMediaBook()">
+                </a>
+              </span>
+              </div>
+            </div>
+          </h5>
+          <h5 class="text-primary text-center fs-px-20 fw-bold py-6 border-bottom border-primary mb-0"
+            *ngIf="proUserRoles.indexOf(currentUser?.role) > -1 && router.url.includes('mb-sequence')">
+            <div class="row">
+              <div class="col-2">
+                <a class="float-left ps-9 pt-1 text-dark fw-normal fs-px-14 back-button-link-wrappper"
+                  href="javascript:void(0);" [routerLink]="'/pro/manage-media/' + user?.username + '/mediabooks'"><i
+                    class="fa fa-angle-left left fs-px-18"></i>Back</a>
+              </div>
+              <div class="col">
+                <span class="mediabook-header">Mediabook: <span style="color: #666 !important;">{{ mediaBookObj?.name
+                    }}</span>
+                  <span class="media-book-status-wrapper text-999" *ngIf="mediaBookItems?.length">
+                    ({{ mediaBookItems?.length }})
+                  </span>
+                </span>
+              </div>
+              <div class="col-2"></div>
+            </div>
+          </h5>
+          <div>
+            <!-- If we have Description-->
+            <div class="mediabook-description description" *ngIf="mediaBookObj?.desc && mediaBookObj.name">
+              <div class="d-inline-flex align-itemns-center justify-content-between"
+                [ngClass]="showDescriptionEdit === true ? 'w-100' : '' ">
+                <span class="boldDesp text-666">
+                  Description<span class="ms-2 text-primary fs-px-14 bold cursor-pointer"
+                    (click)='showDescriptionEdit=!showDescriptionEdit; descriptionFormChange=false'
+                    *ngIf='!showDescriptionEdit && mediaBookCreatorId?._id == currentUser?._id && mediaBookObj.name != "Ad Images Manager"'>
+                    <span class="edit-icon"></span>
+                  </span>
+                </span>                
+              </div>
+              <span class="d-block media-show-desc" id="mediabooksDesc" *ngIf='!showDescriptionEdit'>
+                {{ mediaBookObj?.desc}}</span>
+            </div>
+            <!-- We don't have Description -->
+            <div class="mediabook-description description" *ngIf="mediaBookObj && !mediaBookObj?.desc">
+              <div class="d-inline-flex align-itemns-center justify-content-between"
+                [ngClass]="showDescriptionEdit === true ? 'w-100' : '' ">
+                <span class="boldDesp text-666">
+                  Description<span (click)='showDescriptionEdit=!showDescriptionEdit;'
+                    *ngIf='!mediaBookObj?.default && !showDescriptionEdit && mediaBookCreatorId?._id == currentUser?._id'
+                    class="ms-2 text-primary fs-px-14 bold cursor-pointer">
+                    <span class="edit-icon"></span>
+                  </span>
+                  <!-- About Us MB -->
+                  <span (click)='showDescriptionEdit=!showDescriptionEdit;'
+                    *ngIf='mediaBookObj?.default && !showDescriptionEdit && mediaBookCreatorId?._id == currentUser?._id && mediaBookObj.name == "About Us"'
+                    class="ms-2 text-primary fs-px-14 bold cursor-pointer">
+                    <span class="edit-icon"></span>
+                  </span>
+                </span>                                
+              </div>
+              <div *ngIf='!showDescriptionEdit && !mediaBookObj?.default' class="sample-desc mt-2">Enter a description of this Mediabook (optional)</div>
+              <div class="sample-desc mt-2" *ngIf="mediaBookObj?.default && mediaBookObj.name == 'Saved Items'">
+                This Mediabook stores all the items you have saved to your account from the ewo system (XPs, stories, Pro profiles).
+              </div>
+              <div class="sample-desc mt-2" *ngIf="mediaBookObj?.default && mediaBookObj.name == 'Uploaded Items'">
+                This Mediabook stores all the items you uploaded to your account (images/XPs). 
+              </div>
+              <div class="sample-desc mt-2" *ngIf='!showDescriptionEdit && mediaBookObj?.default && mediaBookObj.name == "About Us"'>
+                Use this Mediabook for business related images which reflect how you want potential customer to perceive your business. The cover image (top left position) will be displayed on your profile page and in search listings. 
+              </div> 
+              <div class="sample-desc" *ngIf="mediaBookObj?.default && mediaBookObj.name == 'Ad Images Manager'">
+                This Mediabook is for your Ad images and cannot be made public. You can upload up to 20 Ad images. <br>Matrics can be viewed in your Account Dashboard.
+              </div>
+            </div>
+            <div *ngIf='showDescriptionEdit' class="mediabook-description">
+              <div id='textarea' class="w-100">
+                <div class="areatext" style="width: 100%;">
+                  <div class="limitChars">
+                    <span class="text-danger me-2" *ngIf="mediaBookObj?.desc.length == 310">Char limit excceded</span>
+                    <span>{{ 310 - mediaBookObj?.desc.length }} remaining</span>
+                  </div>
+                  <textarea class="textarea-field ng-pristine ng-valid ng-touched" cols="40" (keydown)="changeInDescription()"
+                    maxlength="310" minlength="1" [(ngModel)]="mediaBookObj.desc"
+                    placeholder="Enter reasons for creation. This note is visible to users visiting a public Mediabook"
+                    rows="6" style="resize: none;" ng-reflect-minlength="1" ng-reflect-maxlength="310"
+                    ng-reflect-name="desc"></textarea>                  
+                </div>
+                <div class="d-flex justify-content-end mt-1">                  
+                  <button class="mt-1 btn btn-outline-primary btn-small" (click)='showDescriptionEdit=!showDescriptionEdit; descriptionFormChange=false'>Cancel</button>
+                  <button class="mt-1 btn btn-primary btn-small" [disabled]="descriptionFormBtnName != 'Save' || !descriptionFormChange" (click)="onSubmit()">{{descriptionFormBtnName}}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="col-md-5">
+        <div class="owner_right_wrapper" *ngIf="mediaBookObj && mbOwnerDetails">
+          <h6>Mediabook owner: </h6>
+          <div class="owner_detail">
+            <img src="{{mbOwnerDetails?.picture_url}}" alt="">
+            <a appCheckLoginClick (ngClick)="router.navigate(['/' + navigationUrl])">
+              <h4> <span *ngIf="proUserRoles.includes(mediaBookObj?.created_by?.role)" class="pro-tag pro-badge me-2">Pro</span>{{ mediaBookObj?.created_by?.role == 'user_basic' ? mediaBookObj?.created_by?.first_name+ ' ' +
+                mediaBookObj?.created_by?.last_name?.charAt(0)?.toUpperCase() + "." : mediaBookOwner }} </h4>
+            </a>
+            <p><span class="text-333 fw-bold">{{proUserRoles.includes(mediaBookObj?.created_by?.role) ? 'Category' :
+                'Occupation'}}:</span> <span class="fw-normal ps-1">{{mbOwnerDetails?.mbOwnerCategory}} </span></p>
+            <p><span class="text-333 fw-bold">Location:</span><span class="fw-normal ps-1">{{mbOwnerDetails?.mbOwnerLocation}}</span></p>
+            <div class="">
+              <!-- Add the rating module here -->
+              <div class="d-flex align-items-center">
+                <p class="mb-0 fw-bold text-333">Followers:<span class="fw-normal text-666 ps-1">{{mbOwnerDetails?.mbOwnerFollowersCount}}</span>
+                &nbsp;&nbsp;|&nbsp;&nbsp; <span class="fw-bold text-333">Following:</span><span
+                  class="fw-normal text-666 ps-1">{{mbOwnerDetails?.mbOwnerFollowingCount}}</span></p>                 
+                </div>
+            </div>            
+          </div>
+         
+        </div>        
+      </div>
+    </div>
+
+    <div class="mediabook-filter align-items-center">
+      <div class="row m-0 align-items-center w-100">
+        <div class="col-lg-8 col-md-9 col-12 p-0 p-md-2">
+          <ng-container *ngIf="mediaBookObj">            
+            <div class="d-flex flex-column flex-md-row align-items-md-center ps-md-2 m-gap">
+              <div class="d-flex align-items-center">
+                <div class="filter-wrapper me-md-5">
+                  <span class="text-333 fw-bold hidesm">Show:</span>
+                    <ng-select #filterSelect
+                      class="show-filter-dropdown custom-grey filter-dropdown-wrapper action-dd show z-index-500 border-0"
+                      [items]="filterByArr"
+                      [closeOnSelect]="false"
+                      [clearable]="false"
+                      [searchable]="false"
+                      bindLabel="name"
+                      bindValue="value"
+                      placeholder="All"
+                      [(ngModel)]="selectedFilterBy"
+                      (change)="changeFilterBy()">
+                    </ng-select>
+                  
+                    <ng-select class="action-dropdown-wrap actionMediaBook ng-select-down custom-grey border-0" [items]="actions" [closeOnSelect]="true"
+                      [searchable]="false" [clearable]="false" dropdownPosition="bottom" bindLabel="name" placeholder="Actions"
+                      [(ngModel)]="selectedAction" (change)="actionChange()" (click)="actionsDropdownOpen($event)">
+                      <ng-template ng-option-tmp let-item="item">
+                        <span>{{ item.name }}</span>
+                      </ng-template>
+                    </ng-select>
+                  </div> 
+                </div> 
+                <div class="d-flex align-items-center">   
+                  <input #fileInput #fileAuto (click)="fileInput.value = null" style="display: none;" type="file"
+                  (change)="fileChange($event)" id="getUploadImageFile" name="image"
+                  accept="image/jpg, image/jpeg, image/png, image/gif, image/webp" multiple />
+                  <div class="position-relative share-select-wrap"
+                    *ngIf="( !mediaBookObj?.default || (!mediaBookObj?.private && mediaBookObj?.name == 'About Us')) ">
+                    <ng-select class="action-dropdown-wrap ms-md-5 share-select-btn"
+                      *ngIf="((mediaBookObj && mediaBookObj?.created_by?._id == user?._id && !mediaBookObj.private) ||
+                  (mediaBookObj && mediaBookCreatorId?._id !== user?._id && mediaBookSharing && (mediaBookSharing.length > 0) && mediaBookSharing[0]?.access == 1 && !mediaBookObj.private) ||
+                  (mediaBookObj && mediaBookCreatorId?._id !== user?._id && mediaBookSharing && (mediaBookSharing.length > 0) && mediaBookSharing[0]?.access == 0 && !mediaBookObj.private))"
+                      [items]="shareOptionsList" [closeOnSelect]="true" [searchable]="false" dropdownPosition="bottom"
+                      bindLabel="name" groupBy="groupByVal" placeholder="Share" [(ngModel)]="selectedShareOption" (click)="currentUser ? '' : loginModelOpen()"
+                      (change)="changeShareOption()">
+                      <ng-template ng-option-tmp let-item="item">
+                        <span>{{ item.name }}</span>
+                      </ng-template>
+                    </ng-select>
+                    <!-- <button [disabled]="true"
+                    *ngIf="
+                    (mediaBookObj && mediaBookCreatorId?._id !== user?._id && mediaBookSharing && (mediaBookSharing.length > 0) && mediaBookSharing[0].access == 1  && mediaBookObj.private) ||
+                    (mediaBookObj && mediaBookCreatorId?._id !== user?._id && mediaBookSharing && (mediaBookSharing.length > 0) && mediaBookSharing[0].access == 0  && mediaBookObj.private) "
+                    type="button" class="btn btn-cancel share-media-book ps-3 pe-3 me-3">
+                    Share
+                  </button> -->
+                
+                <button [disabled]="true" *ngIf="mediaBookObj && mediaBookObj.private" type="button"
+                  class="btn btn-outline-primary share-media-book py-1 ms-md-5">
+                  Share
+                </button>                  
+                </div>   
+                  <ng-container *ngIf="!mediaBookObj?.shared && router.url.includes(currentUser?.username); else notMBowner">
+                    <div class="mediabook-toogle-switch ms-md-5 ms-3">
+                      <span class="me-2 text-333">Mediabook:</span>
+                      <label class="filter_toggle"
+                        [ngClass]="{'disable': mediaBookObj?.saved_items == 0 || mediaBookObj?.shared || (mediaBookObj?.default && mediaBookObj?.name != 'About Us'),' toggle-adm':mediaBookObj?.default && mediaBookObj?.name == 'Ad Images Manager'}">
+                        <p [ngClass]="{'active': mediaBookObj.private}">Private</p>
+                        <div class="filter_toggle_switch">
+                          <input type="checkbox" [checked]="!mediaBookObj?.private" (change)="mbStatus($event)"
+                            [value]="toggleValue" />
+                          <span></span>
+                        </div>
+                        <p [ngClass]="{'active': !mediaBookObj.private}">Public</p>                  
+                      </label>
+                      <div class="custom-tooltip slideshow-info-icon ms-3 hidesm" data-placement="bottom">
+                        <label class="tooltip-handle">
+                          <img src="/assets/img/info.png" width="13" height="13" />
+                        </label>
+                        <div class="tooltip-container">
+                          <p>This Mediabook is private by default and cannot be made public.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                  <ng-template #notMBowner>
+                    <span class="mediabook-toogle-switch">Mediabook is <b> Public</b></span>
+                  </ng-template>
+                  <!-- <div class="input-search-container">
+                    <img class="search-icon" src="assets/img/search-mediabook.svg" />
+                    <img class="cross-icon" src="assets/img/cross.svg" />
+                    <input type="text" class="s-input" placeholder="Search titles, descriptions, notes" />
+                    <div class="search-arrow">
+                      <i class="fa fa-angle-right"></i>
+                    </div>
+                  </div> -->
+                </div>                    
+            </div>  
+          </ng-container>
+        </div>
+        <div class="col-lg-4 col-md-3 col-12 mt-3 mt-lg-0">
+          <a *ngIf="proUserRoles.includes(currentUser?.role)" href="javascript:void(0);" [routerLink]="['/pro/account/']" class="btn btn-outline-primary adash-btn">
+            Account Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section pb-0">
+      <div class="mb-items-grid grid"> 
+        <ng-container *ngIf="mediaBookItems && !mediaBookItems.length">
+          <div class="col-12 text-center empty-book" *ngIf="!filterApply || selectedFilterBy == ''"> 
+            <ng-container *ngIf="user?.username === currentUser?.username">        
+              <div *ngIf="mediaBookObj?.name === 'Ad Images Manager'
+              " class="col-12 col-lg-8 text-center empty-book">                     
+                  <h4 class="pt-0">Upload Ad images. Click below</h4>                      
+                  <div id="uploadimg" class="plus mt-1" appCheckLoginClick (ngClick)="goToUploadMB('Upload images')"></div>                                             
+                </div>              
+                <div *ngIf="
+                mediaBookObj?.name !== 'Ad Images Manager'
+              " class="col-12 col-lg-8 text-center empty-book">                  
+                  <h4 class="pt-0">Click on '+' to add images.</h4>                      
+                  <div id="uploadimg" class="plus mt-1" appCheckLoginClick (ngClick)="goToUploadMB('Upload images')"></div>   
+              </div> 
+            </ng-container>        
+          </div>
+          <div class="col-12 text-center empty-book" *ngIf="filterApply && selectedFilterBy == 'PRO'">
+            <h4>No Pro profiles found. Click on Find Providers to find Pros to add.</h4>
+          </div>
+          <div class="col-12 text-center empty-book" *ngIf="filterApply && selectedFilterBy == 'XP'">
+            <h4>No XP's/images found. Click on '+' to add images.</h4>
+            <div id="uploadimg" class="plus mt-1" appCheckLoginClick (ngClick)="goToUploadMB('Upload images')"></div>
+          </div>
+          <div class="col-12 text-center empty-book" *ngIf="filterApply && selectedFilterBy == 'ST,IMG'">
+            <h4>No Stories found. Click on the Stories tile to find stories to add.</h4>
+          </div>
+          <ng-container *ngIf="user?.username !== currentUser?.username">
+            <div class="col-12 text-center empty-book">
+                  <h4 class="pt-0">No Mediabooks found. </h4> 
+              </div> 
+          </ng-container>             
+          <div *ngIf="
+            mediaBookObj?.name !== 'Uploaded Items' &&            
+            mediaBookObj?.name !== 'About Us'
+          " class="col-12 col-lg-8 empty-mediabook">
+            <div class="header-green">Find Items to Save</div>
+            <div class="box-grid">
+              <a [routerLink]="['/']" class="box-item">
+                <div class="box-icon-text">
+                  <i class="provider-icon"></i>
+                  <div class="box-text">Experiences</div>
+                </div>
+              </a>
+              <a [href]="WP_STORIES_LINK" class="box-item">
+                <div class="box-icon-text">
+                  <i class="stories-icon"></i>
+                  <div class="box-text">Magazine</div>
+                </div>
+              </a>
+              <a href="javascript:void(0);" [routerLink]="['/find-pros']" class="box-item">
+                <div class="box-icon-text">
+                  <i class="provider-icon"></i>
+                  <div class="box-text">Find Services</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </ng-container>
+        <div class="container-fluid p-0 pb-0 mt-2">
+          <p class="m-0 mt-md-5 px-3" *ngIf="mediaBookItems?.length">
+            <span class="text-666 font-align">
+              Your cover image is below. Drag and drop images to sequence
+              slideshow.</span>
+          </p>
+          <div class="row px-3" [attr.id]="'imageListId'">
+            <ng-container *ngFor="let mbi of mediaBookItems; let i = index">
+              <div class="listitemClass col-md-4 col-lg-3 col-sm-6 position-relative mb-image-container py-2"
+                *ngIf="mbi.status !== 'Staging' || (mbi.status == 'Staging' && currentUser?.email == mbi.author?.email ? mbi.status == 'Staging' : '' )"
+                [style.z-index]="499 - i" [attr.id]="'imageNo' + i">
+                <div class="listitem-wrapper" (click)="goToClickedMB(mbi, mbi.status, mbi.author?.role, $event); mbi.status === 'Staging' ? StagingMediabook(mbi._id, $event) : ''" [ngClass]="mbi?.link?.mediabook?._id ? 'vanitylinkItem' : ''">
+                  <a class="listitem-image">
+                    <img class="image" (click)="currentUser ? clickCount(mbi.ref_id) : ''" [src]="mbi.image_url" />
+                  </a>
+                  <div class="hoverPanel" *ngIf="mbi.type && currentUser"> <!-- && !isSharedViaEmail remove-->
+                    <ul class="panelIcon" (click)="$event.stopPropagation()">
+                      <li *ngIf="mbi.status !== 'Staging'" appCheckLoginClick (click)="shareViaEmail(mbi)">
+                        <img src="assets/img/email.svg" />
+                        <span class="panelText">Email</span>
+                      </li>                      
+                      <li *ngIf="mbi.status !== 'Staging'" appCheckLoginClick>                        
+                        <div class="social-share">
+                          <a class="option" appCheckLoginClick>
+                            <img src="assets/img/share-icon.svg"/><span class="panelText">Share</span>
+                          </a>
+                          <ng-select 
+                              *ngIf="currentUser" 
+                              style="z-index: 999999" 
+                              class="social-share-dd" 
+                              [items]="socialShare" 
+                              bindLabel="name"
+                              [closeOnSelect]="true" 
+                              [searchable]="false" 
+                              [(ngModel)]="selectedSocialShare"
+                              (change)="changeSocialShare(selectedSocialShare, mbi)"
+                            >
+                            <ng-template ng-label-tmp let-item="item">
+                              <div class="share-option">
+                                <img *ngIf="item?.icon" [src]="item.icon"/>
+                                <span class="social-media-text">{{item.name}}</span>
+                              </div>
+                            </ng-template>
+                            <ng-template ng-option-tmp let-item="item" let-index="index">
+                              <div class="share-option">
+                                <i *ngIf="item?.icon" [ngClass]="item.icon" class="share-option-icon"></i>
+                                <span class="social-media-text">{{item.name}}</span>
+                              </div>
+                            </ng-template>
+                          </ng-select>
+                        </div>
+                      </li>                     
+                    </ul>
+                    <!-- <label class="pencil-container"
+                      *ngIf="!['IMG', 'ST','PRO'].includes(mbi.type) && router.url.includes(currentUser?.username) && ((mediaBookItems?.length && (mbi.author?.email !== currentUser?.email)) || (mediaBookItems?.length && mbi.author?.email === currentUser?.email)) && !mediaBookObj?.shared"
+                      (click)="editMediabook(mbi._id)">
+                      <span class="pencil_icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                          class="bi bi-pencil" viewBox="0 0 16 16">
+                          <path
+                            d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z" />
+                        </svg>
+                      </span>
+                    </label> -->
+                    <!-- <label class="trash-container"
+                      *ngIf="router.url.includes(currentUser?.username) && ((mediaBookItems?.length && (mbi.author?.email !== currentUser?.email)) || (mediaBookItems?.length && mbi.author?.email === currentUser?.email)) && !mediaBookObj?.shared"
+                      (click)="$event.stopPropagation(); deleteMediaBookItem(mbi._id)">
+                      <span class="trash_icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18.5" fill="currentColor"
+                          class="bi bi-trash3" viewBox="0 0 16 16">
+                          <path
+                            d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5ZM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1h-.995a.59.59 0 0 0-.01 0H11Zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5h9.916Zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47ZM8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5Z" />
+                        </svg>
+                      </span>
+                    </label> -->
+                    <div class="promotionName">
+                      <a target="_blank">{{ getMediaBookItemType(mbi.type) | titlecase }}</a>
+                    </div>
+                  </div>
+                  <div class="text-end p-1 topmenu-bar">
+                    <div class="more-menu-wrap me-1" ngbDropdown placement="bottom-right"  (click)="$event.stopPropagation()">
+                      <button type="button" id="moreMenu" ngbDropdownToggle>
+                        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink"
+                          xmlns:svgjs="http://svgjs.com/svgjs" width="20" height="20" x="0" y="0"
+                          viewBox="0 0 210 210" style="enable-background:new 0 0 20 20" xml:space="preserve" class="">
+                          <g>
+                            <path
+                              d="M25 80C11.215 80 0 91.215 0 105s11.215 25 25 25 25-11.215 25-25-11.215-25-25-25zM105 80c-13.785 0-25 11.215-25 25s11.215 25 25 25 25-11.215 25-25-11.215-25-25-25zM185 80c-13.785 0-25 11.215-25 25s11.215 25 25 25 25-11.215 25-25-11.215-25-25-25z"
+                              fill="#ffffff" data-original="#000000" class=""></path>
+                          </g>
+                        </svg>
+                      </button>
+                      <div ngbDropdownMenu aria-labelledby="moreMenu">
+                        <!-- EWO-4855 26-10-23 comment tooltip  -->
+                        <!-- <span [ngbTooltip]="toolTipMessage" placement="bottom" [disableTooltip]="!['IMG', 'ST','PRO'].includes(mbi.type) && router.url.includes(currentUser?.username) && ((mediaBookItems?.length && (mbi.author?.email !== currentUser?.email)) || (mediaBookItems?.length && mbi.author?.email === currentUser?.email)) && !mediaBookObj?.shared" class="fs-px-12"> -->
+                          <button ngbDropdownItem [disabled]="!(!['IMG', 'ST','PRO'].includes(mbi.type) && router.url.includes(currentUser?.username) && ((mediaBookItems?.length && (mbi.author?.email !== currentUser?.email)) || (mediaBookItems?.length && mbi.author?.email === currentUser?.email)) && !mediaBookObj?.shared)"
+                          (click)="editMediabook(mbi._id)">
+                          Edit
+                        </button>
+                        <!-- </span> -->
+                        <button ngbDropdownItem  *ngIf="router.url.includes(currentUser?.username) && ((mediaBookItems?.length && (mbi.author?.email !== currentUser?.email)) || (mediaBookItems?.length && mbi.author?.email === currentUser?.email)) && !mediaBookObj?.shared"
+                          (click)="deleteMediaBookItem(mbi._id)">
+                          Delete
+                        </button>
+                        <button ngbDropdownItem (click)="setCover(mbi)" *ngIf="router.url.includes(currentUser?.username) && !mediaBookObj?.shared">Set cover image</button>
+                        <button ngbDropdownItem (click)="copyToMediaBookItem(mbi)">Copy to Mediabook</button>
+                        <!-- <span [ngbTooltip]="toolTipMessage" placement="bottom" [disableTooltip]="!['IMG', 'ST','PRO'].includes(mbi.type) && router.url.includes(currentUser?.username) && !mediaBookObj?.shared" class="fs-px-12"> -->
+                          <button ngbDropdownItem (click)="linkToMediaBook(mbi)" [disabled]="!(!['IMG', 'ST','PRO'].includes(mbi.type) && router.url.includes(currentUser?.username) && !mediaBookObj?.shared)">Setup vanity link</button>
+                        <!-- </span> -->
+                      </div>
+                    </div>
+                    <label class="checkbox-container"
+                      *ngIf="(mediaBookItems?.length && mbi?.status !== 'Staging' && (mbi.author?.email !== currentUser?.email)) || (mediaBookItems?.length && mbi?.status !== 'Staging' && mbi.author?.email === currentUser?.email)"
+                      (click)="$event.stopPropagation()" [style.display]="mbi.checked ? 'block' : ''">
+                      <input type="checkbox" [(ngModel)]="mbi.checked" (change)="checkboxChange()" />
+                      <span class="checkmark"></span>
+                    </label>
+                  </div>
+                  <label class="vanity_link cursor" *ngIf="mbi?.link?.mediabook">
+                    <a (click)="checkDestinationMb(mbi)">{{ mbi?.link?.name }}</a>
+                  </label>
+                </div>
+
+                <div class="bg-whites">
+                  <a href="javascript:void(0);" class="staging ng-star-inserted shadow"
+                    *ngIf="mbi?.status === 'Staging'" (click)="StagingMediabook(mbi._id, $event)">Staging</a>
+                </div>
+
+                <div class="mediabook-info">
+                  <div class="header">
+
+                    <div class="title"
+                      title="{{['IMG','ST'].includes(mbi.type) ? 'Story: ' : ''}}{{ mbi.type === 'PRO' ? mbi.tagline : mbi?.subject ? mbi?.subject : mbi?.title }}">
+                      <ng-container *ngFor="let type of containType">
+                        <span *ngIf="mbi.type === type.type"><img [src]="type.value" alt="logo"></span>
+                      </ng-container>
+                      <a href="javascript:;"
+                        (click)="goToClickedMB(mbi, mbi.status, mbi.author?.role, $event); mbi.status === 'Staging' ? StagingMediabook(mbi._id, $event) : ''">{{['IMG','ST'].includes(mbi.type)
+                        ? 'Story: ' : ''}} {{ mbi.type === 'PRO' ? mbi.tagline : mbi?.subject ? mbi?.subject :
+                        mbi?.title
+                        }}</a>
+                    </div>
+                    <!-- <span class="description multi-truncate" *ngIf="mbi?.desc">{{
+                      mbi?.desc
+                      }}</span> -->
+                    <span class="description multi-truncate" *ngIf="mbi?.desc" [innerHtml]="mbi?.desc"></span>
+
+                    <div class="ps-1" *ngIf="mbi?.status === 'Staging'">
+                      <i>Please click 'Staging' to fix issues.</i>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-lg-between">
+                    <div class="business-profile">
+                      <a href="javascript:void(0)" (click)="currentUser ? goToProProfileage(mbi?.story_author ?
+                      ['/user/', mbi?.story_author?.username] :
+                     (mbi.author?.role === 'pro-premium' || mbi.author?.role === 'pro-basic')
+                     ? ['/pro/user/', mbi.author?.username]
+                     : ['/user/', mbi.author?.username], $event) : loginModelOpen()">
+                        <img [src]="
+                         (mbi?.story_author) ?
+                         mbi?.story_author?.picture_url :
+                         ( mbi?.author?.picture_url
+                            ? mbi?.author?.picture_url
+                            : '/assets/img/noImage.png')
+                        " alt="" />
+                        <label *ngIf="mbi.author && !mbi.story_author &&  mbi.type !== 'PRO'">{{(mbi.author?.role ===
+                          'user_basic' || mbi.author?.role === 'user-premium')
+                          ? mbi.author?.first_name + ' ' + mbi.author?.last_name?.charAt(0)?.toUpperCase() + "."
+                          : mbi.promotion_title }}
+                        </label>
+                        <label *ngIf="!mbi.author && !mbi.story_author && mbi.promotion_title">{{ mbi.promotion_title }}
+                        </label>
+                        <label *ngIf="mbi && mbi.subject && mbi.type == 'PRO'">{{ mbi.subject }} </label>
+                        <label *ngIf="['IMG','ST'].includes(mbi.type) && mbi?.story_author">
+                          {{mbi?.story_author?.first_name +' '+ mbi?.story_author?.last_name.charAt(0)?.toUpperCase() +
+                          "."}}
+                        </label>
+                      </a>
+                    </div>
+                    <div class="accessTime accessTime2">
+                      <ul *ngIf="!['PRO','IMG','ST'].includes(mbi.type)">
+                        <li class="list d-flex align-items-center comment-icon"
+                          [ngStyle]="mbi.subject != '' && { cursor: 'pointer' }"
+                          (click)="currentUser ? goToCommentPage(mbi?.ref_id) : loginModelOpen()">
+                          <i class="fa-regular fa-comment"></i>
+                          <span>{{ mbi?.commentCount }}</span>
+                        </li>
+                        <li class="list">
+                          <i class="fa-thumbs-up" [ngClass]="!!mbi?.is_like ? 'green fas' : 'far'" [hover-class]="mbi"
+                            appCheckLoginClick (click)="currentUser ?  toggleLike($event, mbi) : loginModelOpen() ">
+                          </i>
+                          <span>{{ mbi?.likeCount }}</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <textarea class="input-field notes" placeholder="Add a note" maxlength="500" [(ngModel)]="mbi.notes"
+                    *ngIf="
+                    userRoles.indexOf(currentUser?.role) > -1 ||
+                    (proUserRoles.indexOf(currentUser?.role) > -1 &&
+                      !router.url.includes('mb-sequence'))
+                  " (change)="changeItemNotes(mbi._id, mbi.notes)" style="resize: none"></textarea>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

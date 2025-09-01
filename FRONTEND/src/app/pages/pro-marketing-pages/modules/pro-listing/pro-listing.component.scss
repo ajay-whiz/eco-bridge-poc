@@ -1,0 +1,212 @@
+::ng-deep{
+  .btn-primary:focus{
+    box-shadow: none !important;
+  }
+}
+.registration-cagories-row{
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+}
+.categories-row {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  &:nth-child(even) {
+    flex-direction: row-reverse;
+    .categories-content{
+      padding-left: 60px;
+      padding-right: 0;
+    }
+  }
+  .categories-content{
+    h6{
+      margin-bottom: 10px;
+    }
+  }
+}
+.categories-content {
+  h6 {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: #3aa757;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 38px;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  h5 {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 34px;
+    color: #666666;
+    padding-bottom: 20px;
+    margin-bottom: 0;
+  }
+  .ttu{
+    text-transform: uppercase;
+  }
+  .quote-text {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #666666;
+    margin-bottom: 2px;
+    display: block;
+  }
+  ul{
+    list-style: disc;
+    padding-left: 20px;
+    li{
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 34px;
+      color: #666666;
+      margin-bottom: 4px;
+    }
+  }
+  .btn-container{
+    height: 80px;
+    margin: 20px -20px 0;
+    padding: 15px 20px;
+    background: #F9F9F9;
+    border-top: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .btn{
+      font-size: 20px;
+      line-height: 24px;
+      padding: 12px 20px;
+    }
+    .btn + .btn{
+      margin-left: 10px;
+    }
+    a{
+      font-size: 20px;
+    }
+  }
+}
+.categories-image{
+  padding-left: 5px;
+  img{
+    border-radius: 5px  ;
+  }
+}
+
+.resumeRegistration{
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.marketing-block{
+  padding: 20px 20px 0;
+  box-shadow: 0 0 7px #ddd;
+  border: 1px solid #DDDDDD;
+  min-height: 360px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+@media screen and (max-width: 1399px){
+  .categories-content {
+    .marketing-block{
+      min-height: 100%;
+      margin-bottom: 20px;
+    }
+    h2{
+      font-size: 28px;
+      line-height: 30px;
+    }
+  }
+}
+
+@media screen and (max-width: 1199px){
+  .categories-content {
+    .marketing-block{
+      min-height: 100%;
+      margin-bottom: 20px;
+    }
+    h6 {
+      font-size: 22px;
+      line-height: 28px;
+    }
+    h2{
+      font-size: 30px;
+      line-height: 38px;
+    }
+  }
+}
+
+@media screen and (max-width: 1023px){
+  .categories-content {
+    .marketing-block{
+      min-height: auto;
+      margin-bottom: 20px;
+    }
+    h6 {
+      font-size: 18px;
+      line-height: 20px;
+    }
+    h2, h5{
+      font-size: 20px;
+      line-height: 22px;
+    }
+  }
+  .categories-row{
+    margin-bottom: 20px;
+    &:nth-child(even){
+      .categories-content{
+        padding-left: 0px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 767px){
+  .categories-content {
+    .marketing-block{
+      min-height: auto;
+    }
+    h6 {
+      font-size: 12px;
+      line-height: 16px;
+    }
+    h2, h5{
+      font-size: 16px;
+      line-height: 18px;
+    }
+    .btn-container{
+      height: auto;
+      margin: 10px -20px 0;
+      padding: 10px 20px;
+      .btn, a{
+        font-size: 16px;
+        line-height: 18px;
+        padding: 12px;
+        min-width: 120px;
+      }
+    }
+    ul{
+      li{
+        font-size: 16px;
+        line-height: 22px;
+      }
+    }
+  }
+  .registration-cagories-row{
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }  
+}

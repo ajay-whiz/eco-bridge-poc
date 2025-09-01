@@ -1,0 +1,186 @@
+::ng-deep {
+  // Overlay
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+  }
+
+  .third-party-cookies-dialog{
+    max-width: 800px !important;
+  }
+
+  .third-party-cookies-popup {
+    position: relative;
+    background: #FFFFFF;
+    box-sizing: border-box;
+    border-radius: 5px;
+    z-index: 1050;
+    height: 100%; 
+    width: 100% !important;   
+    overflow-y: auto;
+
+    .popup-header {
+      border-bottom: 1px solid #3BA757;
+      text-align: center;
+      position: relative;
+
+      .popup-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: 'Roboto', sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        color: #333333;
+        line-height: 158.47%;
+        margin: 0;
+        padding: 10px 0;
+
+        .logo {
+          width: 150px;
+        }
+      }
+    }
+
+    .popup-body {
+      padding: 0;
+      .btn {
+        min-width: 100px;
+        display: inline-block;       
+        text-align: center;
+        border-radius: 5px;
+        font-family: 'Roboto', sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        color: #fff;
+        padding: 8px 30px;
+        text-transform: capitalize;
+
+        &.btn-submit, &.btn-cancel {
+          background: #3BA757;
+          border: 1px solid #3BA757;
+
+          &:hover {
+            background: #fff;
+            color: #3BA757;
+            border: 1px solid #3BA757;
+          }
+
+          &.outline {
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 10px;
+            background: #fff;
+            color: #3BA757;
+            min-width: 100px;
+            border: 1px solid #3BA757;
+
+            &:hover {
+              color: #fff;
+              background: #3BA757;
+              border: 1px solid #3BA757;
+            }
+          }
+        }
+
+        &.btn-cancel {
+          margin-right: 10px;
+        }
+
+        &.cookieButton{
+          border: 1px solid #CCCCCC;
+          background-color: #fff;
+          color: #666666;
+        }
+      }
+
+      p {
+        line-height: 24px;
+      }
+
+      .ordered-lists {
+        display: block;
+        list-style-type: decimal;
+        margin-block-start: 1em;
+        margin-block-end: 1em;
+        margin-inline-start: 0px;
+        margin-inline-end: 0px;
+        padding-inline-start: 40px;
+      }
+    }
+
+    h2{
+      font-family: 'Roboto', sans-serif;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 24px;
+      color: #333;
+      line-height: 158.47%;
+      margin: 0 0 2rem;
+    }
+
+    h3{
+      font-family: 'Roboto', sans-serif;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      color: #333;
+      line-height: 158.47%;
+      margin: 0 0 1rem;
+    }
+
+    p{
+      font-family: 'Roboto', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      color: #666;
+      line-height: 158.47%;
+      margin: 0 0 1rem;
+    }
+  }
+
+  .mt20{
+    margin-top: 20px !important;
+  }
+
+  .mb20 {
+    margin-bottom: 20px !important;
+  }
+
+  .mb40 {
+    margin-bottom: 40px !important;
+  }
+
+  .cookiesTab{
+    &.nav-tabs{
+      border-bottom: 0px !important;
+      background: rgba(244, 244, 244, 1);
+      padding: 20px;  
+      .nav-link{
+        font-family: 'Roboto', sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        color: #666666;
+        border: 0px;
+        background-color: transparent;
+        border-bottom: 3px solid transparent;
+        &.active{
+          border-bottom: 3px solid rgba(58, 167, 86, 1);
+        }
+        &:hover{
+          border-bottom: 3px solid rgba(58, 167, 86, 1);
+        }
+      }
+    }
+  }
+}

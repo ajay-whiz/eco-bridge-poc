@@ -1,0 +1,115 @@
+.location-form-list-height {
+  position: relative;
+  // overflow: hidden;
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  .filter-option-grid {
+    overflow-y: auto;
+    // margin-bottom: -15px;
+    max-height: 160px;
+    min-height: 160px;
+    overflow-x: hidden;
+  }
+  .city-keyword-input {
+    color: #666;
+  }
+  .custom-checkbox {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+::ng-deep {
+  .input-lable-box .input-box {
+    background-color: #fff;
+    position: relative;
+    .location {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+      display: inline-block;
+      padding: 11px 11px 12px;
+    }
+  }
+  .input-box input {
+    border: none;
+    height: 40px;
+    padding-left: 11px;
+    &hover {
+      outline: none;
+      border: none;
+    }
+    &focus {
+      outline: none;
+      border: none;
+    }
+  }
+}
+
+.input-box input::-webkit-input-placeholder {
+  /* Edge */
+  color: #666666;
+  font-size: 16px;
+  font-weight: 400;
+}
+.input-box input:-ms-input-placeholder {
+  /* Internet Explorer 10-11 */
+  color: #666666;
+  font-size: 16px;
+  font-weight: 400;
+}
+.input-box input::placeholder {
+  color: #666666;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.zipcode-search {
+  border: 1px solid #ccc;
+  border-right: 0;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  ::ng-deep {
+    .dropdown {
+      width: 100%;
+      transform: none !important;
+      top: 100% !important;
+      will-change: auto !important;
+      .dropdown-item {
+        &.active {
+          background-color: transparent;
+          color: #212529;
+        }
+      }
+    }
+  }
+}
+.zipcode_right_wrapper{
+  height: 100%;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-left: 0;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.is-invalid{
+  color: red !important;
+  font-size: 12px !important;
+}
+:host ::ng-deep .common-filter-row{
+  display: flex;
+  align-items: center ;
+  justify-content: center;
+}
+
+.text-150 {
+  color: #6666668c;
+}
+
+.text-link{  
+  color: #3aa757 !important;
+  text-decoration: underline !important;
+}

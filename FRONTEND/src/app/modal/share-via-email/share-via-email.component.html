@@ -1,0 +1,34 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Share via email</h4>
+  </div>
+  <form [formGroup]="shareViaEmailForm" (ngSubmit)="onSubmit()" autocomplete="off">
+    <div class="popup-body text-start">
+      <div class="share-email-alert">
+        <div class="form-group">
+          <label>To (enter recipient emails, comma separated):</label>
+          <input
+            [ngClass]="{ 'red-border': submitted && f['emails'].errors && [f['emails'].errors['required'] || f['emails'].errors['pattern']]}"
+            name="mediaBookID" type="text" formControlName="emails" placeholder="" required />
+          <a class="import import-text">Import Gmail contacts</a>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input [ngClass]="{ 'red-border': submitted && f?.['subject']?.errors && f?.['subject']?.errors?.['required']}" type="text"
+          formControlName="subject" placeholder="Story title/conversation topic."/>
+        </div>
+        <div class="form-group mb-0 pt-5">
+          <label>Message <span>(customize as needed)</span></label>
+          <textarea #notes class="share-email-desc notes" maxlength="500"
+            formControlName="message"></textarea>
+          <span class="notesCharacters"><span>{{ 500 - notes.value.length }} remaining</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="popup-footer text-end">
+      <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog(null)">Cancel
+      </button>
+      <button type="submit" class="btn btn-primary" value="Submit">Send</button>
+    </div>
+  </form>
+</div>

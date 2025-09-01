@@ -1,0 +1,130 @@
+<div class="container p-0 h-100">
+  <div class="mx-0 provider-filter-wrapper h-100">
+    <div class="filter-left-wrap">
+      <span class="personal-filter-header-wrapper">Filters</span>
+      <!-- <div class="personal-filter-close-btn" (click)="closeDialog()">
+        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+          x="0px" y="0px" viewBox="0 0 50 50" enable-background="new 0 0 50 50" xml:space="preserve">
+          <path fill="#231F20" d="M9.016,40.837c0.195,0.195,0.451,0.292,0.707,0.292c0.256,0,0.512-0.098,0.708-0.293l14.292-14.309
+    l14.292,14.309c0.195,0.196,0.451,0.293,0.708,0.293c0.256,0,0.512-0.098,0.707-0.292c0.391-0.39,0.391-1.023,0.001-1.414
+    L26.153,25.129L40.43,10.836c0.39-0.391,0.39-1.024-0.001-1.414c-0.392-0.391-1.024-0.391-1.414,0.001L24.722,23.732L10.43,9.423
+    c-0.391-0.391-1.024-0.391-1.414-0.001c-0.391,0.39-0.391,1.023-0.001,1.414l14.276,14.293L9.015,39.423
+    C8.625,39.813,8.625,40.447,9.016,40.837z" />
+        </svg>
+      </div> -->
+      <div class="select-filter-list">
+        <div class="nav flex-row nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+          <a class="nav-link hight-nav" id="v-pills-profile-tab"
+            (click)="tabchange('location');isShowFilterAlertMessage=true;"
+            [ngClass]="{ active: tabname == 'location' }">Location</a>
+          <a class="nav-link hight-nav" id="v-pills-home-tabs"
+            (click)="tabchange('top');isShowFilterAlertMessage=false;" [ngClass]="{ active: tabname == 'top' }">Pro specialty</a>
+          <!-- <a
+          class="nav-link hight-nav"
+          id="v-pills-messages-tab"
+          (click)="tabchange('ratings')"
+          [ngClass]="{ active: tabname == 'ratings' }"
+          >Ratings </a> -->
+          <a class="nav-link hight-nav disabled" id="v-pills-settings-tab"
+            (click)="tabchange('insurance');isShowFilterAlertMessage=true;"
+            [ngClass]="{ active: tabname == 'insurance' }"> Insurance </a>
+          <a class="nav-link hight-nav" id="v-pills-settings-tab"
+            (click)="tabchange('ratingAndBudget');isShowFilterAlertMessage=true;"
+            [ngClass]="{ active: tabname == 'ratingAndBudget' }">Ratings & Budget</a>
+          <a class="nav-link hight-nav" id="v-pills-settings-tab"
+            (click)="tabchange('preferences');isShowFilterAlertMessage=true;"
+            [ngClass]="{ active: tabname == 'preferences' }">Client preferences</a>
+          <a class="nav-link hight-nav" id="v-pills-settings-tab"
+            (click)="tabchange('providerCriteria');isShowFilterAlertMessage=true;"
+            [ngClass]="{ active: tabname == 'providerCriteria' }">Provider criteria</a>
+        </div>
+      </div>
+    </div>
+    <div class="filter-right-wrap">
+      <div class="information">
+        <div class="custom-tooltip" data-placement="left">
+          <label class="tooltip-handle">
+            <img src="/assets/img/info.png" width="16" height="16" />
+          </label>
+          <div class="tooltip-container">
+            <p>You can set more than 1 filter from the left pane <br/> before clicking Done.
+              <br />
+              Caution: Setting too many filters can limit results.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content h-100" id="v-pills-tabContent">
+        <div class="tab-pane fade h-100" [ngClass]="{ 'show active': tabname == 'location' }">
+          <h6 class="search-text location-header-wrapper">Search by location</h6>
+          <app-location-filter (selectLocation)="selectLocation($event)" (setSearchRadius)="setSearchRadius($event)" 
+            [selectedLocation]="selectedLocation" [searchRadius]="searchRadius" (detailsPage)="showMoreDetails($event)" class="h-100">
+          </app-location-filter>
+        </div>
+        <div class="tab-pane fade" [ngClass]="{ 'show active': tabname == 'top' }">
+          <h6 class="search-text">Search by Provider specialty and type</h6>
+          <app-pro-specialty-filter
+            (onTypeChange)="onOfficeTypeChange($event)" [tabnames]="tabnames"
+            (selectCategory)="selectCategory($event)" [tabname]="tabname"
+            [selectedCommonSearch]="selectedCommonSearch"
+            [selectedCategory]="selectedCategory" pageName="providerFilter">
+          </app-pro-specialty-filter>
+        </div>
+
+        <div class="tab-pane fade" [ngClass]="{ 'show active': tabname == 'insurance' }">
+          <app-insurance-filter 
+          [categoriesList]="categoriesList"
+          [selectedInsurance]="selectedInsurance"
+          (selectInsurancePlan)="selectInsurancePlan($event)"
+          >
+          </app-insurance-filter>
+        </div>
+        <!-- 00000 >>> {{ratingCheckbox}} -->
+        <div class="tab-pane fade" [ngClass]="{ 'show active': tabname == 'ratingAndBudget' }">
+          <app-rating-filter         
+          [ratingCheckbox]="ratingCheckbox"
+          (selectRating)="selectRating($event)"
+          [ratings]="ratings"
+          pageName="providerFilter"
+          >
+        </app-rating-filter>
+        <app-budget-filter
+          [priceCheckbox]="priceCheckbox"
+          (selectPrice)="selectPrice($event)"
+          pageName="providerFilter"
+        >
+        </app-budget-filter>
+      </div>
+        <div class="tab-pane fade" [ngClass]="{ 'show active': tabname == 'preferences' }">
+          <app-client-preferences-filter
+            [customerGender]="customerGender"
+            [ageType]="ageType"
+            (genderRadio)="genderRadio($event)"
+            (ageRadio)="ageRadio($event)"
+            >
+          </app-client-preferences-filter>
+        </div>
+        <div class="tab-pane fade" [ngClass]="{ 'show active': tabname == 'providerCriteria' }">
+          <app-provider-criteria-filter
+          [selectedLanguage]="selectedData.language"
+          [providerGender]="providerGender"
+          (changeLanguage)="changeLanguage($event)"
+          (onSelectLang)="onSelectLang($event)"
+          (genderRadio)="genderRadio($event)"
+          >
+          </app-provider-criteria-filter>
+        </div>
+      </div>
+      <div class="selection-list-box-wrapper">
+        <div class="text-end w-100 done-btn">
+          <!-- <button class="btn btn-outline-primary btn-hw mb-3 mt-2 me-5" (click)="submit()" type="submit">
+            Cancel
+          </button> -->
+          <button class="btn btn-outline-primary" (click)="closeDialog()">Cancel</button>
+          <button class="btn btn-primary" (click)="submit()" type="submit" [disabled]="searchDisabled">
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

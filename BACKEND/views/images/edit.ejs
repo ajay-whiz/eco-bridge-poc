@@ -1,0 +1,540 @@
+<% layout('layouts/admin1') %>
+<style>
+    .bootstrap-tagsinput{
+        min-height: 101px;
+    }
+    .bootstrap-tagsinput>input {
+        border: 0px !important;
+        font-size: 12px;
+    }
+    textarea.form-control{
+        min-height: 101px;
+    }
+    .image-popup1{
+        border: 0px;
+    } 
+    .d-flex{
+        gap: 5px;
+    }  
+</style>
+<div class="row">
+    <div class="col-sm-12">  
+        <h4 class="page-title ">Edit Image</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li><a href="/image">Media</a></li>
+            <li class="active">Edit image form</li>
+        </ol>
+    </div>
+</div>
+<% 
+
+let cssClass    =   '';
+if(data.is_promotion == false){
+    cssClass    =   'none';
+ }else{
+    cssClass    =   'block';
+ }
+ <!-- var added_date = data.created; -->
+var is_banner_yes = '';
+var is_banner_no = '';
+if(data.is_banner == false) {
+    is_banner_no = "checked";
+} else {
+    is_banner_yes = "checked";
+}
+
+var is_gallery_yes = '';
+var is_gallery_no = '';
+if(data.is_gallery == false) {
+    is_gallery_no = "checked";
+} else {
+    is_gallery_yes = "checked";
+}
+
+var is_promotion_yes = '';
+var is_promotion_no = '';
+if(data.is_promotion == false) {
+    is_promotion_no = "checked";
+} else {
+    is_promotion_yes = "checked";
+}
+
+%>
+
+<div class="row">    
+    <form action="" method="post" role="form" enctype="multipart/form-data" data-parsley-validate novalidate>
+        <div class="card-box editimageFourm p-3">
+            <div class="col-sm-12">
+                <div class="row justify-content-between">
+                    <div class="col-sm-7 col-lg-7">
+                        <div class="row form-group">
+                            <div class="col-sm-12">
+                                <div class="controlsFields m-0">
+                                    <div class="formTitle border-top border-bottom p-2">Metadata</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h6 class="fs-16 text-333 fw-medium">Author Information</h6>
+                                <div class="row form-group">
+                                    <div class="col-md-12">
+                                        <label class="text-333 fz-12 me-2 mb-0">Image Source: </label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="inlineRadioOptions" value="Business" disabled="disabled" <%= (data.author_id?.business?.name?.name) ? 'checked' : '' %> >
+                                            <label class="form-check-label" for="Business">Business</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="inlineRadioOptions" value="User"  disabled="disabled"  <%= (data.author_id?.role=="user_basic" || data.author_id?.role=="user-premium") ? 'checked' : "" %>>
+                                            <label class="form-check-label" for="User">User</label>
+                                        </div> 
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="inlineRadioOptions" value="OPs Team"  disabled="disabled"  <%= (data.author_id?.role=="ops") ? 'checked' : '' %>>
+                                            <label class="form-check-label" for="OPsTeam">Ops Team</label>
+                                        </div>                                   
+                                    </div>
+                                </div>
+                            </div> 
+                        </div> 
+                        <div class="row form-group height200">
+                            <div class="col-md-7 h-100">
+                                <div class="card-box p-3 m-0 h-100"> 
+                                    <div class="row"> 
+                                        <div class="col-md-5">                                                                    
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12 me-2">Provider name</label>
+                                                <div>
+                                                    <a class="fz-12 text-333 texttrunk" href="<%= data.label_link %>"><%= (data.author_id && data.author_id.business && data.author_id.business.name && data.author_id.business.name.name) || 'NA' %>
+                                                    </a>                                                
+                                                </div>
+                                            </div>                                               
+                                        </div> 
+                                        <div class="col-md-7">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="text-333 fz-12">Pro ID</label>
+                                                        <div class="fz-12 text-333"><%= data.author_id?.role.includes('pro') ? data.author_id?.UID : '' %></div>                                                                                        
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="text-333 fz-12">Registered by</label>
+                                                        <div class="fz-12 text-333"><%= data.author_id?.first_name %> <%= data.author_id?.last_name %></div>                                                                                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row form-group">                                        
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                
+                                                    <label class="text-333 fz-12">Industry:</label> 
+                                                
+
+                                                <div class=" fz-12 text-333"><%= //data.author_id?.business?.category?.industry?.name %>
+                                                    <% 
+                                                        let myindustry = '';
+                                                        if(data.industry && data.industry != ''){
+                                                            myindustry = data.industry;
+                                                        } else {
+                                                            myindustry = data.author_id?.business?.category?.industry?.name
+                                                        }
+                                                    %>
+                                                    <select class="form-select form-select-sm" data-style="btn-white" name="industry" id="industry">
+                                                        <option value="">Select Industry</option>
+                                                        <% industry.forEach(function(inddata, index) { %>
+                                                            <option value="<%= inddata.name %>" <% if(inddata.name == myindustry ){ %>selected<% } %> ><%= inddata.name %></option>
+                                                        <% }); %>
+                                                    </select>
+                                                </div>
+                                            </div> 
+                                        </div>                                                      
+                                    </div>
+                                    <div class="row"> 
+                                        <div class="col-md-5">                                                                    
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Category</label>                                                
+                                                <div class="fz-12 text-333"><%= data.author_id?.business?.category?.name %></div>
+                                            </div>                                               
+                                        </div> 
+                                        <div class="col-md-7">                                                                    
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Sub Category</label>                                                
+                                                <div class="fz-12 text-333"><%= data.author_id?.business?.subcategory?.name %></div>
+                                            </div>                                               
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>                                                                          
+                            <div class="col-md-5 h-100">
+                                <div class="card-box p-3 m-0 h-100">                                                                        
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="text-333 fz-12">User Name</label>
+                                            <div class="fz-12 text-333"><%= data.author_id?.role.includes('user') ? (data.author_id?.first_name || '') + ' ' + (data.author_id?.last_name || '') : '' %></div>                                             
+                                        </div>                                       
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group pt-4">
+                                            <label class="text-333 fz-12">User ID</label>
+                                            <div class="fz-12 text-333"><%= data.author_id?.role.includes('user') ? data.author_id?.UID : '' %></div>                                                                                        
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group pt-4">
+                                            <label class="text-333 fz-12">Ops ID</label>
+                                            <div class="fz-12 text-333"><%= data.author_id?.role.includes('ops') ? data.author_id?.UID : '' %></div>                                                                                        
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>                        
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <div class="card-box p-3 m-0"> 
+                                    <h6 class="fs-14 text-333 mt-0 mb-3 fw-medium">Search Fields</h6>
+                                    <div class="row">                                        
+                                        <div class="col-md-12">                                
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Subject</label>
+                                                <input type="text" placeholder="Subject" class="form-control" id="subject" name="subject" value="<%= data.subject %>"> 
+                                                <input type="hidden" id="subject_old" name="subject_old" value="<%= data.subject %>" class="form-control">
+                                            </div>
+                                        </div>                                                                      
+                                        <!-- <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Filename</label>
+                                                <div class="text-333 fz-12 py-2"><%= (data.file_name)?data.file_name:data.picture %></div>                                                 
+                                            </div>
+                                        </div> -->
+                                    </div>
+                                    <div class="row">                            
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Description</label>
+                                                <textarea placeholder="Descriptions" class="form-control textarea" id="description" name="description"><%= data.description %></textarea>
+                                                <input type="hidden" id="description_old" name="description_old" value="<%= data.description %>">
+                                            </div>
+                                        </div>                           
+                                    </div>
+                                    <div class="row">                                                                                                                    
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Tags (Internal)</label>
+                                                <input type="text" placeholder="Enter tags" class="form-control" id="tags_internal" name="tags_internal" value="<%= data.tags %>" data-role="tagsinput"> 
+                                            </div>
+                                        </div> 
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Tags (External)</label>
+                                                <input type="text" placeholder="Enter tags" class="form-control"  id="tags_external" name="tags_external" value="<%= data.tags_external %>" data-role="tagsinput"> 
+                                            </div>
+                                        </div>                                                                                                       
+                                    </div>
+                                </div>
+                            </div>                                                       
+                        </div>                                                                                                    
+                    </div>              
+                    <div class="col-sm-5 col-lg-5"> 
+                        <div class="row form-group">
+                            <div class="col-sm-12">
+                                <div class="controlsFields m-0">
+                                    <div class="formTitle border-top border-bottom p-2 mx-0">Image data</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-box p-3 m-0"> 
+                            <div class="row form-group height50">
+                                <div class="col-md-6">                                    
+                                    <label class="text-333 fz-12 d-inline-block me-2">Alert</label>                                     
+                                    <div class="d-inline-block">
+                                        <select class="form-select form-select-sm fz-12" data-style="btn-white" id="is_alert" name="is_alert">
+                                            <option value="Y" <%= (data.is_alert == "Y")?'selected':"" %> >On</option>
+                                            <option value="N" <%= (data.is_alert == "N")?'selected':"" %> >Off</option>                                                        
+                                        </select>
+                                    </div>                                    
+                                </div>
+                                <div class="col-md-6">                                                                                                    
+                                    <label class="text-333 fz-12 d-inline-block me-2">Image ID:</label> 
+                                    <div class="text-333 fz-12 d-inline-block">IM-<%= data.seq %></div>                                                                     
+                                </div>
+                            </div>
+                            <div class="row form-group">                            
+                                <div class="col-md-12">
+                                    <div class="image-container">
+                                        <a href="<%= data.picture_url %>" class="image-popup1"> 
+                                            <img src="<%= data.picture_url %>" alt="" class="img-responsive imagePrivew" height="230" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">  
+                                <div class="col-md-12">
+                                    <div class="row"> 
+                                        <div class="col-md-6">                                             
+                                            <div class="row form-group align-items-center">
+                                                <div class="col-sm-5">
+                                                    <label class="text-333 fz-12">Size (MB):</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="text-333 fz-12"><%= data.file_size %></div>
+                                                </div>
+                                            </div> 
+                                        </div>
+                                        <div class="col-md-6"> 
+                                            <div class="row form-group align-items-center">
+                                                <div class="col-sm-5 ps-3">
+                                                    <label class="text-333 fz-12">Status:</label> 
+                                                </div>
+                                                <div class="col-sm-7">                                                                                           
+                                                    <select class="form-select form-select-sm fz-12" data-style="btn-white" id="image_status" name="image_status">
+                                                        <option value="Staging" <%= (data.image_status == "Staging")?'selected':"" %> >Staging</option>
+                                                        <option value="Published" <%= (data.image_status == "Published")?'selected':"" %> >Published</option>
+                                                        <option value="Archived" <%= (data.image_status == "Archived")?'selected':"" %> >Archived</option>
+                                                        <option value="Hidden" <%= (data.image_status == "Hidden")?'selected':"" %> >Hidden</option>
+                                                    </select>                                                   
+                                                </div>
+                                            </div>  
+                                        </div>
+                                    </div>
+                                    <div class="row"> 
+                                        <div class="col-md-6">
+                                            <div class="row form-group align-items-center">
+                                                <div class="col-sm-5">
+                                                    <label class="text-333 fz-12">File Type:</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="text-333 fz-12"><%= data.file_type.replace('image/','') %></div>
+                                                </div>
+                                            </div>                                                                                                                              
+                                        </div>
+                                        <div class="col-md-6">                                            
+                                            <div class="row form-group align-items-center">
+                                                <div class="col-sm-5 ps-3">
+                                                    <label class="text-333 fz-12">Dimensions:</label>
+                                                </div>
+                                                <div class="col-sm-7">    
+                                                    <div class="text-333 fz-12 py-1 ps-2"><%= data.dimensions %></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row"> 
+                                        <div class="col-md-6">
+                                            <div class="row form-group align-items-start">
+                                                <div class="col-sm-5">
+                                                    <label class="text-333 fz-12">Uploaded (PST):</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="text-333 fz-12 py-1"><%= data.created %></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row form-group align-items-start">
+                                                <div class="col-sm-5 ps-3">
+                                                    <label class="text-333 fz-12 mb-4">Banner:</label>
+                                                </div>
+                                                <div class="col-sm-7">  
+                                                    <div class="d-flex">
+                                                        <div class="radio radio-inline form-control-sm disabled">
+                                                            <input type="radio" disabled name="is_banner" id="is_banner" value="1" <%= is_banner_yes %>>
+                                                            <label for="is_banner">
+                                                                Yes
+                                                            </label>
+                                                        </div>
+                                                        <div class="radio radio-inline form-control-sm disabled">
+                                                            <input type="radio" disabled name="is_banner" id="is_banner2" value="0"  <%= is_banner_no %>>
+                                                            <label for="is_banner2">
+                                                                No
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row"> 
+                                        <div class="col-md-6">
+                                            <div class="row form-group align-items-start">
+                                                <div class="col-sm-5">
+                                                    <label class="text-333 fz-12">File name:</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="text-333 fz-12 break-word py-1"><%= (data.file_name)?data.file_name:data.picture %></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row align-items-start">
+                                                <div class="col-sm-5 ps-3">
+                                                    <label class="text-333 fz-12">Gallery:</label>
+                                                </div>
+                                                <div class="col-sm-7">                                                                               
+                                                    <div class="form-group d-flex">                                            
+                                                        <div class="radio radio-inline disabled">
+                                                            <input type="radio" disabled name="is_gallery" id="is_gallery" value="1" data-parsley-multiple="radio" <%= is_gallery_yes %> >
+                                                            <label for="is_gallery">Yes</label>
+                                                        </div>
+                                                        <div class="radio radio-inline disabled">
+                                                            <input type="radio" disabled name="is_gallery" id="is_gallery1" value="0" data-parsley-multiple="radio" <%= is_gallery_no %>>
+                                                            <label for="is_gallery1">No</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="row form-group">                                                                                                             
+                                        <div class="col-md-2">
+                                            <label class="text-333 fz-12">Image Type</label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <select class="form-select form-select-sm" data-style="btn-white" id="image_type" name="image_type">
+                                                    <option value="Organic" <%= (data.image_type == "Organic")?'selected':"" %>>Organic</option>
+                                                    <option value="Pro" <%= (data.image_type == "Pro")?'selected':"" %> >Pro</option>
+                                                    <option value="User" <%= (data.image_type == "User")?'selected':"" %> >User</option>
+                                                </select>
+                                            </div>
+                                        </div>                                                                                   
+                                    </div>  -->
+                                </div>
+                            </div>                                              
+                        </div>
+                        <div class="row form-group mt-4 mb-4">
+                            <div class="col-sm-12">
+                                <div class="controlsFields m-0">
+                                    <div class="formTitle border-top border-bottom p-2 mx-0">Advertising Information</div>
+                                </div> 
+                            </div>
+                        </div>
+                        <div class="card-box p-3 m-0 mt-2">                            
+                            <div class="col-lg-12">                           
+                                <div class="imageSection controlForm">
+                                    <div class="row align-items-center">                                                
+                                        <div class="col-md-12">                              
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12 col-md-3 px-0">Ad Campaign</label>
+                                                <div class="radio radio-inline">
+                                                    <input type="radio" name="is_promotion" id="is_promotion" value="1"  data-parsley-multiple="radio" <%= is_promotion_yes %>>
+                                                    <label for="is_promotion">
+                                                            Yes
+                                                    </label>
+                                                </div>
+                                                <div class="radio radio-inline">
+                                                    <input type="radio" name="is_promotion" id="is_promotion1" value="0" data-parsley-multiple="radio" <%= is_promotion_no %>>
+                                                    <label for="is_promotion1">
+                                                        No
+                                                    </label>
+                                                </div>
+                                            </div> 
+                                        </div>   
+                                    </div>
+                                    <div class="row form-group">                                                
+                                        <div class="col-md-12">                              
+                                            <div class="row align-items-center">
+                                                <div class="col-md-3"> 
+                                                    <label class="text-333 fz-12 me-2 mb-0">Schedule <br/>(PST)</label>
+                                                </div>
+                                                <div class="col-md-9"> 
+                                                    <div class="row">
+                                                        <div class="col-md-4">
+                                                            <label class="text-333 fz-12 mb-0"><u>Start</u></label>
+                                                            <div class="fz-12 text-333"><i>dd/mm/yy</i></div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <label class="text-333 fz-12 mb-0"><u>Stop</u></label>
+                                                            <div class="fz-12 text-333"><i>dd/mm/yy</i></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="row">                                                                                                                 
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="text-333 fz-12">Ad Campaign</label>
+                                                <select class="form-select form-select-sm" data-style="btn-white" id="ad_campaign_type" name="ad_campaign_type">
+                                                    <option value="Active" <%= (data.ad_campaign_type == "Active")?'selected':"" %> >Active</option>
+                                                    <option value="Past" <%= (data.ad_campaign_type == "Past")?'selected':"" %> >Past</option>
+                                                    <option value="" <%= (data.ad_campaign_type == "")?'selected':"" %> >NA</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div> -->                                    
+                                    <!-- <div class="row">
+                                        <div class="col-md-12">
+                                            <label>Profile Link</label> 
+                                            <div class="form-group">
+                                                <input type="text" placeholder="Enter link : e.g. https://www.xyz.com" class="form-control" id="label_link" name="label_link" value="<%= data.label_link %>"> 
+                                            </div> 
+                                        </div>                                                                   
+                                    </div>                                                           -->                                
+                                    <!-- <div class="row form-group">
+                                        <div class="col-sm-12">
+                                            <div class="controlsFields">
+                                                <div class="formTitle border-top border-bottom">Experience</div>
+                                            </div> 
+                                        </div> 
+                                    </div> -->
+                                    <!-- <div class="col-lg-10">
+                                        <div class="imageSection controlForm">                                                                                                                                 
+                                            <div class="row">                            
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Age</label>
+                                                        <div class="form-group">
+                                                            <input type="text" placeholder="Age" class="form-control" id="age" name="age" value="<%= data.age_new %>" disabled> 
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label>Comments</label>
+                                                        <div class="form-group">
+                                                            <textarea placeholder="Comments" class="form-control" id="comments" name="comments"><%= data.comments %></textarea>
+                                                            <input type="hidden" id="comments_old" name="comments_old" value="<%= data.comments %>">
+                                                        </div>
+                                                    </div>                                 
+                                                </div>
+                                            </div>                                    
+                                        </div>                      
+                                    </div> --> 
+                                </div>                
+                            </div>
+                        </div>
+                    </div>  
+                </div> 
+            </div>
+            <div class="row mT35 justify-content-end">                           
+                <button type="reset" class="btn btn-outline-secondary waves-effect waves-light me-3" onclick="window.location.href = '/image';">Cancel</button>
+                <button type="submit" class="btn btn-primary waves-effect waves-light">Submit</button>                       
+            </div>
+        </div>
+    </form>    
+</div>
+<script> 
+    $(document).ready(function(){ 
+        $('a.image-popup1').magnificPopup({delegate: 'img' , type: 'image', gallery:{enabled:false},
+            callbacks: {
+                elementParse: function(item) {
+                item.src = null;
+                item.src = item.el.attr('src');
+                }
+            }
+        });
+    });
+    
+    function myFunction(id) { 
+        var x = document.getElementById("promotion_title"); 
+        var isPromotion = document.getElementById(id).value;  
+        if (isPromotion == 'true') {
+            x.style.display = "block"; 
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>

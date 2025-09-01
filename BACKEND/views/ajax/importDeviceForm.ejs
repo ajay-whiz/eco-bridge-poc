@@ -1,0 +1,76 @@
+<form id="uploadForm"  enctype="multipart/form-data" method="post" onsubmit="return submitCSV();">
+    <div class="modal-body"> 
+        <div class="row"> 
+            <div class="col-md-12"> 
+                <div class="form-group"> 
+                    <input type="file" required id="device_csv_upload"  name="device_csv" accept=".csv">
+                </div> 
+            </div> 
+            <div class="col-md-12"> 
+                <div class="form-group"> 
+                    Download a <a  href="/sample/devicesImportSample.csv" target="_blank">sample CSV template</a> to see an example of the format required.
+                </div> 
+            </div>   
+        </div>
+    </div> 
+    <div class="modal-footer"> 
+        <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button> 
+        <button type="submit" id="Upload" class="btn btn-info waves-effect waves-light">Upload File</button> 
+    </div> 
+</form>
+
+<script>
+    $("#device_csv_upload").on('change', function (event) {
+        var file = event.target.files[0];
+        var max_limit = '<%= process.env.MAX_UPLOAD_FILE_LIMIT %>';
+        var span_id = this.id+'_error_msg';
+        $('#'+span_id).remove();
+        if (file.type != 'text/csv' && file.type != 'application/vnd.ms-excel') {
+            $("#device_csv_upload").after("<span class='error-class' id='device_csv_upload_error_msg'>Invalid file, File should be (csv) Format</span>");
+            $('button[type="submit"]').attr('disabled', 'disabled');
+        }else if(file.size>max_limit){
+            $(this).after("<span class='error-class' id='device_csv_upload_error_msg'>Maximum upload file size: 5 MB.</span>");
+            $('button[type="submit"]').attr('disabled', 'disabled');   
+        }else {
+            $("#device_csv_upload").next(".error-class").remove();
+            $('button[type="submit"]').attr('disabled', false);
+        }
+    });
+
+    function submitCSV(){
+        var formElement = document.getElementById("uploadForm");
+        var rootURL = '<%= process.env.WEBSITE_URL %>'+'ajax/uploadDeviceCsv';
+        var formData = new FormData(formElement);
+        $.ajax({
+            url: rootURL,
+            type: 'POST',
+            processData:false,
+            contentType:false,
+            data: formData,
+            beforeSend:function(){
+                $('button[type="submit"]').html('Please wait !!! Importing...');
+                $('button[type="submit"]').attr('disabled', true);
+                $('button[type="button"]').attr('disabled', true);
+            },
+            success: function (result) {
+                if(result == 'success'){
+                    $('#device_csv_upload').after("<span class='text-success' id='import_success_msg'>Imported Successfully.</span>");
+                    location.reload();
+                } else {
+                    $('#device_csv_upload').after("<span class='error-class' id='import_error_msg'>Unable to import CSV. Please try again</span>");
+                }
+                $('button[type="button"]').attr('disabled', false);
+                $('button[type="button"]').attr('disabled', false);
+                $('button[type="submit"]').html('Upload File');
+            },
+            error: function (result) {
+                $('#device_csv_upload').after("<span class='error-class' id='import_error_msg'>Unable to import CSV. Please try again</span>");
+                $('button[type="button"]').attr('disabled', false);
+            },
+            complete: function (result) {
+                console.log('complete--',result);
+            },
+        });
+        return false;
+    }
+</script>

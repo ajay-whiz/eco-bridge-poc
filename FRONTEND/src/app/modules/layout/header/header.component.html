@@ -1,0 +1,815 @@
+<div [class]="!showMenu || !showNoti ? 'background-tint show' : 'background-tint'" (click)="closeOverlay($event)">
+
+</div>
+
+<header class="nav-header border-bottom">
+  <div class="container w-90">
+    <div class="row align-items-center m-0">
+      <div class="header_first_wrapper viewSm p-0">
+        <a [routerLink]="'/'" class="logo">
+          <img src="assets/img/logo/logo-without-tagline.svg" />    
+          <span class="subheading">Curated wellness lifestyles</span>      
+        </a>
+      </div>
+      <div class="header_second_wrapper p-0" *ngIf="showMenu">
+        <div class="hdr_btm">
+          <ul class="normal_login_ul">
+            <li>
+              <a class="nav lh-8" [routerLink]="'/'" [ngClass]="{ 'active': isActive('/') }">
+                <span class="text uppercase">Media</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav lh-8" href="{{ WP_STORIES_LINK }}">
+                <span class="text uppercase">Magazine</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav lh-8" href="{{ disscussion_link }}">
+                <span class="text uppercase">Conversations</span>
+              </a>
+            </li>
+            <li>
+              <a class="nav lh-8" [routerLink]="'/find-pros'" [ngClass]="{ 'active': isActive('/find-pros') }">
+                <span class="text uppercase">Find Services</span>
+              </a>
+
+            </li>
+            <!-- <li class="discounts-item-menu">
+              <a href="javascript:void(0)" class="lh-8">
+                <span class="text uppercase discounts-menu">
+                  Discounts
+                  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M10.6745 29.4834L0.36788 19.1768C0.165454 18.9744 0.165456 18.6431 0.367882 18.4407L10.402 8.40657C11.1235 7.68513 12.0216 7.15521 13.008 6.87528L19.9428 4.8948C21.3564 4.48993 22.8838 4.88383 23.9255 5.92554C24.9672 6.96725 25.361 8.49483 24.9598 9.91183L22.9793 16.8466C22.6996 17.8258 22.1695 18.7312 21.4481 19.4526L11.4141 29.4869C11.2079 29.6856 10.8767 29.6856 10.6743 29.4832L10.6745 29.4834ZM1.4723 18.8091L11.0427 28.3794L20.7083 18.7135C21.3046 18.1171 21.7426 17.3698 21.9781 16.5603L23.9586 9.62547C24.2606 8.57266 23.9625 7.4353 23.1894 6.66228C22.4164 5.88926 21.279 5.59115 20.2264 5.89293L13.2916 7.87341C12.478 8.10527 11.7346 8.54709 11.1384 9.14327L1.4723 18.8091Z"
+                      fill="#CCCCCC" />
+                    <path
+                      d="M18.4212 11.0684C17.8171 10.4643 17.8171 9.48372 18.4212 8.87958C19.0254 8.27543 20.0059 8.27543 20.61 8.87958C21.2142 9.48372 21.2142 10.4643 20.61 11.0684C20.0059 11.6726 19.0254 11.6726 18.4212 11.0684ZM20.1723 9.31736C19.8112 8.95626 19.2201 8.95626 18.859 9.31736C18.4979 9.67846 18.4979 10.2695 18.859 10.6306C19.2201 10.9917 19.8112 10.9917 20.1723 10.6306C20.5334 10.2695 20.5334 9.67846 20.1723 9.31736Z"
+                      fill="#C0C0C0" />
+                    <path
+                      d="M6.9929 18.4413C6.89724 18.3456 6.84193 18.2167 6.83839 18.0733C6.83839 17.7861 7.07024 17.5543 7.35739 17.5543H16.1914C16.4786 17.5543 16.7104 17.7861 16.7104 18.0733C16.7104 18.3604 16.4786 18.5923 16.1914 18.5923H7.35739C7.21751 18.5923 7.08856 18.537 6.9929 18.4413L6.9929 18.4413Z"
+                      fill="#C4C4C4" />
+                    <path
+                      d="M12.6729 15.5812C12.1181 16.136 11.2183 16.1359 10.6633 15.5809C10.1084 15.0259 10.1083 14.1262 10.6631 13.5714C11.2182 13.0163 12.1179 13.0165 12.6729 13.5714C13.2278 14.1263 13.228 15.0261 12.6729 15.5812Z"
+                      stroke="#D6D6D6" />
+                    <path
+                      d="M12.6729 23.0539C12.1181 23.6087 11.2183 23.6086 10.6633 23.0536C10.1084 22.4986 10.1083 21.5988 10.6631 21.0441C11.2182 20.489 12.1179 20.4891 12.6729 21.0441C13.2278 21.599 13.228 22.4988 12.6729 23.0539Z"
+                      stroke="#CCCCCC" />
+                  </svg>
+                </span>
+              </a>
+            </li> -->
+          </ul>
+        </div>
+      </div>
+      <div class="header_third_wrapper p-0">
+        <div class="rightHeader">
+          <ul class="hidesm loginul">
+            <li class="chat-counter" *ngIf="!currentUser">
+              <a title="Chat" href="javascript:;">
+                <svg class="bell_icon" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 23.4292C10.7578 23.4292 11.4845 23.1282 12.0203 22.5924C12.5561 22.0565 12.8571 21.3298 12.8571 20.5721H7.14286C7.14286 21.3298 7.44388 22.0565 7.97969 22.5924C8.51551 23.1282 9.24224 23.4292 10 23.4292ZM11.4214 2.14205C11.4414 1.94341 11.4195 1.7428 11.3571 1.55316C11.2947 1.36351 11.1933 1.18904 11.0594 1.04099C10.9255 0.892946 10.762 0.774614 10.5795 0.693629C10.3971 0.612643 10.1996 0.570801 10 0.570801C9.80036 0.570801 9.60295 0.612643 9.42048 0.693629C9.238 0.774614 9.07453 0.892946 8.9406 1.04099C8.80667 1.18904 8.70526 1.36351 8.64291 1.55316C8.58055 1.7428 8.55863 1.94341 8.57857 2.14205C6.96364 2.46998 5.51176 3.34621 4.46902 4.62224C3.42628 5.89826 2.85681 7.49559 2.85714 9.14348C2.85714 10.7121 2.14286 17.7149 0 19.1435H20C17.8571 17.7149 17.1429 10.7121 17.1429 9.14348C17.1429 5.68634 14.6857 2.80062 11.4214 2.14205Z" fill="#3AA757"/>
+                </svg>                
+              </a>
+            </li>
+            <li class="chat-counter" (click)="showDropDown = false" #hiddenLabel *ngIf="currentUser"
+              (clickOutside)="showNoti = true">
+              <a title="Notification" href="javascript:void(0);" (click)="toggledropdown()">
+                <svg class="bell_icon" *ngIf="(currentUser || currentUser._id)"
+                [ngClass]="{'reg_user': (currentUser || currentUser._id) && (unreadNumber == 0), 'unread_message': unreadNumber > 0}" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 23.4292C10.7578 23.4292 11.4845 23.1282 12.0203 22.5924C12.5561 22.0565 12.8571 21.3298 12.8571 20.5721H7.14286C7.14286 21.3298 7.44388 22.0565 7.97969 22.5924C8.51551 23.1282 9.24224 23.4292 10 23.4292ZM11.4214 2.14205C11.4414 1.94341 11.4195 1.7428 11.3571 1.55316C11.2947 1.36351 11.1933 1.18904 11.0594 1.04099C10.9255 0.892946 10.762 0.774614 10.5795 0.693629C10.3971 0.612643 10.1996 0.570801 10 0.570801C9.80036 0.570801 9.60295 0.612643 9.42048 0.693629C9.238 0.774614 9.07453 0.892946 8.9406 1.04099C8.80667 1.18904 8.70526 1.36351 8.64291 1.55316C8.58055 1.7428 8.55863 1.94341 8.57857 2.14205C6.96364 2.46998 5.51176 3.34621 4.46902 4.62224C3.42628 5.89826 2.85681 7.49559 2.85714 9.14348C2.85714 10.7121 2.14286 17.7149 0 19.1435H20C17.8571 17.7149 17.1429 10.7121 17.1429 9.14348C17.1429 5.68634 14.6857 2.80062 11.4214 2.14205Z" fill="#3AA757"/>
+                </svg>                          
+                <small *ngIf="(currentUser || currentUser._id) && unreadNumber <= 99">
+                  {{ unreadNumber > 0 ? unreadNumber : "" }}
+                </small>
+                <small *ngIf="unreadNumber > 99" class="notification-count-wrapper">{{ unreadNumber > 99 ? biggerNum : "" }}
+                </small>
+              </a>
+              <div *ngIf=" showNoti==false && NotificationsDropdown" class="notifications-dropdown">
+                <mat-tab-group>
+                  <mat-tab>
+                    <ng-template mat-tab-label>
+                      <span>Messages
+                        <!-- <span [ngClass]="{'message-no': unreadMessageList?.totalCount > 0}">{{
+                          unreadMessageList?.totalCount > 0 ? unreadMessageList?.totalCount : '' }}</span> -->
+                      </span>
+                    </ng-template>
+                    <ul class="blank-notification" *ngIf="unreadMessageList?.data?.length <= 0 && !loader">
+                      <li class="no-result-data-title">Tip</li>
+                      <li class="no-result-content">You have no messages yet. Click on 'View all messages' below to see
+                        helpful tips.</li>
+                    </ul>
+                    <ul class="blank-notification justify-content-center" *ngIf="loader">
+                      <div class="loader loader-top"></div>
+                    </ul>
+                    <ul class="notifications-list messages-list" *ngIf="unreadMessageList?.data?.length > 0 && !loader" #scrollMesage (scroll)="scrolled()">
+                      <li *ngFor="let user of unreadMessageList?.data; let i = index">
+                        <!-- share mediabook generate message for recipient by nishant on 10/10/2022.EWO-1531-NK -->
+                        <a (click)="gotoChat(user)" class="custom-pointer">
+
+                          <!-- unread count -->
+                          <span class="user-img">
+                            <img alt="user-img" class=""
+                              [src]="!user.user?.picture ? '/assets/img/avatar.jpg': serverURL+'/uploads/thumb/'+user.user?.picture">
+                            <small class="status"
+                              [ngClass]="{'bg-success':user?.user?.onLine}"></small>
+                            <!-- changes for message counter -->
+                            <!-- <div *ngFor="let data of dataLists.data; let i = index">
+                              <small class="number bg-success"
+                                *ngIf="(user.messageId == data.messageId || user.senderId == data.senderId) && data.unreadCount > 0">{{data?.unreadCount}}</small>
+                            </div> -->
+                          </span>
+                          <!-- unread msg count -->
+                          <div class="user_img_cnt">
+                            <small class="number bg-success custom-pointer" (click)="unreadeMessage(user)" [title]="user?.unreadCount > 0 ? 'Mark as read' : ''" *ngIf="user?.unreadCount > 0">{{user?.unreadCount}}</small>
+                            <div class="user-name">
+                              <h4 *ngIf="user?.user?.role =='user_basic'  && user?.user?.username !== 'ewot'">
+                                {{user?.user?.first_name +
+                                ' '+(user?.user?.last_name.toString().charAt(0).toUpperCase()+'.' | titlecase)}} </h4>
+                              <h4 *ngIf="(user?.user?.role =='pro-basic' || user?.user?.role =='pro-premium') && user?.user?.username !== 'ewot'" class="pro-basic">
+                                <span class="pro-tag pro-badge" [ngClass]="'message-no'"
+                                  *ngIf="user?.user?.role =='pro-basic' || user?.user?.role =='pro-premium'">Pro</span>
+                                <i>{{user?.user?.business_name ?
+                                  user?.user?.business_name: user?.user?.first_name +
+                                  ' '+user?.user?.last_name.toString().charAt(0).toUpperCase()+'.'}}</i>
+                              </h4>
+                              <h4 *ngIf="user?.user?.username == 'ewot'">
+                                {{(user?.user?.first_name.toUpperCase()) + ' ' +(user?.user?.last_name | titlecase)}}
+                              </h4>
+                              <div class="date">
+                                <span>{{user?.sentTime | bellDateFormat}}</span><span>{{user?.sentTime |
+                                  date:'shortTime'}}</span>
+                              </div>
+                            </div>
+                            <p class="user-inner-html"
+                              [innerHTML]="user.message.includes('<img') && !user.message.includes('<a') ? 'Image': user.message.endsWith('</a><div></div>') ? 'Video': (user.message | stripHtmlTags | safeHtml  : user.user: 'notification')">
+                            </p>
+                          </div>
+                          <!-- </div> -->
+                        </a>                        
+                        <!-- <div class="action-wrap" (click)="unreadeMessage(user)" data-toggle="tooltip" data-placement="top" [title]="user?.unreadCount > 0 ? 'Mark as read' : ''">
+                          <span class="message_indicator" *ngIf="user?.unreadCount > 0"></span>
+                        </div> -->
+                      </li>
+                      <li class="inside-loader" *ngIf="isScroll">
+                        <div class="theme-loader"></div>
+                      </li>
+                    </ul>
+                    <div class="btn-all-messages">
+                      <a href="#"
+                        [routerLink]="(proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/': '/') + profileUrl + '/message-chat'"
+                        title="View all messages" (click)="onMessageClick()">View all messages</a>
+                    </div>
+                  </mat-tab>
+
+                  <mat-tab>
+                    <ng-template class="notiCss" mat-tab-label>
+                      <span (click)="unreadNotification()">Notifications<span *ngIf="unreadNotificationCount > 0"
+                          [ngClass]="{'message-notifications notiCss': (unreadNotificationCount)}">{{
+                            unreadNotificationCount > 0 ? unreadNotificationCount : ''}}</span>
+                      </span>
+                    </ng-template>
+                    <!-- changes for notification by nishant on 28/09/2022.EWO-2010. -->
+                    <ul class="blank-notification"
+                      *ngIf="unreadNotificationList && unreadNotificationList?.data && !unreadNotificationList.data.length ">
+                      <li class="no-result-data-title">Tip</li>
+                      <li class="no-result-content">Notifications will be displayed here when you
+                        participate in Conversations and follow users.</li>
+                    </ul>
+                    <ul class="notifications-list messages-list"
+                      *ngIf="unreadNotificationList && unreadNotificationList?.data && unreadNotificationList.data.length > 0">
+                      <!-- <li *ngIf=" !unreadNotificationList?.length == 0" style="height: 200px;">No notification to show</li> -->
+
+                      <li *ngFor="let user of unreadNotificationList?.data; let i = index">
+                        <!-- open notification screen by nishant on 1/11/2022.EWO-2894. -->
+                        <a href="{{notificationUrl}}" (click)="openNotfication()" class="align-items-start">
+                        <span class="user-img">
+                          <img alt="user-img" class=""
+                            [src]="!user.user?.picture ? '/assets/img/noImage.png': user.user?.picture">
+                        </span>
+                        <div class="user_img_cnt pt-1">
+                          <!-- <div [ngSwitch]="user.type"> -->
+                          <!-- <p [ngSwitch]="user.type"> -->
+                          <!-- <p *ngSwitchCase="'new-reply'"> -->
+                            <div class="d-flex align-itemns-center justify-content-between">
+                              <p [innerHtml]="sanitizer.bypassSecurityTrustHtml(user.message)" class="notification-msg">
+                              </p>
+                              <div class="date">
+                                <span>{{user?.timestamp | bellDateFormat}}</span><span>{{user?.timestamp | date:'shortTime'}}</span>
+                              </div>
+                            </div>
+                              
+                          <!-- <p *ngSwitchCase="'follow'">
+                            <span><b>{{user?.user?.business_name ? user?.user?.business_name:
+                                user?.user?.name}}</b></span>
+                            {{user.message}}
+                          </p>
+                          <p *ngSwitchCase="'like'">
+                            <span><b>{{user?.user?.business_name ? user?.user?.business_name:
+                                user?.user?.name}}</b></span>
+                            {{user.message}}
+                          </p> -->
+                           
+                          </div>
+                          <!-- </div> -->
+                        </a>
+                        <!-- <div class="action-wrap">
+                          <a href="javascript:void(0)">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M6.0013 0.020752C6.48555 0.0207203 6.95145 0.205992 7.30344 0.53856C7.65542 0.871129 7.8668 1.32578 7.89422 1.80925L7.89714 1.91659H10.9596C11.0705 1.91662 11.1772 1.95873 11.2582 2.0344C11.3392 2.11008 11.3884 2.21368 11.396 2.32427C11.4035 2.43485 11.3688 2.54419 11.2989 2.63018C11.2289 2.71616 11.1289 2.77239 11.0191 2.7875L10.9596 2.79159H10.4953L9.74864 10.3866C9.71122 10.7652 9.54045 11.1182 9.26679 11.3826C8.99314 11.647 8.63443 11.8054 8.25472 11.8298L8.15205 11.8333H3.85055C3.4699 11.8332 3.10166 11.6979 2.81164 11.4513C2.52161 11.2048 2.3287 10.8632 2.26739 10.4875L2.25397 10.386L1.50672 2.79159H1.04297C0.937247 2.79158 0.835103 2.75329 0.755426 2.6838C0.675749 2.61432 0.62393 2.51833 0.609552 2.41359L0.605469 2.35409C0.605473 2.24836 0.64376 2.14622 0.71325 2.06654C0.782739 1.98687 0.878729 1.93505 0.983469 1.92067L1.04297 1.91659H4.10547C4.10547 1.41378 4.30521 0.931566 4.66075 0.576029C5.01628 0.220491 5.4985 0.020752 6.0013 0.020752ZM9.61622 2.79159H2.3858L3.12489 10.3003C3.14125 10.4678 3.21508 10.6245 3.33385 10.7438C3.45262 10.8631 3.609 10.9376 3.77647 10.9548L3.85055 10.9583H8.15205C8.50205 10.9583 8.79897 10.7103 8.86664 10.3738L8.8783 10.3003L9.61563 2.79159H9.61622ZM7.02214 4.39575C7.12786 4.39576 7.23 4.43404 7.30968 4.50353C7.38935 4.57302 7.44117 4.66901 7.45555 4.77375L7.45964 4.83325V8.91658C7.4596 9.02743 7.41749 9.13413 7.34182 9.21513C7.26614 9.29613 7.16254 9.34538 7.05196 9.35293C6.94137 9.36049 6.83203 9.32578 6.74604 9.25583C6.66006 9.18588 6.60383 9.0859 6.58872 8.97608L6.58464 8.91658V4.83325C6.58464 4.71722 6.63073 4.60594 6.71278 4.52389C6.79482 4.44185 6.9061 4.39575 7.02214 4.39575ZM4.98047 4.39575C5.08619 4.39576 5.18833 4.43404 5.26801 4.50353C5.34769 4.57302 5.39951 4.66901 5.41389 4.77375L5.41797 4.83325V8.91658C5.41793 9.02743 5.37583 9.13413 5.30015 9.21513C5.22448 9.29613 5.12088 9.34538 5.01029 9.35293C4.8997 9.36049 4.79036 9.32578 4.70438 9.25583C4.61839 9.18588 4.56216 9.0859 4.54705 8.97608L4.54297 8.91658V4.83325C4.54297 4.71722 4.58906 4.60594 4.67111 4.52389C4.75316 4.44185 4.86444 4.39575 4.98047 4.39575ZM6.0013 0.895752C5.74511 0.895761 5.49828 0.992102 5.30982 1.16565C5.12136 1.3392 5.00505 1.57726 4.98397 1.83259L4.98047 1.91659H7.02214C7.02214 1.64584 6.91458 1.38619 6.72314 1.19475C6.5317 1.0033 6.27204 0.895752 6.0013 0.895752Z"
+                                fill="#666666" />
+                            </svg>
+                          </a>
+                          <span class="message_indicator"></span>
+                        </div> -->
+                      </li>
+                    </ul>
+                    <!-- notification changes by nishant on 29/09/2022.EWO-2010 -->
+                    <div class="btn-all-messages">
+                      <a href="{{notificationUrl}}" (click)="openNotfication()" title="View all notifications">View all
+                        notifications</a>
+                    </div>
+                  </mat-tab>
+                </mat-tab-group>
+              </div>
+
+              <ul *ngIf="showNoti" class="dropdown-menu notification-list-header">
+                <li class="notifHeadingOuter">
+                  <h2>Notifications</h2>
+                  <span class="icon-gear navy icon--md"></span>
+                </li>
+                <li>
+                  <ul component="notifications/list" class="notification-list">
+                    <li>
+                      <a class="imgNotif" href="/user/nodebb-test">
+                        <img class="pull-left user-img avatar avatar-md avatar-rounded"
+                          [src]="serverURL + '/uploads/thumb/5d80a50ded12a1350083cb05BonwWert4PGh9bcz5cb08644155405150492fe4fka2SrswvcH9g9ZMazulmaury-saavedra-615963-unsplash.jpg'" /></a>
+                      <div class="pull-right mark-read" aria-label="Mark Read"></div>
+                      <a href="/post/239">
+                        <span class="pull-right relTime">2d</span>
+                        <span class="text"><strong>nodebb test</strong> has posted a reply
+                          to: <strong>After Markdown</strong></span>
+                      </a>
+                      <div class="clear"></div>
+                    </li>
+                  </ul>
+                </li>
+                <li class="notif-dropdown-link">
+                  <a href="#" class="mark-all-read">Mark all notifications read</a>
+                </li>
+                <li class="notif-dropdown-link seeAllNotif">
+                  <a href="/notifications">See all notifications</a>
+                </li>
+              </ul>
+            </li>
+            <li (click)="$event.stopPropagation(); showNoti = true">
+              <div class="userLogin" *ngIf="currentUser; else signBtn" (clickOutside)="showDropDown = false">
+                <a class="userName" #hiddenLabel href="javascript:;" (click)="onToggleUser()">
+                  <img [src]="currentUser?.picture_url" alt="">
+                  <span></span>
+                </a>
+
+                <!-- <div class="userName" (click)="showDropDown = !showDropDown"> -->
+                <!-- My EWO -->
+                <!-- {{
+                    proUserRoles.indexOf(currentUser?.role) > -1
+                      ? "Account"
+                      : "EWO"
+                  }} -->
+                <!-- </div> -->
+                <ul class="logoutnav" *ngIf="showDropDown">
+                  <li class="logoutnavProfile" *ngIf="proUserRoles.indexOf(currentUser?.role) === -1">
+                    <!--(click)="showDropDown = false" abid-->
+                    <a  [routerLink]="
+                        (proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/' : '/') + profileUrl ">
+                      <div class="userImg"
+                        [ngStyle]="{'background-image': 'url(\'' + currentUser?.picture_url + '\')' }">
+                      </div>
+                      <span class="fw-bold">{{ userName }}</span>
+                    </a>
+                  </li>
+                  <li class="logoutnavProfile" *ngIf="proUserRoles.indexOf(currentUser?.role) > -1">
+                    <!--(click)="showDropDown = false" abid-->
+                    <a  [routerLink]="
+                        (proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/' : '/') + profileUrl ">
+                      <div class="userImg"
+                        [ngStyle]="{ 'background-image': 'url(\'' + currentUser?.picture_url + '\')' }">
+                      </div>
+                      <!-- <span class="fw-bold bg-info">{{
+                        business?.name?.name
+                      }}</span> -->
+                      <span class="fw-bold">{{ currentUserBusiness }}</span>
+                      <!-- business?.name.name -->
+                    </a>
+                  </li>
+                  <li>
+                    <!--abid(click)="showDropDown = false"-->
+                    <a   [routerLink]="(proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/' : '/') + profileUrl">
+                      {{ proUserRoles.indexOf(currentUser?.role) > -1 ? "View" : "My" }}
+                      Profile
+                    </a>
+                  </li>
+                  <!-- <li>
+                    <a
+                    [routerLink]="[(proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/account/basic-registration' : '/user/' + currentUser?.username + '/edit-profile')]"
+                    (click)="broadcaster.showMyInfoView(true)">
+                      Account Settings
+                    </a>
+                  </li> commented by abid to open in new tab with ctrl click
+                (click)="broadcaster.showMyInfoView(true)"
+                -->
+                  <li *ngIf="proUserRoles.indexOf(currentUser?.role) == -1">
+                    <a [routerLink]="[(proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/account/basic-registration' : '/user/' + currentUser?.username + '/edit-profile')]"
+                      >
+                      Account Settings
+                    </a>
+                  </li>
+                  <li *ngIf="proUserRoles.indexOf(currentUser?.role) > -1">
+                    <a   [routerLink]="'/pro/account'">Account Home</a>
+                  </li>
+                  <!--
+                     commented by abid ermoved click event to open dropdown in new tabs 
+                (click)="showDropDown = false" 
+                    <li *ngIf="proUserRoles.indexOf(currentUser?.role) > - 1">
+                    <a (click)="showDropDown = false"
+                      [routerLink]="(proUserRoles.indexOf(currentUser?.role) > - 1  ? '/pro/user/' : '/user/') + reviewsUrl">
+                      My Reviews</a>
+                  </li> -->
+                  <!-- <li>
+                    <a (click)="showDropDown = false"
+                      [routerLink]="(proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/manage-media/' : '/user/') + mediabooksUrl">
+                      My Mediabooks
+                    </a>
+                  </li> 
+                commented by abid ermoved click event to open dropdown in new tabs 
+                (click)="showDropDown = false"
+                -->
+                  <li>
+                    <a 
+                      [routerLink]="(proUserRoles.indexOf(currentUser?.role) > -1 ? '/pro/user/' : '/user/') + mediabooksUrl">
+                      My Mediabooks
+                    </a>
+                  </li>
+
+                  <!-- <li *ngIf="proUserRoles.indexOf(currentUser?.role) > - 1">
+                    <a href="{{communityUrl}}">
+                      My Community
+                    </a>
+                  </li> -->
+                  <!-- <li><a href="{{ preUrl }}">Conversation Settings</a></li> -->
+                  <li>
+                    <a [routerLink]="['/feedback']">Support</a>
+                  </li>
+                  <!--<li><a title="Help" href="javascript:$zopim.livechat.window.show();">Help</a></li>-->
+                  <!-- <li *ngIf="proUserRoles.indexOf(currentUser?.role) === - 1">
+                    <a [href]="WP_LINK+'help-for-users'">Help - Users</a></li>
+                  <li *ngIf="proUserRoles.indexOf(currentUser?.role) > - 1">
+                    <a [href]="WP_LINK+'help-for-business'">Help - Business</a></li> -->
+                  <li><a [href]="WP_LINK + 'help'">Help</a></li>
+                  <li class="logoutLink">
+                    <a href="javascript:;" (click)="logout()">Sign Out</a>
+                  </li>
+                </ul>
+              </div>
+              <ng-template #signBtn>
+                <div class="d-flex signInblock">
+                  <a href="javascript:void(0);" [routerLink]="'/signin'" class="userlogin">
+                    <svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="15" cy="20" r="14.5" fill="white" stroke="#888888"/>
+                      <path d="M23 28V26C23 24.9391 22.5786 23.9217 21.8284 23.1716C21.0783 22.4214 20.0609 22 19 22H11C9.93913 22 8.92172 22.4214 8.17157 23.1716C7.42143 23.9217 7 24.9391 7 26V28" stroke="#888888" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M15 19C17.2091 19 19 17.2091 19 15C19 12.7909 17.2091 11 15 11C12.7909 11 11 12.7909 11 15C11 17.2091 12.7909 19 15 19Z" stroke="#888888" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                  <a href="javascript:void(0);" [routerLink]="'/signin'" class="btn btn-primary white bg--green cutomBtn">
+                    User login
+                  </a>
+                </div>
+              </ng-template>
+            </li>
+            <li *ngIf="!currentUser?.first_name">
+              <a href="javascript:void(0);" class="btn btn-dark white" [routerLink]="'/growth'">
+                Pro portal
+              </a>
+            </li>
+          </ul>
+
+          <div class="mobileMenu">
+            <a class="nav" href="javascript:;" (click)="openMobileMenu()">
+              <span></span>
+            </a>
+
+            <div class="navigation-part">
+              <ul>
+                <li>
+                  <a [ngClass]="{
+                      mobile_stories: true,
+                      active: showStories
+                    }" href="javascript:;" (click)="showStories = !showStories">
+                    <span class="text uppercase">Magazine</span>
+                    <i class="zmdi zmdi-chevron-down myg"></i>
+                  </a>
+                  <div class="dropdown" *ngIf="categories && showStories">
+                    <div class="accordion_container mobileToggle-view myclass" *ngFor="let item of categories">
+                      <div [ngClass]="{
+                          accordin_row: true,
+                          story_sub_cat:
+                            item?.sub_cateogory &&
+                            item.sub_cateogory.length > 0
+                        }" class="accordin_row">
+                        <div class="accordion_head">
+                          <a [ngClass]="{ active: item.show }" [href]="WP_STORIES_LINK + item?.url"
+                            [innerHTML]="item?.name"></a>
+                          <a href="javascript:void(0);" class="addIcon" *ngIf="
+                              item?.sub_cateogory &&
+                              item.sub_cateogory.length > 0
+                            " (click)="item.show = !item.show"><i class="zmdi zmdi-chevron-down"></i></a>
+                        </div>
+                        <div class="accordion_body" *ngIf="
+                            item?.sub_cateogory &&
+                            item.sub_cateogory.length > 0 &&
+                            item?.show
+                          ">
+                          <ul class="subcategory sublist">
+                            <li *ngFor="let sub_item of item?.sub_cateogory">
+                              <a class="mobile_stories" [href]="WP_STORIES_LINK + sub_item?.url">
+                                <span class="text uppercase">{{
+                                  sub_item?.name
+                                  }}</span>
+                              </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <a class="mobile_stories" href="{{ disscussion_link }}"><span
+                      class="text uppercase">Conversations</span></a>
+                </li>
+                <li><span class="text uppercase">Find Providers</span></li>
+              </ul>
+              <div class="footerLink">
+                <h2>Connect With Us</h2>
+                <ul class="s-connect">
+                  <li>
+                    <a href="#"><span class="social_icon"><img src="assets/img/blog-w.svg" /></span></a>
+                  </li>
+                  <li>
+                    <a href="#"><span class="social_icon"><img src="assets/img/x-twitter-w.svg" width="20" /></span></a>
+                  </li>
+                  <li class="fb_pd">
+                    <a href="#"><span class="social_icon"><img src="assets/img/facebook-w.svg" /></span></a>
+                  </li>
+                  <li class="fb_pd">
+                    <a href="#"><span class="social_icon"><img src="assets/img/youtube-w.svg" /></span></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-search find-pros ms-0">
+      <div class="header_first_wrapper">
+        <div class="all_location">
+          <!-- Ali 16-02-2024-->
+          <!-- <div class="all-box">
+            <a href="javascript:void(0);" title="All" (click)="showDropDownclick = !showDropDownclick">All
+              <svg width="19" height="15" viewBox="0 0 19 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink">
+                <rect width="19" height="15" fill="url(#pattern0)" />
+                <defs>
+                  <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+                    <use xlink:href="#image0_691_523" transform="translate(-0.0075188) scale(0.0112782 0.0142857)" />
+                  </pattern>
+                  <image id="image0_691_523" width="90" height="70"
+                    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABGCAYAAABMvIPiAAACJElEQVR4Ae3cUarCMBCF4T64A3UVugRXpD7qCnUDugtXEZkLwjDcRCf1BB/+QrkJ2il85rYpOXQqbEMEpiFn4SQF6EGDAGigBwkMOg0jGuhBAoNOw4j+BejH41Fut1u5Xq/lcrmwNwzM6H6/FzP7b6uOaAM+nU5lt9uV7XZbNpsNe8PAjMzqfD7/Dc6IXYXe7/dlvV6XaZrYEwZmdjweo3P9gWW5XJbFYgFyAtkGpZmtViug1f+haejD4cClIzma7UdMXzrsZmgXdm6Gn00C/M3QZh9xq94M7Ys2VbGDmN69n9p2T+/iL0J/nkBzRM8rzdFeAGivIWwDLcT1pYH2GsI20EJcXxporyFsAy3E9aWB9hrCNtBCXF8aaK8hbAMtxPWlgfYawjbQQlxfGmivIWwDLcT1pYH2GsJ2E5oAzfuVlVewqHuFhQDNZ2uFr2CRXzM0u7hVRzQBmr7gUHoVnABNH3Q61wH0IGgCNH3Q6UsHAZr+myEBmka++TVN6/3bPb2L0xP68wSq07t5ZTk6CgAdRUR9oEWwsSzQUUTUB1oEG8sCHUVEfaBFsLEs0FFE1AdaBBvLAh1FRH2gRbCxLNBRRNQHWgQbywIdRUR9oEWwsSzQUUTUb0IToCFA83NvwyFA0/EqiDnv9EivgpPr6IsbEKAZNLLT0ARo+kZ0+tJBgIYAzU++6JAAjegBJFu2+cCSLcb36wJA122++gnQX+WsF3sCEKgtLl61BsUAAAAASUVORK5CYII=" />
+                </defs>
+              </svg></a>
+
+            <div class="hamburger-dropdown" *ngIf="showDropDownclick">
+              <ul class="hamburger-list">
+                <li><a href="#" title="Explore" class="disabled">Explore</a></li>
+                <li><a href="#" title="Experiences" class="disabled">Experiences</a></li>
+                <li><a href="#" title="Community Feed" class="disabled">Community Feed</a></li>
+                <li><a href="#" title="Wellness Apps" class="disabled">Wellness Apps</a></li>
+                <li><a href="#" title="ewo Calendar" class="disabled">ewo Calendar</a></li>
+              </ul>
+            </div>
+          </div> -->
+          <div class="location-box ms-md-8 ms-1" [ngClass]="{'hide-location-icon':!currentUser}">
+            <!-- <div class="location-box" [hidden]="!currentUser"> -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+              <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+            </svg>
+            <div [hidden]="!currentUser">
+              <div (click)="zipcode()" class="d-flex align-itemns-center">
+                <span class="text-333">
+                  {{ sessionUserLocation?.city ? sessionUserLocation?.city : globalSearchParams?.city }}{{
+                  (sessionUserLocation && sessionUserLocation.city) || (globalSearchParams && globalSearchParams.city) ?
+                  ','
+                  :'' }} {{ sessionUserLocation?.state ? sessionUserLocation?.state : globalSearchParams?.st }}
+                  {{sessionUserLocation?.zip ? sessionUserLocation?.zip : globalSearchParams?.zip }}
+                </span>
+                <span class="editLoc d-inline-block ms-1">
+                  <svg width="9" height="9" viewBox="0 0 9 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 7.12526V9H1.87474L7.40397 3.47077L5.52923 1.59603L0 7.12526ZM8.85377 2.02097C9.04874 1.826 9.04874 1.51104 8.85377 1.31607L7.68393 0.14623C7.48896 -0.0487432 7.174 -0.0487432 6.97903 0.14623L6.06416 1.0611L7.9389 2.93584L8.85377 2.02097Z" fill="#666666"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header_second_wrapper">
+        <app-universal-search></app-universal-search>
+      </div>
+ 
+      <!-- <div class="header_third_wrapper text-end hidesm">
+        <div *ngIf="!currentUser?.first_name" class="d-inline-block">
+          <a href="javascript:void(0);" class="btn btn-primary
+              white btn--md bg--green utomBtn pros-enter-btn
+            " [routerLink]="'/growth'">Pro portal</a>
+        </div>
+      </div> -->
+ 
+    </div>
+    <div class="mobileview">
+      <div class="moblieSearch">
+      
+        <app-universal-search></app-universal-search>
+        <!-- <div class="input imputsearch">
+          <input type="text" [(ngModel)]="searchStr" placeholder="Search Stories, Photos, Conversations & More..."
+            maxlength="30" autocomplete="off" (keyup)="headercommonSearch($event)" (click)="headercommonSearch($event)"
+            style="font-weight: bold" />
+
+          <span class="closeSearch"></span>
+          <button class="btn white btn--sm bg--green" (click)="searchData(searchStr, 'photoicon', 'Photos', '')">
+            <img src="assets/img/left-arrow.svg" />
+          </button>
+          <span class="placeholdertext" [ngStyle]="{
+              display: 'inline',
+              left: pHStyle.left,
+              color: pHStyle.color
+            }" *ngIf="pHStyle.is_display">
+            in <span class="changeTexthover">{{ pHStyle?.phText }}</span></span>
+          <div id="autosearch" [ngStyle]="{ display: showSearchList ? 'block' : 'none' }">
+            <ng-container *ngFor="let item of searchList">
+              <div class="stories_search" *ngIf="
+                  item.key != 'recent' ||
+                  (item.key == 'recent' && item.result.length > 0)
+                ">
+                <i class="{{ item.icon }}"></i>
+                <div [ngClass]="{
+                    searchselected: true,
+                    fl01: true,
+                    active: hoverContent == item.key
+                  }" style="cursor: pointer" (click)="
+                    searchData(
+                      searchStr,
+                      item.key,
+                      item.key == 'recent' ? 'Photos' : item.category,
+                      ''
+                    )
+                  " (mouseover)="showActive(item)">
+                  <span class="keyword">
+                    <a href="javascript:void(0);" class="keyword_link"><b>{{ searchStr }}</b></a>
+                  </span>
+                  <span class="in-categoryin">
+                    in
+                    <span class="coverText">{{ item?.name }}</span>
+                  </span>
+                </div>
+                <ng-container *ngIf="item.result">
+                  <div class="guide_search" *ngFor="let rec of item.result">
+                    <div class="searchselected" style="cursor: pointer" (click)="
+                        searchData(
+                          rec?.search_key,
+                          item.key == 'recent' ? rec?.category : item.key,
+                          item.key == 'recent' ? rec?.category : item.category,
+                          'save'
+                        )
+                      " (mouseover)="showActive(item)">
+                      <span class="keyword">
+                        <a href="javascript:void(0);" class="keyword_link">{{
+                          rec?.search_key
+                          }}</a>
+                      </span>
+                      <span class="in-categoryin">
+                        in
+                        <span class="coverText" *ngIf="item.key != 'recent'; else recentSearchName">{{ item?.name
+                          }}</span>
+                        <ng-template #recentSearchName>
+                          <span class="coverText">
+                            {{ rec?.category }}
+                          </span>
+                        </ng-template>
+                      </span>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+
+          <div id="autosearch" [ngStyle]="{ display: showTrendingList ? 'block' : 'none' }">
+            <div class="trending_search" *ngIf="trendingList.length > 0">
+              <span class="trending_heading"> Trending searches </span>
+            </div>
+            <div class="trending_data">
+              <ng-container *ngFor="let item of trendingList">
+                <div class="trending_search">
+                  <div [ngClass]="{ searchselected: true, fl01: true }" style="cursor: pointer" (click)="
+                      searchData(
+                        item?.search_key,
+                        item.category,
+                        item.category,
+                        ''
+                      )
+                    ">
+                    <span class="keyword">
+                      <a href="javascript:void(0);" class="keyword_link"><b>{{ item?.search_key }}</b></a>
+                    </span>
+                    <span class="in-categoryin">
+                      in
+                      <span class="coverText">{{ item?.category }}</span>
+                    </span>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div> -->
+
+
+      </div>
+      <ul class="headerIcon">
+        <li title="Search" class="hide_md"><span class="searchicon"></span></li>
+        <!-- ali <li><a title="Chat" href="javascript:;" ><i class="chat-icon"></i></a></li> -->
+        <!-- ali <li class="chat-counter" *ngIf="currentUser && currentUser.first_name">
+          <a title="Chat" href="{{ chatUrl }}"><i class="chat-icon"></i><span *ngIf="unreadMsgCount > 0"
+              class="chat-count-wrapper">{{ unreadMsgCount > 0 ? (unreadMsgCount > 99 ? biggerNum : unreadMsgCount) : ""
+              }}</span></a>
+        </li> -->
+        <li class="chat-counter" *ngIf="currentUser && currentUser.first_name" (clickOutside)="showMoNoti = false">
+          <a title="Notification" href="{{ notfication_link }}"><i class="alert-icon"></i><span
+              *ngIf="unreadNoteCount > 0" class="notification-count-wrapper">{{ unreadNoteCount > 0 ? (unreadNoteCount >
+              99 ? biggerNum : unreadNoteCount) : "" }}</span></a>
+            <ul *ngIf="showMoNoti" class="dropdown-menu notification-list-header">
+              <li class="notifHeadingOuter">
+                <h2>Notifications</h2>
+                <span class="icon-gear navy icon--md"></span>
+              </li>
+              <li>
+                <ul component="notifications/list" class="notification-list">
+                  <li>
+                    <a class="imgNotif" href="/user/nodebb-test">
+                      <img class="pull-left user-img avatar avatar-md avatar-rounded" [src]="
+                          serverURL +
+                          'uploads/thumb/5d80a50ded12a1350083cb05BonwWert4PGh9bcz5cb08644155405150492fe4fka2SrswvcH9g9ZMazulmaury-saavedra-615963-unsplash.jpg'
+                        " /></a>
+                    <div class="pull-right mark-read" aria-label="Mark Read"></div>
+                    <a href="/post/239">
+                      <span class="pull-right relTime">2d</span>
+                      <span class="text"><strong>nodebb test</strong> has posted a reply to:
+                        <strong>After Markdown</strong></span>
+                    </a>
+                    <div class="clear"></div>
+                  </li>
+                </ul>
+              </li>
+              <li class="notif-dropdown-link">
+                <a href="#" class="mark-all-read">Mark all notifications read</a>
+              </li>
+              <li class="notif-dropdown-link seeAllNotif">
+                <a href="/notifications">See all notifications</a>
+              </li>
+            </ul>
+        </li>
+        <!-- <li *ngIf="currentUser">
+          <a title="Help" href="javascript:$zopim.livechat.window.show();"><i class="help-icon"></i></a>
+        </li> -->
+        <li (click)="$event.stopPropagation()">
+          <a href="javascript:;" *ngIf="currentUser; else signInMobBtn" (clickOutside)="showMoDropDwon = false">
+            <div class="userLogin">
+              <div class="userImg" (click)="showMoDropDwon = !showMoDropDwon" [ngStyle]="{
+                  background: 'url(\'' + currentUser?.picture_url + '\')'
+                }"></div>
+              <ul class="logoutnav" *ngIf="showMoDropDwon">
+                <li class="logoutnavProfile" *ngIf="proUserRoles.indexOf(currentUser?.role) === -1">
+                  <a (click)="showDropDown = false" [routerLink]="
+                      (proUserRoles.indexOf(currentUser?.role) > -1
+                        ? '/pro/'
+                        : '/') + profileUrl
+                    ">
+                    <div class="userImg" [ngStyle]="{
+                        'background-image': 'url(\'' + currentUser?.picture_url + '\')'
+                      }"></div>
+                    <span class="fw-bold">{{
+                      userName
+                      }}</span>
+                  </a>
+                </li>
+                <li class="logoutnavProfile" *ngIf="proUserRoles.indexOf(currentUser?.role) > -1">
+                  <a (click)="showDropDown = false" [routerLink]="
+                      (proUserRoles.indexOf(currentUser?.role) > -1
+                        ? '/pro/'
+                        : '/') + profileUrl
+                    ">
+                    <div class="userImg" [ngStyle]="{
+                        'background-image': 'url(\'' + currentUser?.picture_url + '\')'
+                      }"></div>
+                    <span class="fw-bold">{{
+                      business?.name?.name
+                      }}</span>
+                  </a>
+                </li>
+                <li>
+                  <a (click)="showDropDown = false" [routerLink]="
+                      (proUserRoles.indexOf(currentUser?.role) > -1
+                        ? '/pro/'
+                        : '/') + profileUrl
+                    ">
+                    {{
+                    proUserRoles.indexOf(currentUser?.role) > -1
+                    ? "View"
+                    : "View"
+                    }}
+                    profile</a>
+                </li>
+                <li *ngIf="
+                    currentUser && proUserRoles.indexOf(currentUser?.role) > -1
+                  ">
+                  <a (click)="showDropDown = false" [routerLink]="'/pro/account'">View Account Home</a>
+                </li>
+                <!-- <li>
+                  <a (click)="showDropDown = false" [routerLink]="
+                      (proUserRoles.indexOf(currentUser?.role) > -1
+                        ? '/pro/manage-media/'
+                        : '/user/') + mediabooksUrl
+                    ">
+                    Mediabooks</a>
+                </li> -->
+                <li>
+                  <a (click)="showDropDown = false"
+                    [routerLink]="(proUserRoles.indexOf(currentUser?.role) > - 1  ? '/pro/' : '/user/') + mediabooksUrl">
+                    My Mediabooks</a>
+                </li>
+                <li><a href="{{ preUrl }}">Conversation Settings</a></li>
+                <li>
+                  <a [routerLink]="['/feedback']" >Support</a>
+                </li>
+                <!-- <li *ngIf="proUserRoles.indexOf(currentUser?.role) === - 1">
+                  <a [href]="WP_LINK+'help-for-users'">Help - Users</a></li>
+                <li *ngIf="proUserRoles.indexOf(currentUser?.role) > - 1">
+                  <a [href]="WP_LINK+'help-for-business'">Help - Business</a></li> -->
+                <li><a [href]="WP_LINK + 'help'">Help</a></li>
+                <li class="logoutLink">
+                  <a href="javascript:;" (click)="logout()">Sign Out</a>
+                </li>
+              </ul>
+            </div>
+          </a>
+          <ng-template #signInMobBtn>
+            <div class="d-flex align-items-center">
+              <!-- <a href="javascript:void(0);" class="btn white btn--md bg--green cutomBtn me-2 pros-enter-btn"
+                [routerLink]="'/growth'" style="width: 40px">Pros</a> -->
+              <a href="javascript:void(0);" routerLink="/signin">
+                <i class="profile-icon"></i>
+              </a>
+            </div>
+          </ng-template>
+        </li>
+      </ul>
+    </div>
+    <div class="secondary-nav-mobile hidemd">
+      <ul class="navtop d-flex justify-content-between">
+         <li class="nav-item">
+            <a class="nav-link" [routerLink]="'/'" [ngClass]="{ 'active': isActive('/') }">                     
+               Media
+            </a>
+         </li>
+         <li class="nav-item">
+            <a class="nav-link" href="{{ WP_STORIES_LINK }}">                     
+               Magazine
+            </a>
+         </li>
+         <li class="nav-item">
+            <a class="nav-link" [routerLink]="'/find-pros'"  [ngClass]="{ 'active': isActive('/find-pros') }">                     
+               Services
+            </a>
+         </li>
+         <li class="nav-item">
+            <a class="nav-link" href="{{ disscussion_link }}">                     
+               Conversations
+            </a>
+         </li>            
+      </ul>  
+   </div>
+  </div>
+</header>

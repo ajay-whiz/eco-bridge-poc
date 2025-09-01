@@ -1,0 +1,11 @@
+<ul class="nav navbar-nav navbar-right pull-right">
+    <li class="dropdown top-menu-item-xs">
+        <a href="" class="dropdown-toggle profile waves-effect waves-light" data-bs-toggle="dropdown" aria-expanded="true"> <span class="paddingR10"><%=  currentUser.first_name  %>  <%=  currentUser.last_name  %></span> <img src="<%=  currentUser.picture_url  %>" alt="user-img" class="rounded-circle"> </a>
+        <ul class="dropdown-menu">
+            <li class="dropdown-item"><a href="<%= admin_url %>user/edit/<%=currentUser._id  %>"><i class="ti-settings m-r-10 text-custom"></i> Edit Profile</a></li>
+            <li class="dropdown-item"><a href="<%= admin_url %>change_password"><i class="ti-settings m-r-10 text-custom"></i> Change Password</a></li>
+            <li class="divider"></li>
+            <li class="dropdown-item"><a href="<%= admin_url %>logout"><i class="ti-power-off m-r-10 text-danger"></i> Logout</a></li>
+        </ul>
+    </li>
+</ul>

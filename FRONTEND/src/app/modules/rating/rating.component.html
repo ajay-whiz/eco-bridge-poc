@@ -1,0 +1,9 @@
+<div class="review-rating">
+  <ng-template #t let-fill="fill">
+    <span class="star" [ngClass]="'me-'+spacing" [class.full]="fill === 100" [style.font-size]="fontSize">
+      <span class="half" [style.width.%]="fill"><i class="fas fa-star"></i></span>
+      <i class="fa-regular fa-star" [ngStyle]="starStyle"></i>
+    </span>
+  </ng-template>
+  <ngb-rating [(rate)]="rate" [starTemplate]="t" [readonly]="readonly" [max]="max"></ngb-rating>
+</div>

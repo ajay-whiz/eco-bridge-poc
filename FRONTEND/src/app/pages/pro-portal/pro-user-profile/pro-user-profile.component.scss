@@ -1,0 +1,622 @@
+@import "../../../../scss/variables";
+
+.profile-banner {
+  .btn {
+    &.btn-follow {
+      background: #3ba757;
+      border: 1px solid #3ba757;
+
+      &:hover {
+        background: #fff;
+        color: #3ba757;
+      }
+
+      &.outline {
+        background: #fff;
+        color: #3ba757;
+        border: 1px solid #3ba757;
+
+        &:hover {
+          color: #fff;
+          background: #3ba757;
+          border: 1px solid #3ba757;
+        }
+      }
+
+      &.outline:hover {
+        &.outline span {
+          display: none;
+        }
+
+        &.outline:before {
+          visibility: visible;
+          content: "Unfollow";
+        }
+      }
+    }
+  }
+
+  .awards {
+    border-radius: 5px;
+    min-height: 240px;
+
+    .awards-container {
+      display: grid;
+      grid-template-columns: auto auto auto;
+
+      .award {
+        background-color: #c5c5c5;
+        border: 1px solid #c5c5c5;
+        padding: 23px;
+        font-size: 30px;
+        text-align: center;
+        margin: 6px;
+      }
+    }
+  }
+
+  .icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .stars {
+    img {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .max-width {
+    max-width: 220px;
+    width: 100%;
+    &.btn-a-review{
+      max-width: 300px;
+    }
+  }
+
+  .pro-user-rating{
+    font-size: 16px;
+    margin-bottom: -5px;
+  }
+
+  .followers-following {
+    font-size: 14px;
+    a:hover {
+      color: $primary !important;
+    }
+  }
+
+  .public-profile-text{
+    background-color: rgba(51, 51, 51, 0.6);
+    border-radius: 4px;
+    color: #fff;
+    height: 40px;
+    border: 1px solid #fff;
+    line-height: 24px;
+  }
+
+  .user-location {
+    font-size: 14px !important;
+    &.ps-px-16{
+      font-size: 16px !important;
+    }
+  }
+  
+}
+:host ::ng-deep{
+.rating-card {
+  app-rating {
+    padding-top: 1px;
+    .star{
+      font-size: 14px !important;
+    }
+  }
+}
+}
+// Progress
+@keyframes host-my-cmp_loader {
+  0% {
+    width: 0;
+  }
+  20% {
+    width: 10%;
+  }
+  25% {
+    width: 24%;
+  }
+  43% {
+    width: 41%;
+  }
+  56% {
+    width: 50%;
+  }
+  66% {
+    width: 52%;
+  }
+  71% {
+    width: 60%;
+  }
+  75% {
+    width: 76%;
+  }
+  94% {
+    width: 86%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.progress-bar {
+  border-radius: 60px;
+  overflow: hidden;
+  width: 100%;
+}
+.progress-bar span {
+  display: block;
+}
+.bar {
+  background: rgba(0, 0, 0, 0.075);
+}
+.progress {
+  width: 100%;
+  height: 0.5rem !important;
+}
+.progress {
+  -webkit-animation: loader 8s ease infinite;
+  animation: loader 8s ease infinite;
+  background: #75b800;
+  color: #fff;
+  padding: 4px;
+  width: 0;
+}
+.row.opacity-progress {
+  background: #92929285;
+  border-radius: inherit;
+  height: 25%;
+  width: 100%;
+  margin-top: -3.2rem;
+  margin-left: 0rem;
+  display: block;
+}
+.progress-bar {
+  left: 50%;
+  max-width: 50%;
+  position: absolute;
+  top: 88%;
+  transform: translate3d(-50%, -50%, 0);
+}
+.location-marker-wrapper {
+  display: flex;
+  align-items: center;
+  .map-tagline-wrapper{
+    cursor: pointer;
+    color: #3aa757;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+  }
+  .google-map-icon{
+    cursor: pointer;
+    margin-left: 3px;
+  }
+}
+
+.user-details{
+  min-height: 40px;
+  max-width: 60%;
+  position: relative;
+  @media (max-width:767px){
+    min-height: auto;
+    max-width: 100% !important;
+  }
+}
+
+.btn-primary.message{
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.btn-primary.disabled{
+  background: #333;
+  border: 1px solid #fff;
+  border-radius: 5px;
+}
+
+.disabled-comment {
+  pointer-events: none;
+  cursor: default;
+  background-color: #a9a9a9cc;
+  border-color: #a9a9a9cc;
+}
+
+.text_585858{
+  color: #585858 !important;
+}
+
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  .text-center{
+    .btn-outline-primary{
+      width: 100px;
+      min-width: 100px;
+      white-space: nowrap;
+    }
+  }
+  > div {
+    &:last-child {
+      flex: 1;
+    }
+  }
+  ::ng-deep {
+    .ng-select.custom-grey{
+      min-width: 130px;
+      max-width: 130px;
+      .ng-select-container{
+        border-color: #3AA757;
+        .ng-value-container{
+          padding-left: 12px;
+          background: url(../../../../assets/img/down-arrow.svg) no-repeat right;
+          margin-top: 0;
+          background-size: 8px auto;
+          .ng-placeholder,.ng-value-label{
+            color: #3AA757;
+          }
+        }
+      }
+      &.ng-select-opened{
+        .ng-dropdown-panel{
+          border-color: #ccc; 
+        }
+        .ng-value-container{
+          background-size: 8px auto;
+          background: url(../../../../assets/img/up-arrow.svg) no-repeat right;
+        }
+      }
+      .ng-dropdown-panel{
+        .ng-dropdown-panel-items{
+          .ng-option{
+            font-size: 14px;
+            text-align: left;
+            padding: 6px 12px 6px 10px !important;
+            &.ng-option-disabled{
+              text-align: center;
+              font-size: 14px;
+              padding: 6px 22px 6px 10px !important;
+            }          
+          }
+        }
+      }
+      &.social-select{
+        .ng-select-container{
+          min-height: 40px !important;
+          height: 40px !important;
+          .ng-value-container{            
+            margin-right: 0 !important;
+            justify-content: center;
+          }
+        }
+      }      
+    }
+  }
+
+  .btn + .btn{
+    margin-left: 0px !important;   
+  }
+  .border-grey{
+    padding: 20px 10px;
+  }
+}
+
+.border-grey{
+  padding: 20px 0;
+  border: 1px solid #EAEDF4;
+}
+.ptm20{
+  padding: 20px 0;
+}
+.disabled{
+  pointer-events: none !important;
+  color: #fff !important;
+  border-color: #b1b2b5 !important;
+  background-color: #b1b2b5 !important;
+  opacity: 1;
+}
+
+:host ::ng-deep{
+  .ng-select.custom-grey{
+    .ng-select-container{         
+      .ng-value-container{        
+        margin-right: 12px;
+        padding-right: 12px;
+        padding-left: 12px;
+        margin-top: 0px;
+      }
+    }
+    &:hover{
+      .ng-select-container{
+        border-color: #3AA757;
+        .ng-value-container{
+          .ng-value-label{
+            color: #3AA757;
+          }
+          .ng-input{
+            color: #3AA757;
+          }
+        } 
+        .ng-placeholder{
+          color: #3AA757;
+        }
+      }
+    } 
+    &.ng-select-opened{
+      .ng-dropdown-panel{
+        border-color: #ccc; 
+      }
+      .ng-select-container{
+        border-color: #3AA757;
+        .ng-value-container{
+          .ng-value-label{
+            color: #3AA757;
+          }
+          .ng-input{
+            color: #3AA757;
+          }
+        } 
+        .ng-placeholder{
+          color: #3AA757;
+        }
+      }
+    }
+    .ng-dropdown-panel{
+      width: 170px !important;
+      .ng-dropdown-panel-items{
+        padding: 12px 0;
+        width: 100%;
+        .ng-option{
+          font-weight: 500;
+          color: #333 !important;
+          padding: 8px 12px !important;
+        }
+      }
+    }
+    &.btnsmall{
+      min-width: 80px;
+      max-width: 80px;
+      margin-left: 10px;
+    }
+    &.btnsmall{
+      .ng-select-container{
+        border-color: #3AA757;
+        .ng-value-container{
+          margin-right: 12px;
+          padding-right: 12px;
+          padding-left: 12px;
+          margin-top: 3px;
+          background-image: none;
+          .ng-placeholder{
+            color: #3AA757 !important;
+            font-weight: 400 !important;
+          }
+        }
+      }
+      .ng-dropdown-panel{
+        width: 120px !important;
+        .ng-dropdown-panel-items{
+          padding: 12px 0;
+          width: 100%;
+          .ng-option{
+            font-weight: 500;
+            color: #333 !important;
+            padding: 8px 12px !important;
+          }
+        }
+      &.ng-select-opened{
+        .ng-dropdown-panel{
+          border-color: #ccc; 
+        }
+        .ng-select-container{
+          border-color: #3AA757;
+          height: 40px;
+          min-height: 40px;
+          .ng-value-container{
+            margin-right: 12px;
+            padding-right: 12px;
+            padding-left: 12px;
+            margin-top: 3px;
+            background-image: none;
+            .ng-placeholder{
+              color: #3AA757;
+            }
+          }
+        }
+      }
+      }
+      &.ng-select-opened{
+        .ng-dropdown-panel{
+          border-color: #ccc; 
+        }
+        .ng-select-container{
+          border-bottom: 0px !important;
+        }
+      }
+    }
+  }
+}
+
+.topheight{
+  height: 60px !important;
+}
+
+.delay-2{
+  opacity: 0;
+  -webkit-animation: opacity ease-in 0.15s;
+  animation: opacity ease-in 0.15s;
+  -webkit-animation-fill-mode: forwards;
+  animation-fill-mode: forwards;
+  -webkit-animation-duration: 0.15s;
+  animation-duration: 0.15s;
+  animation-delay: 2s;
+}
+
+@keyframes opacity {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@-webkit-keyframes opacity {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@media (min-width: 1200px){
+  .minh-60{
+    min-height: 60px;
+  }
+}
+
+@media (max-width: 1399px){
+  .profile-sidebar{
+    .text-center {
+      .btn-outline-primary{
+        padding: 8px !important;
+        min-width: 70px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .profile-banner {
+    .user-profile-container {
+      height: 260px;
+      .username-container {
+        padding: 0.25rem 0.25rem 1.25rem 0;
+        .topheight{
+          position: relative;
+          left: 0px;
+          width: 100%;
+        }
+        .public-profile-text{
+          white-space: nowrap;
+        }
+        .btn-publish {
+          font-weight: 400;
+          font-size: 12px;
+          width: auto;
+          height: 35px;
+          padding: 8px;
+          line-height: normal;
+          white-space: nowrap;
+        }
+        .loc-selection{
+          width: 175px;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .profile-banner {
+    margin-top: 0px;
+    padding-left: 0;
+    padding-right: 0;
+    .h-80{
+      height: calc(100% - 100px) !important;
+    }
+    .user-profile-container{
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+      height: 280px !important;    
+      .username-container{    
+        .avatar {       
+          left: 6px;
+          width: 100px;
+          height: 100px;
+          top: calc(100% - 60px);
+        }
+        .user-name{
+          line-height: 20px !important;
+          font-size: 24px !important;
+        }   
+        .user-tag-line,
+        .user-location {
+          font-size: 14px !important;
+          &.ps-px-16{
+            font-size: 16px !important;
+          }
+        }
+        .telephone{
+          img{
+            width: 12px;
+            height: 15px;
+          }
+          span{
+            font-size: 14px;
+          }
+        }
+      }
+      .topheight{
+        gap: 10px;
+        margin-top: 10px !important;
+        left: 0px !important;
+      }
+    }
+    .pt-10 {
+      padding-top: 1.5rem !important;
+    }
+    .pt-7 {
+      padding-top: 1.25rem !important;
+    }
+  }
+  .nav {
+    font-size: 14px;
+    padding: 2rem 0 0 !important;
+    display: flex;
+    justify-content: space-around;
+
+    .nav-item {
+      .nav-link {
+        padding: 0.5rem 0.25rem;
+      }
+    }
+    .active{
+      color:#3aa757;
+    }
+  }
+  :host ::ng-deep .ng-select.custom-grey{
+    width: 170px;
+  }
+}
+
+::ng-deep{
+  @media (max-width:767px){
+    .h-80{
+      height: 150px !important;
+    }
+    #cdk-overlay-6{
+      max-width: 90vw !important;
+      min-width: 90vw !important;
+      padding: 0 20px;
+      margin: 0 auto;
+    }
+    .about-link{
+      color: #3AA757 !important;
+    }
+  }
+  .bushr{
+    font-size: 16px !important;
+  }
+  .companysnap{
+    font-size: 18px !important;
+  }
+  .slider-left-arrow>img,
+  .slider-right-arrow>img{
+    width: 14px;
+  }
+}

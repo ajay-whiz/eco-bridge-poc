@@ -1,0 +1,219 @@
+@import "../../../../../scss/variables";
+
+.pro-user-review-add-edit {
+
+.instruction-wrapper{
+  padding-right: 5rem;
+  margin-bottom: 50px;
+}
+	.rank-section {		
+    max-width: 720px;
+		.rank-head, .clear-ranks, .keyword-rank {
+			display: inline-block;
+			width: 50%;
+			padding-right: 3rem;
+
+      @media (max-width:767px){
+        padding-right: 0;
+      }
+		}
+    .rank-head{
+      font-weight: 500;
+    }
+		.clear-ranks {
+			text-align: right;
+			cursor: pointer;
+      position: absolute;
+      left: 470px;
+		}
+    .keyword-rank-main-wrappper{
+      display: flex;
+      flex-wrap: wrap;
+      position: relative;
+      &:before{
+        display: none;
+        position: absolute;
+        content: "";
+        background: #ccc;
+        left: 47%;
+        top: 13px;
+        bottom: 20px;
+        width: 1px;
+      }
+      @media (max-width: 767px) {
+        gap: 10px;
+        justify-content: space-between;
+        flex-direction: column;
+      }
+    }
+		.keyword-rank {
+      display: flex;
+      align-items: center;
+      flex: 0 0 360px;
+      max-width: 360px;
+      margin: 0 0 7px;
+      @media (max-width: 1023px) {
+        max-width: 100%;
+        width: 100%;
+        flex: none;
+        gap: 10px;
+        margin: 0px;
+        flex-direction: row;
+      }
+      @media (max-width: 767px) {
+        gap: 10px;
+        width: 100%;
+        justify-content: space-between;
+        flex-direction: row;
+      }
+      &:nth-child(even){
+        justify-content: flex-end;
+        @media (max-width: 1023px) {
+          justify-content: flex-end;
+        }
+        @media (max-width: 767px) {
+          justify-content: space-between;
+        }
+      }
+      .keyword-rank-text-wrapper{
+        -webkit-line-clamp: 1;
+        height: 16px;
+        overflow: hidden;
+        flex: 0 0 175px;
+        max-width:0 0 175px;
+        margin-right: 15px;
+        text-overflow: ellipsis;
+        font-size: 14px;
+        display: block;
+        white-space: nowrap;
+        -webkit-box-orient: vertical !important;
+        @media (max-width: 1023px) {
+          flex: none;
+          height: auto;
+          margin-right: 0;
+          max-width: 100%;
+        }
+      }
+		}
+  }
+  ::ng-deep{
+    .keyword-rank {
+      span{
+        &.bs-rating-star{
+          margin-right: 6px;
+          &.active{
+            color: #FFC200;
+          }
+          &:last-child{
+            margin-right: 0;
+          }
+        }
+      }
+    }
+  }
+	.return-section {
+    margin-bottom: 50px;
+		.form-radio {
+			display: inline-block;
+
+			input {
+        vertical-align: middle;
+        accent-color: #3BA757;
+			}
+		}
+	}
+  .checkbox-waring-wrapper{
+    height: 35px;
+    padding-right: 3.7rem;
+    .submit-review-warning-wrapper{
+      text-align: right;
+      font-size: 12px;
+      padding: 10px 0;
+    }
+  }
+  .disable-review-submit-btn{
+    &:focus{
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}
+.review-textbox{
+  &::placeholder{
+    color: #999999;
+  }
+}
+.btn-row{
+  // padding-right: 4.3rem;
+  .btn{
+    padding: 6px 22px;
+  }
+}
+.terms-checkbox{
+  input{
+    width: 25px;
+    height: 18px;
+    min-height: 0;
+  }
+}
+
+.review-rating {
+  .star {
+    position: relative;
+    display: inline-block !important;
+    font-size: 2rem;
+    color: #FFC200;
+  }
+
+  .half {
+    position: absolute;
+    display: inline-block;
+    overflow: hidden;
+    color: transparent;
+    color: #FFC200;
+  }
+}
+
+.fw-semi-bold{
+  font-weight: 600;
+}
+
+.fw-medium{
+  font-weight: 500;
+}
+
+@media (max-width:1500px){
+  .w-75 {
+    width: 76% !important;
+  }
+}
+
+@media (max-width:1440px){
+  .w-75 {
+    width: 100% !important;
+  }
+  .pro-user-review-add-edit{
+    .rank-section{
+      max-width: 100% !important;
+      .clear-ranks{
+        left: 56%;
+      }
+    }
+  }
+}
+
+@media (max-width:767px){
+  .w-75 {
+    width: 100% !important;
+  }
+  .pro-user-review-add-edit{
+    .rank-section{
+      max-width: 100% !important;
+      .clear-ranks{
+        position: relative;
+        left: inherit !important;
+        white-space: nowrap;
+      }
+    }
+  }
+}

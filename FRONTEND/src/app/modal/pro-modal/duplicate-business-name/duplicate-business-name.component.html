@@ -1,0 +1,59 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">
+      <div class="row m-0 align-items-center">
+        <div class="col-12">
+          <div *ngIf="!data.heading" class="col align-items-center fw-bold fs-px-16 text-secondary">
+            Duplicate business name found
+          </div>
+          <div *ngIf="data.heading" class="col align-items-center fs-px-16 text-primary">
+            {{ data.heading }}
+          </div>
+        </div>
+      </div>
+    </h4>
+  </div>
+  <form [formGroup]="duplicateBusinessForm">
+    <div class="popup-body text-start">
+      <div *ngIf="data.heading2" class="col12_sm-12_xs-12 text-center alert-popup-content-wrapper pb-0" [ngClass]="data.heading2 ? 'multiple-header-content-wrapper' : ''">
+        <p
+          class="text-666 fs-px-16 mb-0"
+        > {{data.heading2}}</p>
+      </div>
+      <div class="col12_sm-12_xs-12 duplicate-business-modal"  [ngClass]="data.heading2 ? 'multiple-header-content-wrapper' : ''">
+        <div class="px-8">
+          <h6>We found another business with the same name. Are you trying to:</h6>
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <mat-checkbox [disabled]="true" formControlName="signInToExistingAccount">Sign into an existing account</mat-checkbox>
+            </div>
+            <div class="col-md-8">
+              <p>If you already have an existing account, please sign in. If you have forgotten
+                your password, you can request a new one via the Sign in form.</p>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <mat-checkbox [disabled]="true"  formControlName="addNewLocationToExistingAccount">Add a new location to an existing account.</mat-checkbox>
+            </div>
+            <div class="col-md-8">
+              <p>This requires a Premium account. Please login with your existing account and upgrade to add locations.</p>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <mat-checkbox formControlName="register">Register a new business</mat-checkbox>
+            </div>
+            <div class="col-md-8">
+                <p>We may contact you after you register to confirm the information you provide. Your profile will be published after we complete review.</p>
+            </div>
+          </div>
+        </div>
+      </div>    
+    </div>
+    <div class="popup-footer text-end">
+      <button class="btn btn-outline-primary" (click)="closeDialog(true)">Cancel</button>
+      <button class="btn btn-primary"  [disabled]="!isValidSelection" (click)="onSubmit()">Continue</button>
+    </div>
+  </form>
+</div>

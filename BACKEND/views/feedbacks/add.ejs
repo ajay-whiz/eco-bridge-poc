@@ -1,0 +1,173 @@
+<% layout('layouts/admin') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">Create Campaign</h4>
+        <ol class="breadcrumb">
+            <li><a href="/">ePam Home</a></li>
+            <li><a href="/campaign">Campaigns</a></li>
+            <li class="active">Create Campaign</li>
+        </ol>
+    </div>
+</div>
+<div class="row card-box">
+    <div class="alert alert-danger alert-dismissable errorMessage" style="display:none">
+        <button aria-hidden="true" class="close" type="button" onclick="$('.errorMessage').hide()">×</button>
+        <span id="errorMsg"></span>
+    </div>
+    <form method="post" role="form" enctype="multipart/form-data" id="addCampaignForm" autocomplete="off">
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Campaign Name<span class="text-danger">*</span></label>
+                <input type="text" tabindex="1" class="form-control" required name="name" placeholder="Campaign Name" maxlength="30">
+            </div>
+            <div class="col-md-6">
+                <label for="business" class="control-label">Provider<span class="text-danger">*</span></label>
+                <select tabindex="2" name="business" id="campaign-pros" required class="form-control">
+                    <option value="">Select Provider</option>
+                </select>
+            </div>
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <label for="field-2" class="control-label">Target Clicks<span class="text-danger">*</span></label>
+                <input type="email" tabindex="3" class="form-control" required name="clks" placeholder="Target Clicks">
+            </div> 
+            <div class="col-md-6">
+                <label for="field-2" class="control-label">Target Views<span class="text-danger">*</span></label>
+                <input type="email" tabindex="4" class="form-control" required name="views" placeholder="Target Views">
+            </div> 
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label">Start Date<span class="text-danger">*</span></label> 
+                    <input class="form-control datepicker_long_format" placeholder="Start Date" type="test" tabindex="5" required title="Date in DD-MM-YYYY format" name="st_dt" autocomplete="off"> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label">End Date<span class="text-danger">*</span></label> 
+                    <input class="form-control datepicker_long_format" placeholder="End Date" type="text" tabindex="6"  required title="Date in DD-MM-YYYY format" name="end_dt" autocomplete="off"> 
+                </div>
+            </div> 
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Age<span class="text-danger"></span></label>
+                <select tabindex="7" name="age" class="form-control">
+                    <option value="">Select Age Range</option>
+                    <option value="18-24">18-24 Yrs</option>
+                    <option value="25-34">25-34 Yrs</option>
+                    <option value="35-44">35-44 Yrs</option>
+                    <option value="45-50">45-54 Yrs</option>
+                    <option value="55-64">55-64 Yrs</option>
+                    <option value="65-74">65-74 Yrs</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="field-1" class="control-label">Gender<span class="text-danger">*</span></label><br>
+                <label class="radio-inline"><input tabindex="8" type="radio" value=1 name="gender">Male</label>
+                <label class="radio-inline"><input tabindex="9" type="radio" value=2 name="gender">Female</label>
+                <label class="radio-inline"><input tabindex="10" type="radio" value=0 name="gender" checked>All</label>
+            </div>
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="zips" class="control-label">Zip codes(comma separated)</label> 
+                    <input class="form-control" placeholder="Zip codes" type="text" tabindex="11" title="Zip codes" name="zips" autocomplete="off"> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="picture" class="control-label">Ad Slot Category<span class="text-danger">*</span></label>
+                <select tabindex="12" name="ctgry" required class="form-control">
+                    <option value="1">C1</option>
+                    <option value="2">C2</option>
+                    <option value="3">C3</option>
+                    <option value="4">C4</option>
+                </select>
+            </div> 
+        </div>
+        <div class="row form-group add_user_form">
+            <div class="col-md-6">  
+                <label for="picture" class="control-label">Select Image<span class="text-danger">*</span></label>
+                <select tabindex="13" name="images" id="campaign-images" required class="form-control">
+                    <option value="">Select Image</option>
+                </select>
+            </div>
+            <div class="col-md-6">  
+                <label class="control-label">Image Preview</label>
+                <div class="card-box">
+                    <img id="img-preview" style="height: 150px; width: auto;" src="">
+                </div>
+            </div>
+        </div>
+        
+        <div class="row form-group add_user_form">
+            <button tabindex="13" type="button" id="buttonSubmitCampaign" class="btn btn-info pull-right waves-effect waves-light ladda-button">Submit</button>
+        </div>
+    </form>
+</div>
+<script>
+ 
+var images = {}, pros = {}; //list of all images
+ $(document).ready(function(){
+    getImagesForCampign(images);
+    getListOfPros(pros);
+ });
+
+$("#campaign-images").on("change", function () {
+    console.log(images[this.value]);
+    $("#img-preview").attr('src', images[this.value]);
+}) 
+
+$('#buttonSubmitCampaign').on('click', function (event) {
+    event.preventDefault();
+    console.log("clicked");
+    var error_status = false;
+    $(".error-class").remove();
+    $("form :input").each(function(index, elm){
+        if(elm.value == '' && elm.name != '' && elm.name != 'zips' && elm.name != 'age') {
+            $('input[name="'+elm.name+'"]').after("<span class='error-class'>This field is required</span>");
+            error_status = true;
+        }
+    });
+    
+    if(error_status === false) {
+        event.preventDefault();
+        $("#loaderImg").show(); 
+        var submitUrl = '/campaign/add';
+        var formData = new FormData($("form#addCampaignForm")[0]);
+        $.ajax({
+            url: submitUrl,
+            data: formData,
+            cache: false,
+            contentType: false,
+            processData: false,
+            type: 'POST',
+            success: function ( data ) {
+                if (data.status == "success") {
+                    window.location.href    =   "/campaign"
+                } else {
+                    if (data.status == "error" && data.messages.length > 0) {
+                        data.messages.forEach(element => {
+                            $('input[name="'+element.name+'"]').after("<span class='error-class'>"+element.message+"</span>");
+                        });
+                    }else{
+                        $("#errorMsg").text(data.message);
+                        $(".errorMessage").show();
+                    }
+                    window.scroll(0,0);
+                }
+                $("#loaderImg").hide(); 
+            },
+            error: function (err) {
+                $("#errorMsg").text((err.responseJSON && err.responseJSON.message)? err.responseJSON.message: "Some error occurred");
+                $(".errorMessage").show();
+                console.log(err);
+                $("#loaderImg").hide(); 
+            }
+        }) 
+    }
+});
+</script>

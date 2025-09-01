@@ -1,0 +1,42 @@
+<% layout('layouts/list1');%>
+<script src="<%= admin_url %>plugins/highcharts/highcharts.js"></script>
+<script src="<%= admin_url %>plugins/highcharts/series-label.js"></script>
+<script src="<%= admin_url %>plugins/highcharts/exporting.js"></script>
+<script src="<%= admin_url %>plugins/highcharts/export-data.js"></script>
+<style type="text/css">
+    #datatable-topics-list_paginate {
+        margin-top: 10px;
+    }
+</style>
+<div class="row">
+    <div class="col-sm-12">  
+        <h4 class="page-title  text-uppercase">Conversation Metrics </h4>
+    </div>
+</div>
+<div class="row mT30">
+    <div class="col-sm-12">
+        <div>
+            <div class="table-responsive1 images-table" id="scroll-div2">
+                <table id="datatable-topics-list" data-page-size="10" class=" dataTable display tableTopics" >
+                    <thead>
+                        <tr>
+                            <th>S No.</th>
+                            <th class="text-left">Topics</th>
+                            <th class="text-left">Created By</th>
+                            <th class="text-left">Category</th>
+                            <th>Curated</th>
+                            <th>Date Created</th>
+                            <th>Views</th>
+                            <th>Comments</th>
+                            <th>Likes</th>
+                            <th>Email recipients</th>
+                            <th>Shares</th>
+                        </tr>
+                    </thead>
+                    <tbody> 
+                    </tbody>
+                </table>       
+            </div>      
+        </div>        
+    </div>  
+</div>

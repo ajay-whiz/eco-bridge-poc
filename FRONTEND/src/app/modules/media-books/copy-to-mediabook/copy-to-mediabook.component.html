@@ -1,0 +1,24 @@
+<div class="alert-popup">
+  <div class="popup-header">
+    <h4 class="popup-title">Copy to Mediabook</h4>
+  </div>
+  <form #copyToMBIForm="ngForm" role="form" (ngSubmit)="onSubmit(copyToMBIForm)" autocomplete="off">
+    <div class="popup-body text-start">
+      <label class="content-label">Select Destination Mediabook</label>
+      <ng-select
+        name="mediaBookID" class="copymedia-select custom-grey action-dd" [items]="mediaBookList" [closeOnSelect]="true"
+        [searchable]="false" bindLabel="name" placeholder="Select" (change)="menuChange($event)"
+        #mediaBookID="ngModel" bindValue="_id" [(ngModel)]="mbObj.mediaBookID" required>
+      </ng-select>
+      <div class="text-danger fs-px-12 mt-2"
+          *ngIf="copyToMBIForm.submitted && !mediaBookID.valid && mediaBookID.errors['required']">Please select
+          mediabook.</div>
+    </div>
+    <div class="popup-footer text-end">
+      <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeDialog()">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-primary" value="Submit">Done</button>
+    </div>
+  </form>
+</div>

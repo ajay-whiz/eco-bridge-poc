@@ -1,0 +1,213 @@
+.social-media {
+  .btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .icon {
+      height: 16px;
+      width: 16px;
+      margin-right: 0.25rem;
+    }
+  }
+  div.btn-social {
+    cursor: default;
+  }
+  .btn-fb {
+    .icon {
+      margin-top: -3px;
+    }
+  }
+  .btn-linkedin {
+    .icon {
+      margin-top: -6px;
+    }
+  }
+}
+// own-style//
+.social-media {
+  border-radius: 5px;
+  .error-message {
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 158.47%;
+    color: #ff0101;
+    float: right;
+  }
+  .title {
+    text-align: center;
+    border-bottom: 2px solid #3aa757;
+  }
+  .input-height {
+    height: calc(2em + 0.75rem + 2px);
+  }
+  .grey-color {
+    color: #999999;
+  }
+  .font-size-12 {
+    line-height: 19.02px;
+    font-size: 12px;
+  }
+  .social-img {
+    float: right;
+    width: 15px;
+    margin-right: 8px;
+  }
+  .social-media-search {
+    .checkbox-container {
+      padding-left: 0;
+      margin-bottom: 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .checkbox-container .checkmark {
+      position: absolute;
+      top: 0;
+      left: 0px;
+      height: 15px;
+      width: 15px;
+      border: 1px solid #cccccc;
+      background-color: transparent;
+    }
+    .checkbox-container .checkmark:after {
+      left: 4px;
+      top: 0px;
+      width: 5px;
+      height: 10px;
+      border-width: 0 2px 2px 0;
+    }
+    .checkbox-container input:checked ~ .checkmark {
+      background-color: #3aa757;
+      border: 1px solid #3aa757 !important;
+    }
+    .social-dropdown {
+      padding-left: 20px;
+    }
+    .align-right {
+      text-align: right;
+    }
+  }
+}
+.circal-align {
+  margin-left: 20px;
+  margin-top: 0px;
+  display: inline-flex;
+  align-items: center;
+}
+h5.text-secondary.fs-px-16.mb-8 {
+  width: 86%;
+}
+input.form-control.input-height {
+  width: 57%;
+}
+i.fa.fa-check-circle.gray {
+  color: gray !important;
+}
+.circal-align i {
+  // color: #4ca858;
+  padding-right: 5px;
+  font-size: 20px;
+}
+.circal-align span {
+  font-size: 14px;
+  color: #999;
+}
+span.text-primary.top {
+  font-size: 12px;
+  line-height: 158.47%;
+}
+.circal-align i {
+  // color: #4ca858;
+  padding-right: 8px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.col-md-5.text-666.top {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pl-20 {
+  padding: 5rem !important;
+}
+.form-group{
+  label{
+    font-weight: 500;
+  }
+}
+.form-control {
+  &::placeholder {
+    color: #333;
+  }
+}
+.pro-heading-title {
+  font-size: 20px;
+  font-weight: 300;
+  padding: 30px 30px 20px;
+  border-bottom: 3px solid #3aa757;
+  color: #3AA757;
+  margin-bottom: 0;
+  text-align: left;
+}
+.fa.fs-px-22{
+  font-size: 22px !important;
+}
+.fa.black{
+  color: #000 !important;
+}
+.fa.red{
+  color: #f00 !important;
+}
+.fa-brands{
+  font-size: 34px !important;  
+  &.fa-square-facebook{
+    color: #0866ff !important;
+  }
+  &.fa-square-instagram{
+    color: #c32aa3 !important;
+  }
+  &.fa-x{
+    color: #000 !important;
+  }
+  &.fa-linkedin{
+    color: #0a66c2 !important;
+  }
+  &.fa-youtube{
+    color: #ff0000 !important;
+  }
+  &.fa-square-pinterest{
+    color: #bd081c !important;
+  }
+  &.fa-square-whatsapp{
+    color: #25d366 !important;
+  }
+  &.fa-telegram{
+    color: #0088cc !important;
+  }
+  &.fa-square-reddit{
+    color: #ff4500 !important;
+  }
+  &.fa-square-threads:before{
+    font-family: 'Font Awesome 6 Brands';
+    content: "\e619";
+    color: #000000 !important;
+  }
+}
+.helper-text{
+  font-size: 14px;
+}
+@media only screen and (max-width: 768px) {
+  .p-10 {
+    padding: 0.5rem !important;
+  }
+  .social-media-search {
+    max-width: 100%;
+  }
+  .align-right {
+    text-align: center;
+  }
+  .btn-hw {
+    width: 90px;
+  }
+  .mw-100{
+    width: 100% !important;
+  }
+}

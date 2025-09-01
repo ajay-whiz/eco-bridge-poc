@@ -1,0 +1,19 @@
+<ng-container *ngIf="preview?.length > 0">
+  <ng-container *ngFor="let item of preview">
+    <div class="preview-card" *ngIf="item?.data">
+      <mat-card appearance="outlined" >
+        <a [href]="item?.data?.url" target="_blank">
+          <img width="100%" mat-card-image [src]="item?.data?.images && item?.data?.images[0] ? item?.data?.images[0]?.url : item?.data?.image?.url" [alt]="item?.data?.title">
+        </a>
+        <mat-card-content>
+          <h5>
+            {{item?.data?.title}}
+          </h5>
+          <p>
+            {{item?.data?.description}}
+          </p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </ng-container>
+</ng-container>

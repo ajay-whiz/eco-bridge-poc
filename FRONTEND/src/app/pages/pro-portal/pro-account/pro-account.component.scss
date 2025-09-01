@@ -1,0 +1,37 @@
+@import '../../../../scss/variables';
+
+.pro-account {
+  margin-top: 125px;
+  margin-bottom: 10px;
+  .side-nav {
+    .nav {
+      .nav-item {
+        .nav-link {
+          color: $secondary;
+          &:hover {
+            color: $primary;
+          }
+          &.active {
+            color: $primary;
+            border-radius: 0;
+            background: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 767px){
+  .pro-account {
+    margin-top: 0px;
+    &.container.w-1920{
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .account-banner{
+      width: auto;
+      margin: 0 -16px;
+    }
+  }
+}

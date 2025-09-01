@@ -1,0 +1,6 @@
+#!/bin/bash
+APP_HOME="/var/www/epam/"
+cd $APP_HOME
+pm2 stop process.config.json
+pm2 start process.config.json -i 2
+

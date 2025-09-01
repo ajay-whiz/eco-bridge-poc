@@ -1,0 +1,158 @@
+<div class="conversation-setting">
+  <form [formGroup]="form" class="p-10">
+    <div class="row">
+      <div class="col-xl-6 col-12">
+        <div class="form-group">
+          <label>Email</label>
+          <div class="form-group-inner">
+            <div class="content-wrap">
+              <span>Subscribe to Digest</span>
+              <!-- <select name="" id="" class="form-control" formControlName="dailyDigestFreq">
+                <option value="off">Off</option>
+                <option value="day">Daily</option>
+                <option value="week">Weekly</option>
+                <option value="month">Monthly</option>
+              </select> -->
+              <ng-select formControlName="dailyDigestFreq" [clearable]="false" [searchable]="false">
+                <ng-option value="off">Off</ng-option>
+                <ng-option value="day">Daily</ng-option>
+                <ng-option value="week">Weekly</ng-option>
+                <ng-option value="month">Monthly</ng-option>
+              </ng-select>
+              <p>Subscribe to email updates for this form (new notifications and topics) according to a set schedule
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Follow</label>
+          <div class="form-group-inner">
+            <label class="form-checkbox" ><input formControlName="followTopicsOnCreate" type="checkbox" />Follow topics you create</label>
+            <label class="form-checkbox" ><input formControlName="followTopicsOnReply" type="checkbox" />Follow topics that you reply to</label>
+            <div class="content-wrap mt-4">
+              <span>Default category watch state</span>
+              <!-- <select name="" id="" class="form-control" formControlName="categoryWatchState">
+                <option value="watching">Following</option>
+                <option value="notwatching">Unfollowing</option>
+                <option value="ignoring">Ignoring</option>
+              </select> -->
+              <ng-select formControlName="categoryWatchState" [clearable]="false" [searchable]="false">
+                <ng-option value="watching">Following</ng-option>
+                <ng-option value="notwatching">Unfollowing</ng-option>
+                <ng-option value="ignoring">Ignoring</ng-option>
+              </ng-select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-6 col-12">
+        <div class="form-group">
+          <label>Notifications & Sounds</label>
+          <div class="form-group-inner">
+            <div class="content-wrap">
+              <span>When someone likes your post</span>
+              <!-- <select name="" id="" class="form-control" formControlName="notificationTypeLike">
+                <option value="none">None</option>
+                <option value="notification">Notification Only</option>
+                <option value="email">Email Only</option>
+                <option value="notificationemail">Notification & Email</option>
+              </select> -->
+              <ng-select formControlName="notificationTypeLike" [clearable]="false" [searchable]="false">
+                <ng-option value="none">None</ng-option>
+                <ng-option value="notification">Notification Only</ng-option>
+                <ng-option value="email">Email Only</ng-option>
+                <ng-option value="notificationemail">Notification & Email</ng-option>
+              </ng-select>
+            </div>
+            <div class="content-wrap">
+              <span>When someone you follow posts a topic</span>
+              <!-- <select name="" id="" class="form-control" formControlName="notificationTypeNewTopic">
+                <option value="none">None</option>
+                <option value="notification">Notification Only</option>
+                <option value="email">Email Only</option>
+                <option value="notificationemail">Notification & Email</option>
+              </select> -->
+              <ng-select formControlName="notificationTypeNewTopic" [clearable]="false" [searchable]="false">
+                <ng-option value="none">None</ng-option>
+                <ng-option value="notification">Notification Only</ng-option>
+                <ng-option value="email">Email Only</ng-option>
+                <ng-option value="notificationemail">Notification & Email</ng-option>
+              </ng-select>
+            </div>
+            <div class="content-wrap">
+              <span>When a new reply is posted in a topic you are watching</span>
+              <!-- <select name="" id="" class="form-control" formControlName="notificationTypeNewReply">
+              <option value="none">None</option>
+              <option value="notification">Notification Only</option>
+              <option value="email">Email Only</option>
+              <option value="notificationemail">Notification & Email</option>
+              </select> -->
+              <ng-select formControlName="notificationTypeNewReply" [clearable]="false" [searchable]="false">
+                <ng-option value="none">None</ng-option>
+                <ng-option value="notification">Notification Only</ng-option>
+                <ng-option value="email">Email Only</ng-option>
+                <ng-option value="notificationemail">Notification & Email</ng-option>
+                </ng-select>
+            </div>
+            <div class="content-wrap">
+              <span>When someone starts following you</span>
+              <!-- <select name="" id="" class="form-control" formControlName="notificationTypeFollow">
+                <option value="none">None</option>
+                <option value="notification">Notification Only</option>
+                <option value="email">Email Only</option>
+                <option value="notificationemail">Notification & Email</option>
+              </select> -->
+              <ng-select formControlName="notificationTypeFollow" [clearable]="false" [searchable]="false">
+                <ng-option value="none">None</ng-option>
+                <ng-option value="notification">Notification Only</ng-option>
+                <ng-option value="email">Email Only</ng-option>
+                <ng-option value="notificationemail">Notification & Email</ng-option>
+              </ng-select>
+            </div>
+            <div class="content-wrap">
+              <span>When someone mentions you</span>
+              <!-- <select name="" id="" class="form-control" formControlName="notificationTypeMention">
+                <option value="none">None</option>
+                <option value="notification">Notification Only</option>
+                <option value="email">Email Only</option>
+                <option value="notificationemail">Notification & Email</option>
+              </select> -->
+              <ng-select formControlName="notificationTypeMention" [clearable]="false" [searchable]="false">
+                <ng-option value="none">None</ng-option>
+                <ng-option value="notification">Notification Only</ng-option>
+                <ng-option value="email">Email Only</ng-option>
+                <ng-option value="notificationemail">Notification & Email</ng-option>
+              </ng-select>
+            </div>
+            <div class="content-wrap">
+              <span>Notification sound</span>
+              <div class="row">
+                <div class="col-md-9 col-8">
+                  <!-- <select name="" id="" class="form-control" formControlName="notificationSound" (change)="soundName($event, false)">
+                    <option value="">No sound</option>
+                    <option value="Default | Deedle-dum">Default | Deedle-dum</option>
+                    <option value="Default | Water drop (high)">Default | Water drop (high)</option>
+                    <option value="Default | Water drop (low)">Default | Water drop (low)</option>
+                  </select> -->
+                  <ng-select formControlName="notificationSound" (change)="soundName($event, false)" [clearable]="false" [searchable]="false">
+                    <ng-option value="">No sound</ng-option>
+                    <ng-option value="Default | Deedle-dum">Default | Deedle-dum</ng-option>
+                    <ng-option value="Default | Water drop (high)">Default | Water drop (high)</ng-option>
+                    <ng-option value="Default | Water drop (low)">Default | Water drop (low)</ng-option>
+                  </ng-select>
+                </div>
+                <div class="col-md-3 col-4 ps-0">
+                  <button [class.disable] = "soundsrc == ''" class="play-button" (click)="playSound()">Play <i class="fa fa-play"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 text-end pt-3">
+        <button [disabled]="formSaved" class="btn btn-outline-primary" (click)="resetForm()">Cancel</button>
+        <button [disabled]="formSaved" class="btn btn-primary" (click)="submit()">{{saveButtonText}}</button>
+      </div>
+    </div>
+  </form>
+</div>

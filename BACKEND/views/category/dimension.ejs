@@ -1,0 +1,81 @@
+<% layout('layouts/list1') %>
+<style>
+    /* Hide the default search box in the DataTable */
+.dt-search {
+  display: none;
+}
+</style>
+<div class="row">
+    <div class="col-sm-6">            
+        <h4 class="page-title text-uppercase mb-0">Dimension Manager 
+            </h4>
+        <ol class="breadcrumb">
+        </ol>
+    </div>
+    <div class="col-sm-6">
+        <table class="table-bordered table imagetableHeader border-0">
+            <thead>
+                <tr>                                                    
+                    <th class="text-right" style="background-color: #fff; position: relative;padding: 0 5px !important;">
+                        <div class="searchbox">
+                            <button class="searchBtn searchBoxProButton" id="searchBoxProButton"><i class="icon-magnifier"></i></button>
+                            <input type="text" name="searchBoxPro" id="searchBoxPro" class="form-control rounded-4" placeholder="Search...">
+                        </div>
+                    </th>  
+                    <th style="width: 70px; padding: 0 5px !important;" data-ftname="" class="ft_create_all_filter text-center">
+                        <a href="#" id="resetBtn" class="btn btn-secondary">Reset</a> 
+                    </th>                           
+                    <th class="text-right" style="width: 190px; padding: 0 5px !important;"  >
+                        <a href="/category/dimension/delete" class="btn btn-danger" style="float:right;text-transform: none;">Delete Category/Sub-cat </a>                         
+                    </th>                            
+                </tr>
+            </thead>
+        </table>
+    </div>
+
+
+</div>
+<div class="row mT30">        
+    <div id="col-sm-12">
+        <div class="dataTables_scrollBody"
+            style="position: relative; overflow: auto; width: 100%; max-height: 700px;">
+            <table id="datatable-category-dimension-list" class="table  table-bordered" style="width: 100%;">
+                <thead>
+                    <!-- <tr>table-striped
+                        <th class="text-left" data-sortable="false" style="font-weight: bold;">Industries</th>
+                        <th class="text-left" data-sortable="false" style="font-weight: bold;">Categories</th>
+                        <th class="text-left" data-sortable="false" style="font-weight: bold;">Subcategories</th>
+                        <th class="text-left" data-sortable="false" style="font-weight: bold;">Business Count</th>
+                        <th style="min-width: 100px; font-weight: bold;">Action</th>
+                    </tr> -->
+
+                    <tr>
+                        <th class="text-center bg-blue text-white" data-sortable="false">Industry</th> 
+                        <th class="text-center bg-blue-light text-black" colspan="5" data-sortable="false">Categories</th>
+                         <th class="text-center bg-yellow text-black"  colspan="5" data-sortable="false">Sub-categories</th>
+                         <th class="text-center bg-blue text-white" colspan="3" data-sortable="false">Pro Counts</th>                       
+                     </tr>
+                    <tr>
+                       <th class="text-center" data-sortable="false"></th> 
+                       <th class="text-center" data-sortable="false">View</th>
+                        <th class="text-center" data-sortable="false">Category names</th>
+                        <th class="text-center" data-sortable="false">Add</th>
+                        <th class="text-center" data-sortable="false">Edit</th>
+                        <th class="text-center" data-sortable="false">Alerts</th>
+                        <th class="text-center" data-sortable="false">View</th>
+                        <th class="text-center" data-sortable="false">Add</th>
+                        <th class="text-center" data-sortable="false">Sub-category names</th>
+                        <th class="text-center" data-sortable="false">Edit</th>
+                        <th class="text-center" data-sortable="false">Alerts</th>
+                        <th class="text-center" data-sortable="false">Industry</th>
+                        <th class="text-center" data-sortable="false">Category</th>
+                        <th class="text-center" data-sortable="false">Sub-cat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>        
+</div>
+<!-- Update Sequence dialogue box -->

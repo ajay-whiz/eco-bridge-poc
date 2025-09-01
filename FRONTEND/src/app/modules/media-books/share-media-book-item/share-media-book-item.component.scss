@@ -1,0 +1,200 @@
+::ng-deep {
+  .share-mb-popup {
+    position: relative;
+    background: #ffffff;
+    box-sizing: border-box;
+    border-radius: 5px;
+    z-index: 1050;
+    height: 100%;
+
+    .popup-header {
+      border-bottom: 1px solid #3ba757;
+      text-align: center;
+      padding: 15px 30px;
+      position: relative;
+
+      .popup-title {
+        font-family: "Roboto", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 18px;
+        color: #333333;
+        line-height: 158.47%;
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    .popup-body {
+      padding: 0px;
+
+      .input {
+        .content-label {
+          font-family: "Roboto", sans-serif;
+          font-style: normal;
+          font-weight: normal;
+          font-size: 16px;
+          color: #666666;
+          margin-bottom: 1.5rem;
+          display: flex;
+          justify-content: space-between;
+          line-height: 158.47%;
+          width: 100%;
+        }
+      }
+
+      .btn {
+        padding: 10px;
+        min-width: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        text-align: center;
+        border-radius: 5px;
+        font-family: "Roboto", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        text-transform: capitalize;
+        color: #fff;
+        margin-bottom: 10px;
+        &.outline {
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 15px;
+          background: #666666;
+          color: #ffffff;
+          min-width: 130px;
+          font-family: "Roboto", sans-serif;
+          height: 35px;
+          &:hover {
+            color: #fff;
+            background: #3ba757;
+            border: 1px solid #3ba757;
+          }
+        }
+        img {
+          height: 25px;
+          width: 25px;
+        }
+        .mb2 {
+          margin-bottom: 2px;
+        }
+        .mb5 {
+          margin-bottom: 5px;
+        }
+        .mb10 {
+          margin-right: 10px;
+        }
+        .mb9 {
+          margin-right: 9px;
+          margin-left: -24px;
+        }
+      }
+
+      .btn {
+        padding: 10px;
+        min-width: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        text-align: center;
+        border-radius: 5px;
+        font-family: "Roboto", sans-serif;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        text-transform: capitalize;
+        color: #fff;
+        &.btn-cancel {
+          background: #ffffff;
+          color: #3ba757;
+          border: 1px solid #3ba757;
+          height: 35px;
+          &:hover {
+            background: #3ba757;
+            color: #ffffff;
+          }
+        }
+      }
+      button.btn.btn-cancel-outline {
+        background: #ffffff;
+        color: #3ba757;
+        border: 1px solid #3ba757;
+        height: auto;
+        max-width: fit-content !important;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        min-width: auto;
+        padding: 8px 2rem;
+        display: initial !important;
+      }
+      .text-center.w-100 {
+        margin-top: 40px;
+      }
+      .input.mT20 {
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+        margin: auto;
+        display: block;
+      }
+
+      a.outline img {
+        width: 4rem;
+      }
+      .col12_sm-12_xs-12 {
+        padding: 0px !important;
+      }
+      a.outline.alignment-img img {
+        width: 3.5rem !important;
+      }
+      .social-share {
+        display: grid !important;
+        margin: auto;
+        width: 100%;
+      }
+    }
+  }
+}
+i.fa {
+  position: absolute;
+  left: 22%;
+}
+.modal-close {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: inline-block;
+  left: 0;
+  top: 0;
+}
+a.outline {
+  width: 100%;
+  padding: 8px 38px;
+  height: 35px;
+  text-align: left;
+  color: #666666;
+}
+span.social-text {
+  width: 100%;
+  display: inline-block;
+  position: relative;
+  left: 10%;
+}
+a.outline:hover {
+  background: #3aa757;
+  color: white;
+  cursor: pointer;
+}
+.input.adjust {
+  margin-top: 0px;
+}
+.mat-mdc-dialog-container {
+  display: block;
+  padding: 24px;
+  border-radius: 10px !important;
+}

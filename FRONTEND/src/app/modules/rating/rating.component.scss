@@ -1,0 +1,16 @@
+.review-rating {
+  .star {
+    position: relative;
+    display: inline-block !important;
+    font-size: 2rem;
+    color: #FFC200;
+  }
+
+  .half {
+    position: absolute;
+    display: inline-block;
+    overflow: hidden;
+    color: transparent;
+    color: #FFC200;
+  }
+}

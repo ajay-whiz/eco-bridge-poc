@@ -1,0 +1,21 @@
+<div class="alert-popup">
+  <div class="popup-header mt-2">
+    <h4 class="popup-title fs-px-18">List of Conditions-treated</h4>
+  </div>
+
+  <div class="popup-body text-start">
+    <p>
+      Enter a comma-separated list of conditions. Do not enter any other text in the field.
+    </p>
+    <p>
+      <textarea class="form-control" name="" id="" cols="30" rows="10" [(ngModel)]="commaSeparatedValue" maxlength="500"></textarea>
+    </p>
+    <div class="d-flex justify-content-end pt-1 text-999 fs-px-14">{{500 - commaSeparatedValue?.length}} chars</div>
+  </div>
+  <div class="popup-footer text-end pb-10 mb-1">
+    <button type="button" class="btn btn-outline-primary" value="Cancel" (click)="closeEvent()">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-primary" value="Submit" (click)="nextEvent()">Done</button>
+  </div>
+</div>

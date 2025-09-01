@@ -1,0 +1,11 @@
+@use '../../scss/responsive.scss' as *;
+.story-home{
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 148px 2% 0;
+    width: auto;
+    overflow: hidden;
+    @include media-breakpoint-only(sm){
+        padding: 0px 25px 0;
+    }
+}

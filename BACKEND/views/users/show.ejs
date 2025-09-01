@@ -1,0 +1,71 @@
+<% layout('layouts/list1') %>
+<div class="row">
+    <div class="col-sm-12">
+        <h4 class="page-title">View User Profile</h4>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/">ePam Home</a>
+            </li>
+            <li>
+                <a href="/user">User database</a>
+            </li>
+            <li class="active">View user profile</li>
+        </ol>
+    </div>
+</div>
+<div class="row">
+    <div class="card-box profile_card">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-10 col-sm-12">
+                    <img src="<%= user.picture_url %>" style="max-width:100%; height: 100px;">
+                </div>
+                <div class="col-md-6 col-sm-12 mt-4">
+                    <table class="table table-bordered">                        
+                        <tr>
+                            <th class="table-active"><b>Full Name</b></th>
+                            <td><%= user.first_name %> <%= user.last_name %></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>Email</b></th>
+                            <td><%= user.email?user.email:'NA' %> (<%if(user.email_verify){%><%=DM.VERIFIED%><% }else{%><%=DM.NOT_VERIFIED%><%}%>)</td>
+                        </tr> 
+                        <tr>
+                            <th class="table-active"><b>Contact Number</b></th>
+                            <td>(<%= user.country_code%>) <%= user.mobile%></td>
+                        </tr> 
+                        <tr>
+                            <th class="table-active"><b>Status</b></th>
+                            <td><% if(user.status) { %>  <%= DM.ACTIVE %> <%  } else { %> <%= DM.IN_ACTIVE %> <% } %></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>Gender</b></th>
+                            <td><% if(user.gender==1) { %> Male <%  } else { %> Female <% } %></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>Country</b></th>
+                            <td><%= user.country %></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>State</b></th>
+                            <td><%= user.state %></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>City</b></th>
+                            <td> <%= user.city %></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>Registration Date</b></th>
+                            <td><span style='white-space: pre;'><%= reg_Date %> (PST)</span></td>
+                        </tr>  
+                        <tr>
+                            <th class="table-active"><b>Newsletter Opt-in</b></th>
+                            <td><%= user.news_letter_opt_in? "Yes": "No" %></td>
+                        </tr>            
+                    </table>                
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  

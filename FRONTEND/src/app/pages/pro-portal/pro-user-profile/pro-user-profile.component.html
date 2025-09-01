@@ -1,0 +1,499 @@
+<div class="container w-1920 profile-banner">
+  <ng-container *ngIf="showLoader"> 
+    <div class="page-loader bg-white rounded mb-2">
+      <div class="theme-loader"></div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!showLoader">
+  <div
+    class="row user-profile-container mx-0"
+    [ngStyle]="{
+      background:
+        'linear-gradient(180deg, rgba(196, 196, 196, 0) 0%, rgba(0, 0, 0, 0.8) 105.61%), url(\'' +
+        (user &&
+        user?.cover_picture_url &&
+        !user.cover_picture_url.includes('noImage')
+          ? (user?.cover_picture_url
+            | imageExists: 'assets/img/cover-img-gallery/6.jpg'
+            | async)
+          : 'assets/img/cover-img-gallery/6.jpg') +
+        '\')'
+    }"
+  >
+    <div class="col-lg-2 col-md-3 col-sm-2 col-4 hidesm">
+      <div
+        class="avatar position-absolute"
+        [ngStyle]="{
+          'background-image':
+            'url(\'' +
+            (user && user?.picture_url
+              ? user?.picture_url
+              : 'assets/img/avatar.jpg') +
+            '\')'
+        }"
+      >
+        <label
+          class="avatar-hint"
+          *ngIf="
+            username === currentUser?.username
+          "
+        >
+          <input
+            #avatar
+            type="file"
+            name="image"
+            accept="image/*"
+            onclick="this.value = null;"
+            (change)="changeProfile($event)"
+          />
+          <img src="assets/img/camera.svg" />
+          <div class="text-center p-2">
+            <p class="mb-2">Change profile photo</p>
+            <p class="fs-px-12 mb-0 lh-4">Images must be 20KB to 10MB. Accepted formats: JPEG, PNG, GIF, WEBP.</p>
+          </div>
+        </label>
+        <div class="row opacity-progress" *ngIf="isLoading">
+          <div class="progress-bar">
+            <span class="bar">
+              <span class="progress"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-10 col-md-9 col-sm-10 col-12 username-container pro-profile">
+    <div class="d-flex flex-column h-100">
+      <div class="col d-flex justify-content-md-between align-items-start ms-md-2 ms-xl-4 topheight mb-3">
+        <ng-container *ngIf="user?.username === currentUser?.username && this.currentUser">
+          <select
+            class="custom-select me-sm-2 loc-selection fs-px-14"
+            [(ngModel)]="selectedLoc"
+            (change)="locationChange()"
+          >
+            <option *ngFor="let obj of bLocation" [ngValue]="obj">
+              {{
+                obj?.location?.name +
+                  (obj?.is_default ? " (Main)" : "")
+              }}
+            </option>
+          </select>
+          <ng-container
+            *ngIf="
+              !router.url.includes('mediabooks') &&
+              !router.url.includes('review') && this.currentUser
+            "
+          >
+            <a
+              href="javascript:void(0);"
+              class="me-md-2 btn btn-primary btn-publish fs-px-14"
+              (click)="publishProfile()"
+              *ngIf="!business?.is_published"
+              >Publish profile</a
+            >
+            <a
+              href="javascript:void(0);"
+              class="me-md-2 btn btn-primary btn-publish fs-px-14"
+              [routerLink]="['/pro/account/basic-registration']"
+              [queryParams]="{ locId: locationId }"
+              *ngIf="business?.is_published"
+              >Edit profile</a
+            >
+            <a 
+              href="javascript:void(0);"
+              class="btn-cover-photo ms-md-2 btn-checklist w-auto fs-px-14 h-100 rounded"
+              (click)="openProfileChecklistModel()"
+              *ngIf="!business?.is_published"
+              >Profile checklist</a
+            >
+            <div *ngIf="business?.is_published" class="fs-px-12 text-fff px-3 py-2 fw-bold public-profile-text">
+              Profile is public
+            </div>
+            <button
+              class="btn-cover-photo ms-0 ms-md-auto fs-px-14"
+              (click)="changeCoverPhoto()"
+            >
+              Change cover photo
+            </button>
+          </ng-container>
+        </ng-container>
+      </div>
+      <div class="d-flex flex-column justify-content-md-center h-100 mt-1 mt-md-12">
+      <!-- <div
+        class="row "
+        [attr.class]="
+          user?.username === currentUser?.username ? 'mt-5' : 'mt-14'
+        "
+      > -->
+      <div class="d-flex flex-column justify-content-between ms-md-2 ms-xl-4">
+        <div class="user-details overflow-hidden">
+          <h1 class="user-name m-0 pb-2" *ngIf="business?.name?.name">
+            {{ business?.name?.name }}
+          </h1>                                             
+        </div>
+        <div class="d-flex flex-column mt-1 minh-60">
+          <h1
+            class="user-location ps-px-16 p-0 ps-0 mb-2 fw-semiBold"
+            *ngIf="business?.category?.name"
+          >
+            {{ business?.category?.name }} <span *ngIf="business?.subcategory?.name" > | {{ business?.subcategory?.name }} </span>
+          </h1>
+          <h1
+            class="user-location ps-px-14 fw-normal p-0 pt-md-2 ps-md-0 mb-3 mb-md-0"
+            *ngIf="location?.locFormat1"
+          >
+          {{ location?.locFormat1 }}
+          </h1> 
+        </div>
+      </div>
+      <!-- </div> -->
+      <!-- <div class="row account-info-row" 
+        [attr.class]="
+          user?.username === currentUser?.username ? 'pt-10' : 'pt-5'
+        "> -->
+      <div class="d-flex w-100 delay-2 mt-md-auto mt-3">
+        <div class="d-flex flex-column flex-md-row justify-content-md-end align-items-md-center w-100 ms-2 ms-xl-4">
+          <div class="d-flex justify-content-lg-center">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center telephone">
+              <ng-container>
+                <a
+                  class="text-white me-md-5 d-flex align-items-lg-center mb-2 mb-lg-0"
+                  [href]="business?.link"
+                  [target]="'_blank'"
+                  *ngIf="business?.link">
+                    <img class="me-2" src="assets/img/web.svg" /><span>Web</span>
+                </a>
+              </ng-container>
+                <ng-container *ngIf="!isNumberShown">                
+                <a
+                  href="javascript:void(0);"
+                  class="text-white me-md-5 d-flex align-items-lg-center mb-3 mb-lg-0"
+                  (click)="displayNumber()"
+                  *ngIf="location?.phone?.num"
+                >
+                  <img class="me-2" src="assets/img/phone.svg" /><span>Display number</span>
+                </a>
+                <a
+                  href="javascript:void(0);"
+                  class="text-white me-md-5 d-flex align-items-lg-center mb-2 mb-lg-0"
+                  *ngIf="!location?.phone?.num"
+                >
+                  <img class="me-2" src="assets/img/phone.svg" /><span>Phone</span>
+                </a>
+                </ng-container>
+                <ng-container>                
+                <a
+                  [href]="'tel:' + location?.phone?.num"
+                  class="text-white me-md-5 d-flex align-items-lg-center mb-2 mb-lg-0"
+                  *ngIf="location?.phone?.num && isNumberShown"
+                >
+                  <img class="me-2" src="assets/img/phone.svg" />
+                  <span>{{ location?.phone?.num  }}</span>
+                </a>      
+                <!-- | mask: "(000) 000 0000"  temp comment         -->
+              <!-- message btn  -->
+              <!-- (click)="contactUs()" -->
+              <!-- message follow / unfollow -->
+              <button
+                type="button" (click)="contactUs()"
+                class="btn btn-primary message-btn mt-0 mt-md-0 me-md-3 me-lg-0"
+                [ngClass]="{'disabled': ffData.disableButton || ffData.blocked}"
+                id="disableMessageBtn"
+                *ngIf="username !== currentUser?.username && ffData"
+              >
+                Message
+              </button>
+            </ng-container>
+            </div>
+            <!-- Remove Message button -->
+            <!-- <button
+              type="button"
+              class="btn btn-primary message"
+              id="disableMessageButton"
+              disabled="true"
+              style="background: #333;"
+            *ngIf="username === currentUser?.username">
+              Message
+            </button> -->
+          </div>
+        </div>
+      </div>
+    <!-- </div> -->
+      </div>
+    </div>
+    <div class="col-lg-2 col-md-3 col-sm-2 col-4 hidemd">
+      <div
+        class="avatar position-absolute"
+        [ngStyle]="{
+          'background-image':
+            'url(\'' +
+            (user && user?.picture_url
+              ? user?.picture_url
+              : 'assets/img/avatar.jpg') +
+            '\')'
+        }"
+      >
+        <label
+          class="avatar-hint"
+          *ngIf="
+            username === currentUser?.username
+          "
+        >
+          <input
+            #avatar
+            type="file"
+            name="image"
+            accept="image/*"
+            onclick="this.value = null;"
+            (change)="changeProfile($event)"
+          />
+          <img src="assets/img/camera.svg" />
+          <div class="text-center p-2">
+            <p class="mb-2">Change profile photo</p>
+            <p class="fs-px-12 mb-0 lh-4">Images must be 20KB to 10MB. Accepted formats: JPEG, PNG, GIF, WEBP.</p>
+          </div>
+        </label>
+        <div class="row opacity-progress" *ngIf="isLoading">
+          <div class="progress-bar">
+            <span class="bar">
+              <span class="progress"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="row border border-top-0 rounded mx-0 overflow-hidden">
+    <div class="col-md-4 col-lg-4 col-xl-3 col-sm-12 bg-white hidesm"></div>
+    <div class="col-md-8 col-lg-8 col-xl-9 col-sm-12 bg-white profile-nav pt-md-3 pb-4">
+      <ul class="navtab pb-1 pb-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link pt-4 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"
+            [routerLink]="['/pro/user/' + username]"
+            [queryParams]="{ locId: locationId }"
+            [class.active]="
+              router.url.split('?')[0] === '/pro/user/' + username ||
+              router.url.includes('/edit-profile')
+            "                       
+            >About Us</a
+          >
+        </li>          
+        <li class="nav-item">
+          <a
+            class="nav-link pt-4 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"            
+            [routerLink]="['/pro/user/' + username + '/services']"
+            [queryParams]="{ locId: locationId }"
+            [class.active]="
+              router.url.split('?')[0] === '/pro/user/' + username + '/services' ||
+              router.url.includes('/services')
+            "
+            >Services</a
+          >
+        </li>
+        
+        <li class="nav-item">
+          <a
+            class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"            
+            [routerLink]="['/pro/user/' + username + '/problems']"
+            [queryParams]="{ locId: locationId }"
+            [class.active]="
+              router.url.split('?')[0] === '/pro/user/' + username + '/problems' ||
+              router.url.includes('/problems')
+            "
+            >Problems treated</a
+          >
+        </li>         
+        <li class="nav-item">
+          <a
+            class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"
+            [routerLink]="['/pro/user/' + username + '/review']"
+            [queryParams]="{ locId: locationId }"
+            [class.active]="
+            router.url.split('?')[0] === '/pro/user/' + username + '/review' ||
+            router.url.includes('/review/add')
+            "
+            >Reviews</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"
+            [routerLink]="['/pro/user/' + username + '/mediabooks']"
+            [routerLinkActive]="['active']"
+            >Mediabooks</a
+          >
+        </li>
+        <li class="nav-item" *ngIf="currentUser?.username === username">
+          <a
+            class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"
+            [routerLink]="['/pro/user/' + username + '/message-chat']"
+            [routerLinkActive]="['active']"
+            >Messages</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link pt-md-3 pt-lg-5 pb-md-3 pb-lg-3 pb-lg-1"
+            [href]="communityUrl"
+            [ngClass]="router.url.includes('/conversations') ? 'active' : ' '"
+            >Community</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">   
+    <div
+      class="col-12"
+      [ngClass]="{ 'col-md-7 col-lg-8 col-xl-9 ps-lg-0 order-md-2 mT10 mB10': this.toggleLeftSideInfo() }"
+    >
+      <div class="bg--white border rounded p-4 mb-3 hidemd">
+        <div class="ptm20 rounded-2">
+        <div class="d-flex align-items-center justify-content-center rating-card mb-5">
+          <app-rating [rate]="avgRatings" [readonly]="true"></app-rating>
+          <div class="text_666 text-center ms-3 pro-user-rating fs-px-14">{{ totRatings }} Reviews</div>
+        </div>
+        <div class="text-center">
+          <!-- <button (click)="writeReview()" type="button" class="btn bs-stepper-btn max-width btn-primary mt-5">Write a Review</button> -->
+          <a class="btn max-width btn-a-review btn-primary mb-5" [ngClass]="{'disabled-comment':!isAbleToReview || isReviewPage || !(currentUser?.username !== username && userRoles.indexOf(currentUser?.role) > -1)}" [routerLink]="['/pro/user/' + username + '/review/add']" [queryParams]="{ locId: locationId }">Write a Review</a>
+        </div>
+        <div class="text_585858 text-center followers-following">
+          <a [routerLink]="['/pro/user/' + user?.username + '/conversations/followers']" class="text_585858"><span class="fw-bold text-333">Followers </span> {{(ffData?.follower | shortNumber) || '0'}}</a>
+          <span class="span-pipe mx-2"> | </span>
+          <a [routerLink]="['/pro/user/' + user?.username + '/conversations/following']" class="text_585858"><span class="fw-bold text-333">Following </span> {{(ffData?.following | shortNumber) || '0'}}</a>
+        </div>
+        <div *ngIf="currentUser?.username !== username" class="d-flex justify-content-center text-center mt-5">
+          <button type="button" class="btn btn-outline-primary me-md-2" [ngClass]="ffData?.isFollowing && ' btn-follow outline'" (click)="followerFollowing()">
+            <span>{{ !ffData?.isFollowing ? "Follow" : "Following" }}</span>
+          </button>
+          <button type="button" class="btn btn-outline-primary" (click)="saveProToMB()">{{ isSaved ? 'Saved' : 'Save' }}</button>
+          <ng-select class="custom-grey btnsmall" placeholder="Social" [closeOnSelect]="true" [(ngModel)]="selectedLink" (change)="openSocialLink($event)" [items]="socialLinks" [clearable]="false" [searchable]="false" bindLabel="name" bindValue="value" ></ng-select>
+        </div>
+        <!-- <div class="d-flex justify-content-center mt-5">
+          <ng-container *ngFor="let sl of location?.social_links">
+            <a *ngIf="sl?.link" [href]="sl?.link" target="_blank">
+              <img
+                class="icon px-1"
+                [src]="'assets/img/social-icons/' + sl.name.toLowerCase() + '.svg'"
+              />
+            </a>
+          </ng-container>         
+        </div> -->
+      </div>
+      </div>
+      <router-outlet></router-outlet>
+    </div>
+    <div
+    class="col-md-5 col-lg-4 col-12 order-md-1 pR10 mT10 mB10"
+    *ngIf="this.toggleLeftSideInfo()"
+    [class.col-xl-3]="this.toggleLeftSideInfo()"
+  >
+    <div class="profile-sidebar">
+      <div class="bg--white border rounded p-4 mb-3 hidesm">
+        <div class="ptm20 rounded-2">
+        <div class="d-flex align-items-center justify-content-center rating-card mb-5">
+          <app-rating [rate]="avgRatings" [readonly]="true"></app-rating>
+          <div class="text_666 text-center ms-3 pro-user-rating fs-px-14">{{ totRatings }} Reviews</div>
+        </div>
+        <div class="text-center">
+          <!-- <button (click)="writeReview()" type="button" class="btn bs-stepper-btn max-width btn-primary mt-5">Write a Review</button> -->
+          <a class="btn max-width btn-a-review btn-primary mb-5" [ngClass]="{'disabled-comment':!isAbleToReview || isReviewPage || !(currentUser?.username !== username && userRoles.indexOf(currentUser?.role) > -1)}" [routerLink]="['/pro/user/' + username + '/review/add']" [queryParams]="{ locId: locationId }">Write a Review</a>
+        </div>
+        <div class="text_585858 text-center followers-following">
+          <a [routerLink]="['/pro/user/' + user?.username + '/conversations/followers']" class="text_585858"><span class="fw-bold text-333">Followers </span> {{(ffData?.follower | shortNumber) || '0'}}</a>
+          <span class="span-pipe mx-2"> | </span>
+          <a [routerLink]="['/pro/user/' + user?.username + '/conversations/following']" class="text_585858"><span class="fw-bold text-333">Following </span> {{(ffData?.following | shortNumber) || '0'}}</a>
+        </div>
+        <div *ngIf="currentUser?.username !== username" class="d-flex justify-content-center text-center mt-5">
+          <button type="button" class="btn btn-outline-primary me-md-2" [ngClass]="ffData?.isFollowing && ' btn-follow outline'" (click)="followerFollowing()">
+            <span>{{ !ffData?.isFollowing ? "Follow" : "Following" }}</span>
+          </button>
+          <button type="button" class="btn btn-outline-primary" (click)="saveProToMB()">{{ isSaved ? 'Saved' : 'Save' }}</button>
+          <ng-select class="custom-grey btnsmall social-select" placeholder="Social" [closeOnSelect]="true" [(ngModel)]="selectedLink" (change)="openSocialLink($event)" [items]="socialLinks" [clearable]="false" [searchable]="false" bindLabel="name" bindValue="value" ></ng-select>
+        </div>
+        <!-- <div class="d-flex justify-content-center mt-5">
+          <ng-container *ngFor="let sl of location?.social_links">
+            <a *ngIf="sl?.link" [href]="sl?.link" target="_blank">
+              <img
+                class="icon px-1"
+                [src]="'assets/img/social-icons/' + sl.name.toLowerCase() + '.svg'"
+              />
+            </a>
+          </ng-container>         
+        </div> -->
+      </div>
+      </div>
+      <!-- <div class="bg--white border rounded py-6 px-3 awards">
+        <h5 class="py-2 m-0 ps-2 fw-light">Awards</h5>
+        <div class="awards-container">
+          <div class="award">&nbsp;</div>
+          <div class="award"></div>
+          <div class="award">&nbsp;</div>
+          <div class="award">&nbsp;</div>
+          <div class="award">&nbsp;</div>
+          <div class="award">&nbsp;</div>
+        </div>
+      </div> -->
+      <div class="bg--white border rounded p-4">
+        <p class="fw-bold fs-px-18 companysnap text-666 hidemd">Company snapshot</p>
+        <div class="ptm20 rounded-2">
+        <div class="pb-0 d-flex flex-column fle flex-lg-row" *ngIf="business?.category?.name">
+          <div class="fw-bold fs-px-14 p-1 text-666">Category</div>
+          <div class="fs-px-14 text_585858 p-1 pb-3">{{ business?.category?.name }}</div>
+        </div>
+        <div class="pb-0 d-flex flex-column fle flex-lg-row" *ngIf="business?.subcategory?.name">
+          <div class="fw-bold fs-px-14 p-1 text-666">Sub-category</div>
+          <div class="fs-px-14 text_585858 p-1 pb-3">{{ business?.subcategory?.name }}</div>
+        </div>
+        <div class="pb-0 d-flex flex-column fle flex-lg-row">
+          <div *ngIf="location?.license" class="fw-bold fs-px-14 p-1 text-666">License#</div>
+          <div *ngIf="location?.license" class="fs-px-14 text_585858 p-1 pb-3">{{ location && location?.license }}</div>
+        </div>
+        <div class="pb-0 d-flex flex-column fle flex-lg-row">
+          <div class="fw-bold fs-px-14 p-1 text-666">Academic credentials</div>
+          <div class="fs-px-14 text_585858 p-1 pb-3">{{ location?.certificates ? location?.certificates : '<'+'not provided>' }}</div>
+        </div>
+        <!-- <div class="pb-0 d-flex">
+          <div *ngIf="educationDetails" class="fw-bold fs-px-14 p-1 text-666">Certifications</div>
+          <div *ngIf="educationDetails" class="fs-px-14 text_585858 p-1 pb-3">{{ educationDetails }}</div>
+        </div> -->
+        <div class="pb-0">
+          <div class="location-marker-wrapper">
+          <div *ngIf="location?.address && location?.city" class="fw-bold fs-px-14 p-1 text-666">Location</div>
+          <p class="map-tagline-wrapper m-0" (click)="redirectToLocation()" *ngIf="location?.locFormat2">
+            <svg _ngcontent-app-root-c68="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="bi bi-geo-alt-fill"><path _ngcontent-app-root-c68="" d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"></path></svg></p>
+        </div>
+          <div *ngIf="location?.locFormat2"class="text_585858 p-1 pb-0 fs-px-14" [ngClass]="{ 'pb-2': !location.locFormat3 }">
+            {{location?.locFormat2}}<span *ngIf="location?.locFormat3">, </span>
+          </div>
+          <div *ngIf="location?.locFormat3" class="fs-px-14 text_585858 p-1 pb-3">{{ location?.locFormat3 }}</div>
+        </div>
+        <div class="pb-0 d-flex">
+          <div *ngIf="business?.launch" class="fw-bold fs-px-14 p-1 text-666">Date launched</div>
+          <div *ngIf="business?.launch" class="text_585858 fs-px-14 p-1 pb-3">{{ business?.launch }}</div>
+        </div>
+        <div class="pb-0 d-flex flex-column fle flex-lg-row">
+          <div *ngIf="location?.price_range.from && location?.price_range.to" class="fw-bold fs-px-14 p-1 text-666">Typical price range</div>
+          <div *ngIf="location?.price_range.from && location?.price_range.to" class="text_585858 p-1 pb-3 fs-px-14">{{ location?.price_range?.from | currency: "USD" : 'symbol' : '1.0-0' }} - {{ location?.price_range?.to | currency: "USD" : 'symbol' : '1.0-0' }}</div>
+        </div>
+      </div>
+      </div>
+      <!-- Business hours -->
+      <ng-container *ngIf="location?.hours">
+        <div class="bg--white border rounded p-4">
+          <div class="ptm20 rounded-2">
+            <h6 class="pt-0 pb-2 fw-bold fs-px-14 text-666 border-bottom-grey px-1">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold fs-px-14 text-666 bushr">Business hours</span>
+              </div>
+            </h6>
+            <div *ngIf="location?.hours" class="text_666666 fs-px-14 text-start list-type-true business-hours px-1" [innerHtml]="location?.hours"></div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  </div>
+  </ng-container>
+</div>

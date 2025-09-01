@@ -1,0 +1,66 @@
+<div class="container w-1920 mt-28 mb-10 sign-up-page">
+  <app-account-banner [isSignUp]="true"></app-account-banner>
+  <div class="upload-page bg-white border rounded" *ngIf="showSpinner">
+    <div class="page-loader">
+      <div class="theme-loader"></div>
+    </div>
+  </div>
+  <div id="pro-sign-up-stepper" class="bs-stepper sign-up-bs-stepper mx-xl-5 px-lg-5" *ngIf="!showSpinner">
+    <div class="row">
+      <div class="col-12 col-xl-8 mx-auto">
+        <div id="pro-sign-up-stepper-header" class="bs-stepper-header overflow-auto">
+          <div class="step" data-target="#basic-registration">
+            <button class="step-trigger">
+              <span class="bs-stepper-circle">1</span>
+              <span class="bs-stepper-label">Basic registration</span>
+            </button>
+          </div>
+          <div class="line"></div>
+          <div class="step" data-target="#business-profile">
+            <button class="step-trigger">
+              <span class="bs-stepper-circle">2</span>
+              <span class="bs-stepper-label">Business profile</span>
+            </button>
+          </div>
+          <div class="line"></div>
+          <div class="step" data-target="#socialMedia">
+            <button class="step-trigger">
+              <span class="bs-stepper-circle">3</span>
+              <span class="bs-stepper-label">Social media</span>
+            </button>
+          </div>
+          <div class="line"></div>
+          <div class="step" data-target="#finalizeProfile">
+            <button class="step-trigger">
+              <span class="bs-stepper-circle">4</span>
+              <span class="bs-stepper-label">Finalize profile</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bs-stepper-content bg-white border rounded p-0">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12 mx-auto">
+          <div id="basic-registration" class="content">
+            <app-basic-registration (save)="handelUserAction($event)" (next)="next($event)" [newUser]="true"
+              (pause)="pause($event)" [currentStep]="stepper?._currentIndex"></app-basic-registration>
+          </div>
+          <div id="business-profile" class="content">
+            <app-business-profile (save)="handelUserAction($event)" (next)="next($event)" (previous)="previous($event)"
+              [newUser]="true" [currentStep]="stepper?._currentIndex" (pause)="pause($event)"></app-business-profile>
+          </div>
+          <div id="socialMedia" class="content">
+            <app-social-media (save)="handelUserAction($event)" (next)="next($event)" (previous)="previous($event)" [newUser]="true"
+              (pause)="pause($event)">
+            </app-social-media>
+          </div>
+          <div id="finalizeProfile" class="content">
+            <app-finalize-profile (next)="next($event)" [currentStep]="stepper?._currentIndex"
+              (previous)="previous($event)"></app-finalize-profile>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

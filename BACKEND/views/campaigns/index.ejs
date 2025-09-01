@@ -1,0 +1,46 @@
+<% layout('layouts/list') %>
+
+<div class="row">
+    <div class="col-sm-12">
+        <% if(currentUser.role == 'access') { %>
+        <div class="btn-group pull-right m-t-15">
+            <a href="/campaign/add" class="btn btn-success dropdown-toggle waves-effect waves-light">Add Campaign <span class="m-l-5"><i class="fa fa-plus"></i></span></a>
+        </div>
+        <% } %>
+        <h4 class="page-title  text-uppercase">Campaigns</h4>
+
+        <ol class="breadcrumb">
+            <li>
+                <a href="/">Dashboard</a>
+            </li>
+            <li class="active">Campaigns</li>
+        </ol>
+    </div>
+</div>
+<div class="row mT30">
+    <div class="col-sm-12 ">
+        <div id="scroll-div2">
+            <table id="datatable-campaigns-list" class="table table-striped table-bordered" style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">S.No</th>
+                        <!-- <th>User Photo</th> -->
+                        <th class="text-left">Name</th>
+                        <th class="text-left">Status</th>
+                        <th class="text-left">Slot</th>
+                        <th class="text-left">Clicks</th>
+                        <th class="text-left">Views</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Created At</th>
+                        <th class="text-left">Clicks(Stats)</th>
+                        <th class="text-left">Views(Stats)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

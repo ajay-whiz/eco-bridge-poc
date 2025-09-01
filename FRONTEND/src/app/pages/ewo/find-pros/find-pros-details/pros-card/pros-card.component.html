@@ -1,0 +1,158 @@
+<div class="row row-fixed pt-4">
+  <div class="col-12">
+    <div class="row details-box d-flex pb-4 mb-4">
+      <div class="col-32">
+        <div style="max-width: 90%;">
+        <div class="text-secondary fs-px-20 fw-bold d-flex justify-content-between mt--8">
+          <a class="mb-0" [routerLink]="['/pro/user/' + prosDetails?.user?.username]">
+            {{ prosDetails?.name?.name }} </a>          
+        </div>
+        <p class="sub-contant"> {{prosDetails?.tagline}}</p>    
+        <p class="text-666 text-justify fs-px-14 lh-5 description"           
+          [innerHtml]="sanitizer.bypassSecurityTrustHtml(((prosDetails?.location?.description)))">             
+        </p>
+        <div class="d-flex flex-column mb-2">
+          <div class="d-flex mb-4">
+            <div class="rating pe-1 pt-0">
+              <app-rating [rate]="prosDetails?.location?.ratings" [spacing]="0" [readonly]="true"></app-rating>
+            </div>
+            <span class="ms-1 reviews me-2">(
+              {{prosDetails?.location?.review_count }} reviews) 
+            </span>
+            <span class="mx-2 pros-budget pe-3"> Price Range: {{prosDetails?.location?.price_category}} </span>
+          </div>
+          <div class="d-flex align-items-center">                      
+            <span class="followers_link pe-2"> Followers {{ prosDetails.user.followers }} </span>
+            <span class="following ps-2"> Following {{ prosDetails?.user?.following }} </span>
+          </div>
+      </div>
+      </div>
+      </div>
+      <div class="col-25">                  
+        <div class="testimonial-text fs-px-14 pr-5">            
+          <!-- <p class="testimonial-title text-666">Testimonials</p> -->
+          <div *ngFor="let testimonial of prosDetails.testimonials | slice:0:2" class="testimonial-wrapper">                                  
+            <p class="text-666 fs-px-14">{{ $any(testimonial).testimonial }}</p>                      
+            <span class="testimonial-owner">
+              <span class="text-999 fs-px-12">{{ $any(testimonial).provider }}, </span>
+              <span class="text-999 fs-px-12">{{ $any(testimonial).relationship }} <span class="mx-2 text-999 fs-px-12">|</span></span>
+              <span class="text-999 fs-px-12">{{ $any(testimonial).provided_at | date:'MMMM, yyyy' }}</span>
+            </span>
+          </div>  
+        </div>                     
+      </div>
+      <div class="col-18 ps-0 pt-2">
+        <div class="msg-column">        
+          <button type="text" class="btn btn-outline-primary btn-hw mb-6"
+          (click)="contactUs()">
+            Message
+          </button>
+          <div class="text-333 lh-5" *ngIf="prosDetails?.location?.phone?.num">
+            <p class="mb-2" (click)="viewPhoneNumber()" *ngIf="!showContactInfo">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#666666"
+                class="bi bi-telephone-fill phonenumber me-2" viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                  d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+              </svg> <span class="contact-number-wrapper fs-px-14 text-333">View phone number</span>
+            </p>
+            <p class="mb-2" *ngIf="showContactInfo"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
+                fill="#666" class="bi bi-telephone-fill me-2" viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                  d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
+              </svg>
+              <span class="fs-px-14">
+                {{ prosDetails?.location?.phone?.num }}
+                <!-- | mask: "(000) 000 0000" temp comment -->
+              </span>
+            </p>
+          </div>
+          <p class="text-secondary fs-px-14 fw-bold mb-2 contact-info-title-wrapper"
+            *ngIf="prosDetails?.location?.address">
+            <span class="cursor-pointer">
+              <svg (click)="redirectToLocation(getLocInfo(prosDetails?.location)?.address+getLocInfo(prosDetails?.location)?.address1)" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#3aa757" class="bi bi-geo-alt-fill me-2"
+              viewBox="0 0 16 16">
+              <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+            </svg>
+          </span>
+            <span  *ngIf="!prosDetails?.location?.hide_address && prosDetails?.office_type != 'virtual'" class="text-333 fs-px-14 lh-6 contact-info-wrapper">
+              {{ getLocInfo(prosDetails?.location)?.address }} <br>
+              {{ getLocInfo(prosDetails?.location)?.address1 }} <span class="ms-2">
+                <!-- <a class="text-green mapview">Map</a> -->
+              </span>
+            </span>
+            <span  *ngIf="prosDetails?.location?.hide_address" class="text-333 fs-px-14 lh-6 contact-info-wrapper">
+              {{ getLocInfo(prosDetails?.location)?.address1 }} <span class="ms-2">
+                <!-- <a class="text-green mapview">Map</a> -->
+              </span>
+            </span>
+          </p>
+          <!-- virtual pros issue by nishant on 14/09/2022.EWO-2560 -->
+          <p *ngIf="virtual ? (prosDetails?.office_type === 'all' || prosDetails?.office_type === 'virtual') : (prosDetails?.office_type === 'virtual')" class="virtual-pro">
+            <span class="text-333 fs-px-14">
+              Virtual Pro
+            </span>
+          </p>
+        </div>
+      </div>
+      <div class="col-25 pt-4 pb-3 pe-0 text-end img-col">
+        <span class="fw-500 text-align-left fs-px-14 lh-5 sponsored-name text-666"
+            *ngIf="prosDetails?.user?.role.toLowerCase() == 'pro-premium'">Premium
+        </span>
+        <ng-container>
+          <section class="content h-100"
+            *ngIf="prosDetails?.mediabooks?.mediabook_items.length && !prosDetails?.mediabooks?.private">
+            <ngx-hm-carousel [(ngModel)]="index" [autoplay-speed]="speed" [infinite]="infinite" [between-delay]="2000"
+              [data]="prosDetails?.mediabooks?.mediabook_items" [aniTime]="200" class="carousel text-accent" style="margin-left: 0;">
+    
+              <section ngx-hm-carousel-container class="content h-100">
+                <article class="item cursor-pointer fade_animation" ngx-hm-carousel-item
+                  *ngFor="let avatar of prosDetails?.mediabooks?.mediabook_items; let i = index"
+                  [ngClass]="{'visible': index===i}">
+                  <div class="img h-100">
+                    <img class="rounded mb-1" [src]="avatar.image_url" alt="" (click)="openAboutusMB()">
+                  </div>
+                </article>
+                <ng-template #infiniteContainer></ng-template>
+              </section>
+              <ng-template #carouselContent let-avatar let-i="index">
+                <article class="item cursor-pointer" [ngClass]="{'visible': currentIndex===i}">
+                  <div class="img">
+                    <img class="rounded mb-1" [src]="avatar.image_url" alt (click)="openAboutusMB()">
+                  </div>
+                </article>
+              </ng-template>
+              <ng-template #carouselPrev *ngIf="prosDetails?.mediabooks?.mediabook_items.length > 1">
+                <div class="click-area">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                    class="bi bi-chevron-left" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                      d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z' />
+                  </svg>
+                </div>
+              </ng-template>
+              <ng-template #carouselNext *ngIf="prosDetails?.mediabooks?.mediabook_items.length > 1">
+                <div class="click-area">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                    class="bi bi-chevron-right" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                      d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z" />
+                  </svg>
+                </div>
+              </ng-template>
+            </ngx-hm-carousel>
+          </section>
+          <section class="content h-100"
+            *ngIf="prosDetails?.mediabooks?.mediabook_items.length < 1 || prosDetails?.mediabooks?.private" style="max-height: 240px; max-width: 400px; margin-left: 0;">
+            <div 
+              class="rounded about-image position-relative mb-1" 
+              style="background-size: cover; 
+              background-repeat: no-repeat; 
+              background-image: url('../../../../../../assets/img/coming-soon-pros.png');">
+            </div>
+          </section>
+        </ng-container>
+      </div>
+    </div>
+    <!-- <div class="sep-devider-result pt-4"></div> -->
+  </div>
+</div>
