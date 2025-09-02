@@ -15,7 +15,7 @@
 		"changeOrigin": false
 	},
 	"/stories/*": {
-		"target": "http://localhost",
+		"target": "http://localhost:1337",
 		"secure": false,
 		"changeOrigin": false
 	},

@@ -31,6 +31,7 @@
     "strapi-plugin-auto-slug-manager-a-mi13": "^1.1.0",
     "strapi-plugin-preview-button": "^3.0.2",
     "strapi-plugin-remote-select": "^2.0.4",
+    "strapi-plugin-sso": "^1.0.6",
     "styled-components": "^6.0.0"
   },
   "devDependencies": {

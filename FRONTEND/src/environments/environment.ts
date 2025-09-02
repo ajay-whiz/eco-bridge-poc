@@ -52,7 +52,15 @@ export const environment = {
   sslCertificateCA: '',
   applicationPath: '/var/www/ewo',
   safeBrowsingApiUrl: 'https://safebrowsing.googleapis.com/v4/threatMatches:find',
-  safeBrowsingApiKey: 'AIzaSyAJgIt2ceubnw4jsVYoYG95x6qL52p4Z2c'
+  safeBrowsingApiKey: 'AIzaSyAJgIt2ceubnw4jsVYoYG95x6qL52p4Z2c',
+  supabase: {
+    url: 'https://nnixtykbulomhioqfqon.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5uaXh0eWtidWxvbWhpb3FmcW9uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY3MTcwMTksImV4cCI6MjA3MjI5MzAxOX0.Xcrq5DYDlmka9B1x3cq_puO60VM75FqZ3z9Teao8B48',
+    oidc: {
+      clientId: 'angular-frontend',
+      redirectUrl: 'http://localhost:4000/auth/callback'
+    }
+  }
 };
 
 
